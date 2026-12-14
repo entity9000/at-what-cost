@@ -156,7 +156,7 @@ hr {
 
 /* White panel like the value cards on About: same background and 8px card radius. */
 .contact_form{
-   background: #FFFFFF;
+   background: var(--ivory);
    padding: 32px;
    border-radius: 8px;
 }
@@ -202,7 +202,7 @@ hr {
    font-size: 16px;
    line-height: 1.4;
    color: #092745;
-   background: #FFFFFF;
+   background: var(--ivory);
    border: 1px solid #526575;
    border-radius: 4px;
 }
@@ -229,7 +229,7 @@ hr {
    margin: 6px 0 0;
    font-size: 14px;
    line-height: 1.45;
-   color: #a83232;
+   color: var(--red);
 }
 
 /* Success box starts hidden. The script shows it only when every check passes. */
@@ -237,10 +237,10 @@ hr {
    display: none;
    margin: 16px 0 24px;
    padding: 16px;
-   background: #eef6f0;
-   border: 1px solid #1f6b3f;
+   background: var(--ivory);
+   border: 1px solid var(--navy);
    border-radius: 4px;
-   color: #1f6b3f;
+   color: var(--navy);
    font-size: 16px;
    line-height: 1.5;
 }

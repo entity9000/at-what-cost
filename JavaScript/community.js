@@ -108,46 +108,51 @@ discussionSort.addEventListener("change", sortDiscussions);
 // Like Function - Allows users to like or unlike discussions and updates the like count.
 const likeButtons = document.querySelectorAll(".like-button");
 function setupLikeButton(button){
+    button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", function(){
-        const likeIcon = button.querySelector(".interaction-icon");
-        const likeCount = button.querySelector(".like-count");
-        let currentLikes = parseInt(likeCount.textContent);
-        if (button.classList.contains("like-active")){
-            button.classList.remove("like-active");
-            likeIcon.classList.remove("fa-solid");
-            likeIcon.classList.add("fa-regular");
-            likeCount.textContent = currentLikes - 1;
-        }else{
-            button.classList.add("like-active");
-            likeIcon.classList.remove("fa-regular");
-            likeIcon.classList.add("fa-solid");
-            likeCount.textContent = currentLikes + 1;
+        const liked = button.classList.toggle("like-active");
+        const icon = button.querySelector(".interaction-icon");
+        icon.classList.toggle("fa-solid", liked);
+        icon.classList.toggle("fa-regular", !liked);
+        button.setAttribute("aria-pressed", String(liked));
+        const count = button.querySelector(".like-count");
+        count.textContent = Number(count.textContent) + (liked ? 1 : -1);
+        if (button.closest(".discussion-card").id === "discussion-01") {
+            writeFeaturedState({liked});
         }
     });
 }
 likeButtons.forEach(setupLikeButton);
-// Save Function - Allows users to save or remove discussions from their saved posts.
-const saveButtons = document.querySelectorAll(".save-button");
-function setupSaveButton(button){
-    button.addEventListener("click", function(){
-        const saveIcon = button.querySelector(".interaction-icon");
-        const saveText = button.querySelector(".save-text");
-        if(button.classList.contains("save-active")){
-            button.classList.remove("save-active");
-            saveIcon.classList.remove("fa-solid");
-            saveIcon.classList.add("fa-regular");
-            saveText.textContent = "Save";
-        }else{
-            button.classList.add("save-active");
-            saveIcon.classList.remove("fa-regular");
-            saveIcon.classList.add("fa-solid");
-            saveText.textContent = "Saved";
-        }
-        filterDiscussions();
 
-    });
+// Use the same bookmark state for the icon, its label and the Saved Posts filter.
+function displayBookmark(button, saved) {
+    button.classList.toggle("save-active", saved);
+    button.setAttribute("aria-pressed", String(saved));
+    const icon = button.querySelector(".interaction-icon");
+    icon.classList.toggle("fa-solid", saved);
+    icon.classList.toggle("fa-regular", !saved);
+    button.querySelector(".save-text").textContent = saved ? "Saved" : "Save";
 }
-saveButtons.forEach(setupSaveButton);
+
+function setupSaveButton(button) {
+    button.addEventListener("click", function () {
+        const id = button.closest(".discussion-card").id;
+        const saved = !button.classList.contains("save-active");
+        if (id === "discussion-01") {
+            writeFeaturedState({saved});
+        } else {
+            const session = readSearchSession();
+            const ids = (session.savedPostIds || []).filter(postId => postId !== id);
+            if (saved) ids.push(id);
+            session.savedPostIds = ids;
+            saveSearchSession(session);
+        }
+        displayBookmark(button, saved);
+        filterDiscussions();
+    });
+    button.setAttribute("aria-pressed", "false");
+}
+document.querySelectorAll(".save-button").forEach(setupSaveButton);
 // Saved Posts - Displays only the discussions saved by the current user.
 savedPostsButton.addEventListener("click", function(){
     selectedCategory = "Saved Posts";
@@ -162,7 +167,7 @@ savedPostsButton.addEventListener("click", function(){
 // Reply Function - Manages the expandable reply panel and reply submission.
 function appendPublishedReply(replyList, reply) {
     const newReply = document.createElement("div");
-    newReply.classList.add("reply-entry");
+    newReply.classList.add("reply-entry", "session-reply");
     const replyAuthor = document.createElement("p");
     replyAuthor.classList.add("reply-author");
     replyAuthor.textContent = reply.author;
@@ -479,41 +484,37 @@ loadMoreButton.addEventListener("click", function(){
 
 const featuredPost = document.getElementById("discussion-01");
 const featuredLike = featuredPost.querySelector(".like-button");
-const featuredSave = featuredPost.querySelector(".save-button");
+const featuredLikesAtLoad = Number(featuredLike.querySelector(".like-count").textContent);
+
 function restoreFeaturedPost() {
     const state = readFeaturedState();
-    featuredLike.classList.toggle("like-active", !!state.liked);
-    featuredSave.classList.toggle("save-active", !!state.saved);
-    for (const [button, active] of [[featuredLike, state.liked], [featuredSave, state.saved]]) {
-        button.setAttribute("aria-pressed", String(!!active));
-        button.querySelector("i").classList.toggle("fa-solid", !!active);
-        button.querySelector("i").classList.toggle("fa-regular", !active);
-    }
-    featuredLike.querySelector(".like-count").textContent = 24 + Number(!!state.liked);
-    featuredSave.querySelector(".save-text").textContent = state.saved ? "Saved" : "Save";
+    const liked = Boolean(state.liked);
+    featuredLike.classList.toggle("like-active", liked);
+    featuredLike.setAttribute("aria-pressed", String(liked));
+    featuredLike.querySelector("i").classList.toggle("fa-solid", liked);
+    featuredLike.querySelector("i").classList.toggle("fa-regular", !liked);
+    featuredLike.querySelector(".like-count").textContent = featuredLikesAtLoad + Number(liked);
+    displayBookmark(featuredPost.querySelector(".save-button"), Boolean(state.saved));
+
+    // Rebuild only the reader replies. The published replies stay in the HTML.
     const list = featuredPost.querySelector(".reply-list");
-    while (list.children.length > 6) list.lastElementChild.remove();
-    for (const reply of state.replies || []) {
-        const entry = document.createElement("div");
-        entry.className = "reply-entry";
-        const author = document.createElement("strong");
-        author.textContent = reply.author;
-        const message = document.createElement("p");
-        message.textContent = reply.message;
-        entry.append(author, message);
-        list.append(entry);
+    list.querySelectorAll(".session-reply").forEach(reply => reply.remove());
+    const baseReplies = list.children.length;
+    for (const reply of state.replies || []) appendPublishedReply(list, reply);
+    const total = list.children.length;
+    featuredPost.querySelector(".reply-count").textContent = total + (total === 1 ? " Reply" : " Replies");
+    writeFeaturedState({baseLikes: featuredLikesAtLoad, baseReplies});
+}
+
+function restoreForumState() {
+    restoreFeaturedPost();
+    const savedIds = readSearchSession().savedPostIds || [];
+    for (const card of discussionCards) {
+        if (card !== featuredPost) displayBookmark(card.querySelector(".save-button"), savedIds.includes(card.id));
     }
-    featuredPost.querySelector(".reply-count").textContent = (6 + (state.replies || []).length) + " Replies";
+    filterDiscussions();
 }
-for (const [button,key,activeClass] of [[featuredLike,"liked","like-active"],[featuredSave,"saved","save-active"]]) {
-    button.addEventListener("click", () => {
-        const active = button.classList.contains(activeClass);
-        button.setAttribute("aria-pressed", String(active));
-        writeFeaturedState({[key]:active});
-    });
-}
-restoreFeaturedPost();
-window.addEventListener("pageshow",restoreFeaturedPost);
+window.addEventListener("pageshow", restoreForumState);
 const publishedSession = readSearchSession();
 publishedSession.posts.forEach(createDiscussionCard);
 for (const reply of publishedSession.replies) {
@@ -523,7 +524,7 @@ for (const reply of publishedSession.replies) {
     appendPublishedReply(list, reply);
     card.querySelector(".reply-count").textContent = list.children.length + (list.children.length === 1 ? " Reply" : " Replies");
 }
-filterDiscussions();
+restoreForumState();
 
 function revealLinkedPost() {
     const target = document.getElementById(location.hash.slice(1));

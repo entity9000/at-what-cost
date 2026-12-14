@@ -120,6 +120,7 @@ function saveSearchSession(session) {
 }
 
 function collectSearchEntries() {
+    // Start from a fresh copy so reopening Search never duplicates results.
     const entries = siteSearchIndex.slice();
     const session = readSearchSession();
     for (const post of session.posts) {
@@ -151,10 +152,19 @@ function collectSearchEntries() {
             text: article.imageAlt + " Pexels License", url: url + "#article-figure"});
         const sources = article.sources || [];
         if (sources.length) entries.push({title: "Reporting sources", group: article.title, text: sources.map(s => s.publisher + " " + s.title).join(" "), url: url + "#sources-heading"});
-        const comments = (article.comments || []).map((c, index) => ({...c, id: "comment-" + (index + 1)}))
-            .concat(session.comments.filter(c => c.articleId === article.id));
-        for (const c of comments) {
-            entries.push({title: "Comment by " + c.author, group: article.title, text: c.message, url: url + "#" + c.id});
+        // Both published and reader comments link directly to their place in the article.
+        const publishedComments = (article.comments || []).map((comment, index) => ({
+            ...comment,
+            id: "comment-" + (index + 1)
+        }));
+        const readerComments = session.comments.filter(comment => comment.articleId === article.id);
+        for (const comment of publishedComments.concat(readerComments)) {
+            entries.push({
+                title: "Comment by " + comment.author,
+                group: article.title,
+                text: comment.message,
+                url: url + "#" + comment.id
+            });
         }
     }
     return entries;
@@ -438,14 +448,21 @@ window.addEventListener("pageshow", function () {
 });
 
 // The home preview and the original thread share the same session state.
+// Keep the controls usable on this page even when the browser disables storage.
+let featuredStateCache = {};
 function readFeaturedState() {
-    try { return JSON.parse(sessionStorage.getItem("awc-featured")) || {}; }
-    catch { return {}; }
-}
-function writeFeaturedState(changes) {
     try {
-        sessionStorage.setItem("awc-featured", JSON.stringify({...readFeaturedState(), ...changes}));
-    } catch {}
+        const saved = sessionStorage.getItem("awc-featured");
+        if (saved) featuredStateCache = JSON.parse(saved);
+    } catch { /* Use the in-memory copy. */ }
+    return featuredStateCache;
+}
+
+function writeFeaturedState(changes) {
+    featuredStateCache = {...readFeaturedState(), ...changes};
+    try {
+        sessionStorage.setItem("awc-featured", JSON.stringify(featuredStateCache));
+    } catch { /* Changes last for the current page. */ }
 }
 
 // Show the return link after the reader has scrolled past the top of the page.

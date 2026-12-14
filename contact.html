@@ -88,7 +88,7 @@
                        <!--Your name-->
                        <div class="form_group">
                            <label class="form_label" for="contact_name">Your name <span class="required">(required)</span></label>
-                           <input class="form_input" type="text" id="contact_name" name="contact_name" placeholder="Your name">
+                           <input class="form_input" type="text" id="contact_name" required aria-describedby="contact_name_error" name="contact_name" placeholder="Your name">
                            <!--Each field owns its own message slot; the script fills it when something is wrong-->
                            <!--Error message for name-->
                            <p class="form_error" id="contact_name_error"></p>
@@ -97,7 +97,7 @@
                        <!--Email address-->
                        <div class="form_group">
                            <label class="form_label" for="contact_email">Email address <span class="required">(required)</span></label>
-                           <input class="form_input" type="email" id="contact_email" name="contact_email" placeholder="name@example.com">
+                           <input class="form_input" type="email" id="contact_email" required aria-describedby="contact_email_error" name="contact_email" placeholder="name@example.com">
                            <!--Error message for email-->
                            <p class="form_error" id="contact_email_error"></p>
                        </div>
@@ -118,7 +118,7 @@
                        <!--Your message-->
                        <div class="form_group">
                            <label class="form_label" for="contact_message">Your message <span class="required">(required)</span></label>
-                           <textarea class="form_input form_textarea" name="contact_message" id="contact_message" rows="6" placeholder="20 characters minimum. If you are reporting a correction, paste the page address."></textarea>
+                           <textarea class="form_input form_textarea" name="contact_message" id="contact_message" required aria-describedby="contact_message_error" rows="6" placeholder="20 characters minimum. If you are reporting a correction, paste the page address."></textarea>
                            <!--Error message for message-->
                            <p class="form_error" id="contact_message_error"></p>
                        </div>
@@ -126,7 +126,7 @@
                        <!--Agreement. Required, because we cannot store and reply without this consent.-->
                        <div class="form_group">
                            <label class="form_label form_checkbox" for="contact_consent">
-                               <input type="checkbox" id="contact_consent" name="consent">I understand this is a classroom demonstration. <span class="required">(required)</span>
+                               <input type="checkbox" id="contact_consent" required aria-describedby="contact_consent_error" name="consent">I understand this is a classroom demonstration. <span class="required">(required)</span>
                            </label>
                            <!--Error message for consent-->
                            <p class="form_error" id="contact_consent_error"></p>
@@ -136,7 +136,7 @@
                        <button class="btn btn_dark" type="submit">Send</button>
 
                        <!--Shown only after a successful check-->
-                       <p class="form_success" id="form_success"></p>
+                       <p class="form_success" id="form_success" role="status"></p>
                    </form>
 
                <!--Right: other ways to reach us, two photos, what happens next, and what we keep.-->

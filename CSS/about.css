@@ -175,7 +175,7 @@ hr {
 }
 
 .values div {
-   background: #FFFFFF;
+   background: var(--ivory);
    padding: 32px 28px;
    border-radius: 8px;
    text-align: center;
@@ -297,7 +297,7 @@ hr {
 
 /* Same Ivory panel and 4px radius as the value cards, so the two sections read as parts of one system. */
 .team-card {
-   background: #FFFFFF;
+   background: var(--ivory);
    padding: 40px;
    border-radius: 8px;
 }
@@ -339,7 +339,7 @@ hr {
    display: flex;
    flex-direction: column;
    align-items: flex-start;
-   background: #FFFFFF;
+   background: var(--ivory);
    padding: 32px;
    border-radius: 8px;
 }

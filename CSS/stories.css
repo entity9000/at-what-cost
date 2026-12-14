@@ -184,7 +184,7 @@
 .stories-page main .featured-content h3 {
     font-size: 1.625rem; /* Gives the featured story title greater visual importance than other article titles. */
     line-height: 1.3;
-    color: #FFFFFF;
+    color: var(--ivory);
 }
 
 .stories-page .featured-content p {
@@ -348,7 +348,7 @@
 .stories-page .benefit-card h3 {
     min-height: 1.8em; /* Reserves a minimum amount of space for each card heading. */
     margin-bottom: 20px; /* Separates the heading from the description to improve readability. */
-    color: #FFFFFF;
+    color: var(--ivory);
 }
 
 .stories-page .benefit-card p {
@@ -363,7 +363,7 @@
 .stories-page main .share-story-section {
     margin-bottom: 0; /* Removes extra spacing after the final main page section. */
     padding: 36px;
-    background-color: #FFFFFF; /* Distinguishes the form area from the main page background. */
+    background-color: var(--ivory); /* Distinguishes the form area from the main page background. */
     border-radius: 8px;
 }
 
@@ -480,7 +480,7 @@
     padding: 13px 14px;
     border: 1px solid #526575;
     border-radius: 4px;
-    background-color: #FFFFFF;
+    background-color: var(--ivory);
     color: #092745;
     font-size: 1rem;
     line-height: 1.5;
@@ -574,7 +574,7 @@
 
 .stories-page .submit-button:disabled {
     background-color: #526575;
-    color: #FFFFFF;
+    color: var(--ivory);
     cursor: not-allowed; /* Indicates that the button cannot currently be clicked. */
 }
 
@@ -582,7 +582,7 @@
 /* Form Validation */
 
 .stories-page main .error-message:not(:empty) { /* Applies these styles only when an error message contains text. */
-    color: #B42318; /* Uses red to indicate a validation error. */
+    color: var(--red); /* Uses red to indicate a validation error. */
     font-size: 0.875rem;
     margin-top: 8px;
     line-height: 1.5;
@@ -591,11 +591,11 @@
 .stories-page .form-group input.invalid,
 .stories-page .form-group select.invalid,
 .stories-page .form-group textarea.invalid {
-    border-color: #B42318; /* Highlights form fields that fail validation. */
+    border-color: var(--red); /* Highlights form fields that fail validation. */
 }
 
 .stories-page .consent-group input.invalid {
-    box-shadow: 0 0 0 1px #B42318; /* Adds a red outline around an invalid consent checkbox. */
+    box-shadow: 0 0 0 1px var(--red); /* Adds a red outline around an invalid consent checkbox. */
 }
 
 .stories-page main .consent-field .error-message {
@@ -603,7 +603,7 @@
 }
 
 .stories-page #form-message {
-    color: #216E39; /* Uses green to indicate positive form feedback. */
+    color: var(--navy);
     font-size: 0.9375rem;
     font-weight: 600;
 }
@@ -622,7 +622,7 @@
     padding: 32px;
     border: none;
     border-radius: 8px;
-    background-color: #FFFFFF;
+    background-color: var(--ivory);
     color: #092745;
     overflow-y: auto; /* Allows users to scroll vertically when the story exceeds the modal height. */
 }

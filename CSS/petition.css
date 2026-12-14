@@ -142,7 +142,7 @@
 
 .petition-page .secondary-button:hover {
     background-color: #092745;
-    color: #FFFFFF;
+    color: var(--ivory);
 }
 
 
@@ -214,7 +214,7 @@
     align-items: center;
     gap: 32px;
     background-color: #092745;
-    color: #FFFFFF;
+    color: var(--ivory);
     border-radius: 8px;
     padding: 36px;
 }
@@ -236,7 +236,7 @@
 /* Petition Information */
 .petition-page main .petition-information h3 {
     font-size: 1.625rem;
-    color: #FFFFFF;
+    color: var(--ivory);
     margin-bottom: 12px;
 }
 
@@ -276,7 +276,7 @@
     font-size: 2rem;
     font-weight: 700;
     line-height: 1.2;
-    color: #FFFFFF;
+    color: var(--ivory);
 }
 
 .petition-page .target-signatures {
@@ -335,7 +335,7 @@
 
 /* Sign the Petition Form */
 .petition-page .petition-form-section {
-    background-color: #FFFFFF; /* Separates the form visually from the main page background. */
+    background-color: var(--ivory); /* Separates the form visually from the main page background. */
     border-radius: 8px;
     padding: 36px;
 }
@@ -386,7 +386,7 @@
     padding: 13px 14px;
     border: 1px solid #526575;
     border-radius: 4px;
-    background-color: #FFFFFF;
+    background-color: var(--ivory);
     color: #092745;
     font-size: 1rem;
     line-height: 1.5;
@@ -403,7 +403,7 @@
 
 /* Form Error Messages */
 .petition-page main .error-message:not(:empty) { /* Applies these styles only when an error message contains text. */
-    color: #B42318; /* Uses red to indicate a validation error. */
+    color: var(--red); /* Uses red to indicate a validation error. */
     font-size: 0.875rem;
     margin-top: 8px;
     line-height: 1.5;
@@ -412,11 +412,11 @@
 
 /* Invalid Form Fields */
 .petition-page .form-group input.invalid {
-    border-color: #B42318; /* Highlights input fields that fail validation. */
+    border-color: var(--red); /* Highlights input fields that fail validation. */
 }
 
 .petition-page .consent-group input.invalid {
-    box-shadow: 0 0 0 1px #B42318; /* Adds a red outline around an invalid consent checkbox. */
+    box-shadow: 0 0 0 1px var(--red); /* Adds a red outline around an invalid consent checkbox. */
 }
 
 
@@ -492,14 +492,14 @@
 
 .petition-page .submit-button:disabled {
     background-color: #526575;
-    color: #FFFFFF;
+    color: var(--ivory);
     cursor: not-allowed; /* Indicates that the button cannot currently be clicked. */
 }
 
 
 /* Disabled Form Fields */
 .petition-page .form-group input:disabled {
-    background-color: #F5F5F5; /* Visually distinguishes disabled fields from editable fields. */
+    background-color: var(--ivory); /* Visually distinguishes disabled fields from editable fields. */
     cursor: not-allowed;
 }
 
@@ -514,7 +514,7 @@
     margin-top: 18px;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: #216E39; /* Uses green to indicate successful form submission. */
+    color: var(--navy);
 }
 
 
@@ -548,7 +548,7 @@
     background-color: #092745;
     border-radius: 8px;
     padding: 28px;
-    color: #FFFFFF;
+    color: var(--ivory);
     min-width: 0;
 }
 
@@ -563,7 +563,7 @@
 
 /* Action Card Text */
 .petition-page main .action-card h3 {
-    color: #FFFFFF;
+    color: var(--ivory);
     min-height: 2.8em; /* Reserves space for two lines of text to align the card descriptions. */
     margin-bottom: 12px;
 }

@@ -232,7 +232,7 @@ button{
     padding: 12px 24px;
     border-radius: 50px;
 
-    transition: background-color 0.25s ease transform 0.25s ease;
+    transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 /* Allow the arrow icon to move smoothly without affecting the surrouding layout. */

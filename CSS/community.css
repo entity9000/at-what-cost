@@ -605,8 +605,8 @@
 }
 
 /* Interaction States */
-.like-active{
-    color: #FF6262;
+.like-active .fa-heart{
+    color: var(--red);
 }
 
 .save-active{
@@ -762,7 +762,7 @@
 }
 
 .report-button{
-    color: #A52D2D;
+    color: var(--navy);
 }
 
 .report-feedback{
