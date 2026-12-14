@@ -1,0 +1,939 @@
+/* General Styles */
+
+.stories-page * {
+    box-sizing: border-box; /* Includes padding and borders in the total element size. */
+}
+
+.stories-page {
+    margin: 0;
+    font-family: "Archivo", sans-serif;
+    background-color: #EEEADB;
+    color: #092745;
+    font-size: 1rem;
+    line-height: 1.6; /* Provides comfortable spacing between lines of text. */
+}
+
+.stories-page .stories-container {
+    width: 80%;
+    max-width: 1200px; /* Prevents the content from becoming too wide on large screens. */
+    margin: 0 auto; /* Centers the main container horizontally. */
+    padding: 32px 0 64px;
+}
+
+.stories-page main h1,
+.stories-page main h2,
+.stories-page main h3,
+.stories-page main p {
+    margin: 0; /* Removes default browser margins for consistent spacing. */
+}
+
+.stories-page main section {
+    margin-bottom: 48px; /* Creates consistent spacing between page sections. */
+}
+
+.stories-page main h1 {
+    font-size: 3rem;
+    font-weight: 800; /* Makes the main heading stand out in the visual hierarchy. */
+    line-height: 1.15;
+    color: #092745;
+    margin-bottom: 16px;
+}
+
+.stories-page main h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #092745;
+    margin-bottom: 24px;
+}
+
+.stories-page main h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.stories-page main button,
+.stories-page main input,
+.stories-page main select,
+.stories-page main textarea,
+.stories-page .story-modal button {
+    font-family: "Archivo", sans-serif; /* Maintains consistent typography across buttons and form controls. */
+}
+
+
+/* Navigation and Footer */
+
+.stories-page .nav-placeholder {
+    width: 100%;
+    height: 80px;
+    background-color: #092745;
+}
+
+.stories-page .footer-placeholder {
+    width: 100%;
+    height: 100px;
+    background-color: #092745;
+}
+
+
+/* Page Introduction */
+
+.stories-page .stories-intro {
+    display: flex;
+    justify-content: space-between; /* Positions the introduction and action button on opposite sides. */
+    align-items: center; /* Vertically aligns the introduction and button. */
+    gap: 32px;
+}
+
+.stories-page .intro-content {
+    min-width: 0; /* Allows the text area to shrink when space is limited. */
+}
+
+.stories-page .intro-content p {
+    max-width: 650px; /* Limits the line length to improve readability. */
+    font-size: 1.0625rem;
+    color: #526575;
+}
+
+
+/* Primary Buttons */
+
+.stories-page .primary-button {
+    display: inline-flex;
+    align-items: center; /* Vertically aligns the button text and arrow icon. */
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background-color: #FCC100; /* Highlights the main call-to-action buttons. */
+    color: #092745;
+    border: none;
+    border-radius: 30px; /* Creates a rounded button shape. */
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s; /* Creates a smooth background colour change on hover. */
+}
+
+.stories-page .primary-button:hover {
+    background-color: #E99A45;
+}
+
+.stories-page .stories-intro .primary-button {
+    flex-shrink: 0; /* Prevents the button from shrinking when the introduction text takes up more space. */
+}
+
+.stories-page .primary-button i {
+    font-size: 0.875rem;
+}
+
+
+/* Featured Story */
+
+.stories-page .featured-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* Creates two equal-width columns and allows them to shrink when needed. */
+    align-items: stretch; /* Keeps the image and content areas the same height. */
+    background-color: #092745;
+    border-radius: 8px;
+    overflow: hidden; /* Keeps the image and content within the rounded corners. */
+}
+
+.stories-page .featured-image {
+    width: 100%;
+    min-width: 0;
+    min-height: 340px; /* Maintains a minimum height for the featured image area. */
+    background-color: #526575;
+}
+
+.stories-page .featured-image img {
+    display: block; /* Removes the default space below an inline image. */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the image area without stretching the original photograph. */
+}
+
+.stories-page .featured-content {
+    display: flex;
+    flex-direction: column; /* Arranges the featured story content vertically. */
+    justify-content: flex-start;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 28px 36px;
+    background-color: #092745;
+}
+
+.stories-page .featured-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Keeps the category tag, heading and author information left-aligned. */
+    gap: 14px;
+}
+
+.stories-page .featured-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 32px; /* Separates the story summary and button from the heading area. */
+}
+
+.stories-page main .featured-content h3 {
+    font-size: 1.625rem; /* Gives the featured story title greater visual importance than other article titles. */
+    line-height: 1.3;
+    color: #FFFFFF;
+}
+
+.stories-page .featured-content p {
+    color: #EEEADB;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.stories-page .featured-content .primary-button {
+    margin-top: 4px;
+}
+
+
+/* Category Tags */
+
+.stories-page .category-tag {
+    display: inline-block;
+    align-self: flex-start; /* Prevents the category tag from stretching across its flex container. */
+    padding: 5px 12px;
+    background-color: #E99A45; /* Uses the brand accent colour to identify story categories. */
+    color: #092745;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+
+/* Story Author */
+
+.stories-page .story-author {
+    display: flex;
+    align-items: center; /* Vertically aligns the author icon and text. */
+    gap: 8px;
+    color: #EEEADB;
+    font-size: 0.875rem;
+}
+
+.stories-page .story-author i {
+    font-size: 0.9375rem;
+}
+
+
+/* More Student Stories */
+
+.stories-page .more-stories-section h2 {
+    margin-bottom: 12px;
+}
+
+.stories-page .section-intro {
+    font-size: 1rem;
+    color: #526575;
+}
+
+.stories-page .stories-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* Displays the two external stories in equal-width columns. */
+    gap: 32px;
+    margin-top: 24px;
+}
+
+
+/* External Story Cards */
+
+.stories-page .story-card {
+    display: flex;
+    flex-direction: column; /* Arranges the image, category, title, description and link vertically. */
+    align-items: flex-start;
+    min-width: 0;
+    gap: 14px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #526575; /* Adds a subtle divider below each article. */
+}
+
+.stories-page .story-image {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Maintains a consistent widescreen image ratio */
+    background-color: #526575;
+    border-radius: 6px;
+    overflow: hidden; /* Keeps the image within its rounded container. */
+}
+
+.stories-page .story-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crops the image to fit the container without distortion. */
+    object-position: center 100%; /* Keeps the lower part of the image visible */
+}
+
+
+
+.stories-page .story-card h3 {
+    font-size: 1.375rem;
+    line-height: 1.4;
+    min-height: 0; /* Allows article headings to use only the space they need. */
+    color: #092745;
+}
+
+.stories-page main .article-source {
+    font-size: 0.875rem;
+    color: #526575;
+    margin-top: -6px; /* Reduces the gap between the article title and publication information. */
+}
+
+.stories-page .story-description {
+    flex-grow: 1; /* Expands the description area to help align the article links at the bottom. */
+    color: #092745;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+
+/* External Article Links */
+
+.stories-page .article-link {
+    display: inline-flex;
+    align-items: center; /* Vertically aligns the link text and external link icon. */
+    gap: 8px;
+    color: #092745;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: underline; /* Makes the article link visually distinguishable from regular text. */
+    margin-top: 4px;
+}
+
+.stories-page .article-link:hover {
+    color: #526575;
+}
+
+.stories-page .article-link i {
+    font-size: 0.875rem;
+}
+
+/* Why Share Your Story */
+
+.stories-page .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Arranges the three benefit cards into equal-width columns. */
+    align-items: stretch; /* Keeps the cards in each row the same height. */
+    gap: 24px;
+}
+
+.stories-page .benefit-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 28px;
+    background-color: #092745; /* Separates the benefit cards visually from the main page background. */
+    border: none;
+    border-radius: 8px;
+}
+
+.stories-page .benefit-card > i {
+    font-size: 2.125rem;
+    color: #FCC100; /* Creates a clear visual contrast against the dark blue background. */
+    width: 44px;
+    height: 36px;
+    margin-bottom: 20px;
+}
+
+.stories-page .benefit-card h3 {
+    min-height: 1.8em; /* Reserves a minimum amount of space for each card heading. */
+    margin-bottom: 20px; /* Separates the heading from the description to improve readability. */
+    color: #FFFFFF;
+}
+
+.stories-page .benefit-card p {
+    font-size: 1rem;
+    color: #EEEADB;
+    line-height: 1.6;
+}
+
+
+/* Share Your Story Form */
+
+.stories-page main .share-story-section {
+    margin-bottom: 0; /* Removes extra spacing after the final main page section. */
+    padding: 36px;
+    background-color: #FFFFFF; /* Distinguishes the form area from the main page background. */
+    border-radius: 8px;
+}
+
+.stories-page .share-story-section h2 {
+    margin-bottom: 10px;
+}
+
+.stories-page .form-intro {
+    font-size: 1rem;
+    color: #526575;
+}
+
+.stories-page main .required-note {
+    margin-top: 10px;
+    color: #526575;
+    font-size: 0.8125rem;
+}
+
+.stories-page #story-form {
+    display: flex;
+    flex-direction: column; /* Arranges the main form sections vertically. */
+    gap: 24px; /* Creates consistent spacing between form sections. */
+    margin-top: 28px;
+}
+
+
+/* Name Preference */
+
+.stories-page .identity-group {
+    border: none; /* Removes the default fieldset border for a cleaner form layout. */
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.stories-page .identity-group legend {
+    color: #092745;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.stories-page .radio-options {
+    display: flex;
+    flex-wrap: wrap; /* Allows the radio options to move to another line on smaller screens. */
+    align-items: center;
+    gap: 24px;
+}
+
+.stories-page .radio-option {
+    display: flex;
+    align-items: center; /* Vertically aligns each radio button with its label. */
+    gap: 8px;
+}
+
+.stories-page .radio-option input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #092745; /* Matches the native radio button colour to the brand palette. */
+    cursor: pointer;
+}
+
+.stories-page .radio-option label {
+    font-size: 0.9375rem;
+    color: #092745;
+    cursor: pointer;
+}
+
+.stories-page main .field-note {
+    color: #526575;
+    font-size: 0.875rem;
+    margin-top: 8px;
+}
+
+.stories-page #name-field[hidden] {
+    display: none; /* Hides the name field when anonymous submission is selected. */
+}
+
+.stories-page #name-field {
+    max-width: 550px; /* Prevents the name input from becoming unnecessarily wide. */
+}
+
+
+/* Form Layout */
+
+.stories-page .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* Places the story title and category fields side by side. */
+    gap: 24px 32px; /* Sets vertical and horizontal spacing between form fields. */
+}
+
+.stories-page .form-group {
+    display: flex;
+    flex-direction: column; /* Places each label above its input field and error message. */
+    min-width: 0;
+}
+
+.stories-page .form-group label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #092745;
+    margin-bottom: 8px;
+}
+
+
+/* Form Fields */
+
+.stories-page .form-group input,
+.stories-page .form-group select,
+.stories-page .form-group textarea {
+    width: 100%; /* Makes all form fields fill their available container width. */
+    padding: 13px 14px;
+    border: 1px solid #526575;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #092745;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.stories-page .form-group input::placeholder,
+.stories-page .form-group textarea::placeholder {
+    color: #526575;
+    font-size: 0.875rem;
+    opacity: 1; /* Prevents browsers from making the placeholder text too faint. */
+}
+
+.stories-page .form-group select {
+    min-height: 52px; /* Helps maintain a consistent minimum height with the other form fields. */
+}
+
+.stories-page .form-group textarea {
+    min-height: 180px; /* Provides enough initial space for users to write their experiences. */
+    resize: vertical; /* Allows users to increase the text area height without changing its width. */
+}
+
+
+/* Privacy Note */
+
+.stories-page .privacy-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    color: #526575;
+}
+
+.stories-page .privacy-note i {
+    font-size: 1rem;
+    flex-shrink: 0; /* Keeps the privacy icon at its intended size beside the text. */
+}
+
+.stories-page .privacy-note p {
+    font-size: 0.8125rem;
+}
+
+
+/* Consent Checkbox */
+
+.stories-page .consent-group {
+    display: flex;
+    align-items: flex-start; /* Aligns the checkbox with the beginning of the consent text. */
+    gap: 10px;
+}
+
+.stories-page .consent-group input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0; /* Prevents the checkbox from shrinking beside longer text. */
+    margin: 3px 0 0;
+    accent-color: #092745; /* Matches the native checkbox colour to the brand palette. */
+    cursor: pointer;
+}
+
+.stories-page .consent-group label {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #092745;
+    cursor: pointer;
+}
+
+
+/* Submit Button */
+
+.stories-page .submit-group {
+    display: flex;
+    justify-content: flex-end; /* Positions the submit button on the right side of the form. */
+}
+
+.stories-page .submit-button {
+    min-width: 200px; /* Maintains a minimum button width for a clear and accessible action area. */
+    padding: 14px 28px;
+    background-color: #FCC100;
+    color: #092745;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.stories-page .submit-button:not(:disabled):hover { /* Applies the hover effect only when the button is enabled. */
+    background-color: #E99A45;
+}
+
+.stories-page .submit-button:disabled {
+    background-color: #526575;
+    color: #FFFFFF;
+    cursor: not-allowed; /* Indicates that the button cannot currently be clicked. */
+}
+
+
+/* Form Validation */
+
+.stories-page main .error-message:not(:empty) { /* Applies these styles only when an error message contains text. */
+    color: #B42318; /* Uses red to indicate a validation error. */
+    font-size: 0.875rem;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.stories-page .form-group input.invalid,
+.stories-page .form-group select.invalid,
+.stories-page .form-group textarea.invalid {
+    border-color: #B42318; /* Highlights form fields that fail validation. */
+}
+
+.stories-page .consent-group input.invalid {
+    box-shadow: 0 0 0 1px #B42318; /* Adds a red outline around an invalid consent checkbox. */
+}
+
+.stories-page main .consent-field .error-message {
+    margin-left: 28px; /* Aligns the error message with the consent text rather than the checkbox. */
+}
+
+.stories-page #form-message {
+    color: #216E39; /* Uses green to indicate positive form feedback. */
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.stories-page #form-message:empty {
+    display: none; /* Prevents an empty feedback message from taking up space in the form. */
+}
+
+
+/* Featured Story Modal */
+
+.stories-page .story-modal {
+    width: 85%;
+    max-width: 800px; /* Limits the modal width to maintain a comfortable reading area. */
+    max-height: 88vh; /* Limits the modal height to 88 percent of the viewport height. */
+    padding: 32px;
+    border: none;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #092745;
+    overflow-y: auto; /* Allows users to scroll vertically when the story exceeds the modal height. */
+}
+
+.stories-page .story-modal::backdrop {
+    background-color: rgba(9, 39, 69, 0.75); /* Darkens the page behind the modal to bring attention to the story. */
+}
+
+.stories-page .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Positions the category tag and close button on opposite sides. */
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stories-page .close-modal {
+    padding: 4px 8px;
+    border: none;
+    background-color: transparent;
+    color: #092745;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.stories-page .close-modal:hover {
+    color: #526575;
+}
+
+.stories-page .story-modal h2 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.stories-page .modal-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #526575;
+    font-size: 0.875rem;
+}
+
+.stories-page .modal-image {
+    width: 100%;
+    height: 280px; /* Sets a consistent image height within the story modal. */
+    background-color: #526575;
+    border-radius: 6px;
+    margin: 24px 0;
+    overflow: hidden;
+}
+
+.stories-page .modal-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the modal image area without stretching the photograph. */
+}
+
+.stories-page .modal-body p {
+    margin: 0 0 18px; /* Creates consistent spacing between story paragraphs. */
+    font-size: 1rem;
+    line-height: 1.8; /* Improves readability for longer passages of text. */
+    color: #092745;
+}
+
+.stories-page .modal-body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #092745;
+    margin: 28px 0 12px; /* Separates story subsections and creates a clear reading hierarchy. */
+}
+
+.stories-page .story-quote {
+    margin: 28px 0;
+    padding: 8px 0 8px 20px;
+    border-left: 3px solid #E99A45; /* Visually distinguishes the quotation from the main story text. */
+    color: #092745;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.stories-page .modal-footer {
+    border-top: 1px solid #526575; /* Separates the story content from the closing action. */
+    padding-top: 20px;
+    margin-top: 24px;
+}
+
+.stories-page .story-modal .primary-button {
+    margin-top: 0;
+}
+
+
+/* Keyboard Accessibility */
+
+.stories-page main a:focus,
+.stories-page main button:focus,
+.stories-page main input:focus,
+.stories-page main select:focus,
+.stories-page main textarea:focus,
+.stories-page .story-modal button:focus {
+    outline: 3px solid #092745; /* Makes the focused element visible during keyboard navigation. */
+    outline-offset: 3px; /* Creates space between the element and its focus outline. */
+}
+
+.stories-page .featured-content button:focus {
+    outline: 3px solid #FCC100; /* Uses a yellow focus outline for better visibility on the dark blue background. */
+    outline-offset: 3px;
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .stories-page .primary-button,
+    .stories-page .submit-button {
+        transition: none; /* Removes transitions for users who prefer reduced motion. */
+    }
+
+}
+
+
+/* Tablet Layout */
+
+@media (max-width: 1024px) {
+
+    .stories-page .stories-container {
+        width: 88%; /* Uses more available screen space on tablets. */
+    }
+
+    .stories-page main h1 {
+        font-size: 2.5rem;
+    }
+
+    .stories-page main h2 {
+        font-size: 1.6875rem;
+    }
+
+    .stories-page .stories-intro {
+        gap: 24px;
+    }
+
+    .stories-page .featured-content {
+        padding: 24px; /* Reduces internal spacing to accommodate the smaller screen width. */
+    }
+
+    .stories-page main .featured-content h3 {
+        font-size: 1.375rem;
+    }
+
+    .stories-page .featured-content p {
+        font-size: 0.9375rem;
+    }
+
+    .stories-page .featured-image {
+        min-height: 240px; /* Reduces the minimum image height for tablet screens. */
+    }
+
+    .stories-page .stories-grid {
+        gap: 24px;
+    }
+
+    .stories-page .benefits-grid {
+        gap: 16px; /* Reduces the spacing between cards on smaller screens. */
+    }
+
+    .stories-page .benefit-card {
+        padding: 20px;
+    }
+
+    .stories-page .benefit-card h3 {
+        font-size: 1.125rem;
+        min-height: 4.2em; /* Reserves space for longer headings that may wrap on tablets. */
+    }
+
+    .stories-page .benefit-card p {
+        font-size: 0.9375rem;
+    }
+
+    .stories-page main .share-story-section {
+        padding: 28px;
+    }
+
+    .stories-page .form-grid {
+        gap: 24px;
+    }
+
+}
+
+
+/* Mobile Layout */
+
+@media (max-width: 767px) {
+
+    .stories-page .nav-placeholder {
+        height: 64px;
+    }
+
+    .stories-page .stories-container {
+        width: 90%; /* Maximizes the content area while maintaining side margins. */
+        padding: 24px 0 40px;
+    }
+
+    .stories-page main section {
+        margin-bottom: 36px; /* Reduces vertical spacing between sections on mobile screens. */
+    }
+
+    .stories-page main h1 {
+        font-size: 2.125rem; /* Adjusts the main heading for smaller screen widths. */
+    }
+
+    .stories-page main h2 {
+        font-size: 1.5625rem;
+        margin-bottom: 18px;
+    }
+
+    .stories-page .stories-intro {
+        flex-direction: column; /* Places the introduction and action button vertically on mobile devices. */
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .stories-page .intro-content p {
+        font-size: 1rem;
+    }
+
+    .stories-page .stories-intro .primary-button {
+        width: 100%; /* Creates a full-width button that is easier to tap on mobile devices. */
+    }
+
+    .stories-page .featured-story,
+    .stories-page .stories-grid,
+    .stories-page .benefits-grid,
+    .stories-page .form-grid {
+        grid-template-columns: 1fr; /* Changes multi-column layouts into a single column on mobile devices. */
+    }
+
+    .stories-page .featured-image {
+        min-height: 0; /* Removes the desktop minimum height for the mobile image layout. */
+        aspect-ratio: 16 / 9; /* Maintains a widescreen image ratio when the featured story is stacked. */
+    }
+
+    .stories-page .featured-content {
+        padding: 24px;
+        gap: 14px;
+    }
+
+    .stories-page main .featured-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .stories-page .featured-content .primary-button {
+        width: 100%; /* Makes the featured story button fill the available content width. */
+    }
+
+    .stories-page .stories-grid {
+        gap: 28px;
+    }
+
+    .stories-page .benefit-card {
+        padding: 24px;
+    }
+
+    .stories-page .benefit-card h3 {
+        min-height: 0; /* Removes reserved heading space because the cards are stacked vertically. */
+        font-size: 1.25rem;
+    }
+
+    .stories-page main .share-story-section {
+        padding: 24px;
+    }
+
+    .stories-page #name-field {
+        max-width: none; /* Allows the name field to use the full available form width. */
+    }
+
+    .stories-page .radio-options {
+        gap: 16px;
+    }
+
+    .stories-page .submit-button {
+        width: 100%; /* Provides a full-width submit button for easier mobile interaction. */
+    }
+
+    .stories-page .story-modal {
+        width: 90%; /* Allows the modal to use more screen space on mobile devices. */
+        padding: 24px;
+    }
+
+    .stories-page .story-modal h2 {
+        font-size: 1.5rem;
+    }
+
+    .stories-page .story-modal .primary-button {
+        width: 100%;
+    }
+
+    .stories-page .modal-body h3 {
+        font-size: 1.125rem;
+    }
+
+    .stories-page .story-quote {
+        padding-left: 16px; /* Reduces the quotation indentation to preserve reading space on mobile screens. */
+    }
+
+    .stories-page .modal-image {
+        height: 200px; /* Reduces the modal image height to leave more space for the story content. */
+    }
+
+}

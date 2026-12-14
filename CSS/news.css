@@ -1,0 +1,141 @@
+/* Leave room between the sticky header, featured story and recommendations. */
+.hottest-news {
+    padding: 2.5rem 0 2rem;
+}
+
+.recommended-news {
+    padding: 2rem 0 4rem;
+    border-top: 2px solid var(--navy);
+}
+
+/* The viewport hides neighbouring slides during the transition. */
+.carousel-viewport {
+    overflow: hidden;
+    margin-top: 1.25rem;
+    border-radius: 16px;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.45s ease;
+}
+
+.featured-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.featured-slide .story-card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.5rem;
+    border: 0;
+    background-color: var(--orange);
+}
+
+.featured-slide .story-media {
+    min-height: 18rem;
+}
+
+.featured-slide .story-copy {
+    align-self: center;
+    padding-block: 1rem;
+}
+
+.featured-slide h3 {
+    font-family: "Archivo Black", Arial, sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.featured-slide .story-read {
+    margin-top: 0.5rem;
+}
+
+.story-views {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* Keep a large click area around the small progress indicators. */
+.carousel-controls,
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-controls {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 1rem;
+}
+
+.carousel-controls button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 44px;
+}
+
+.carousel-controls img {
+    display: block;
+}
+
+.carousel-dot .dot-track {
+    display: block;
+    width: 12px;
+    height: 12px;
+    overflow: hidden;
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+}
+
+.carousel-dot[aria-pressed="true"] {
+    min-width: 58px;
+}
+
+.carousel-dot[aria-pressed="true"] .dot-track {
+    width: 48px;
+}
+
+.dot-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--navy);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+#toggle-autoplay {
+    padding-inline: 0.65rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 48rem) {
+    .featured-slide .story-card {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .featured-slide .story-media {
+        min-height: 0;
+        aspect-ratio: 2 / 1;
+    }
+
+    .featured-slide .story-copy {
+        padding-block: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+        transition: none;
+    }
+}

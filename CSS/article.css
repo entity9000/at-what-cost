@@ -1,0 +1,256 @@
+/* Keep chapter headings visible beneath the sticky navigation bar. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+}
+
+.back-to-news {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2rem 0 1.25rem;
+    color: var(--navy);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.article-cover {
+    width: min(100%, 48rem);
+    aspect-ratio: 2 / 1;
+    margin: 0 auto 2rem;
+}
+
+/* Equal side columns keep the reading column centred on wide screens. */
+.article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 48rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.article-sidebar {
+    position: sticky;
+    top: 7rem;
+}
+
+#toggle-chapters {
+    display: none;
+}
+
+#chapter-links {
+    list-style: none;
+}
+
+#chapter-menu a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid transparent;
+    color: var(--navy);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#chapter-menu a:hover {
+    text-decoration: underline;
+}
+
+#chapter-menu a[aria-current="location"] {
+    border-color: var(--orange);
+    background-color: var(--yellow);
+    font-weight: 700;
+}
+
+.article-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.article-heading h1 {
+    margin: 0.8rem 0;
+    letter-spacing: -0.04em;
+}
+
+.article-byline {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--slate);
+    color: var(--slate);
+    font-size: 1rem;
+}
+
+#article-sections h2 {
+    margin: 2rem 0 0.75rem;
+}
+
+#article-sections p {
+    margin-bottom: 1rem;
+    line-height: 1.65;
+}
+
+/* Keep long discussions and related stories visually separate. */
+.article-comments,
+.more-news {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--navy);
+}
+
+.more-news {
+    padding-bottom: 4rem;
+}
+
+#comment-form {
+    max-width: 48rem;
+    margin: 1.5rem auto;
+}
+
+#comment-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+#comment-text {
+    display: block;
+    width: 100%;
+    min-height: 7rem;
+    padding: 0.85rem;
+    resize: vertical;
+    border: 1px solid var(--slate);
+    border-radius: 10px;
+    background-color: var(--ivory);
+    color: var(--navy);
+    font: inherit;
+}
+
+.comment-form-actions,
+.comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.comment-form-actions {
+    justify-content: space-between;
+    margin-top: 0.65rem;
+}
+
+#comment-remaining {
+    color: var(--slate);
+    font-size: 0.9rem;
+}
+
+.comment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.article-comment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    border: 1px solid var(--navy);
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+.article-comment p {
+    white-space: pre-wrap;
+}
+
+.comment-actions {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--slate);
+}
+
+.comment-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.comment-delete {
+    margin-left: auto;
+    text-decoration: underline;
+}
+
+@media (max-width: 75rem) {
+    .article-layout {
+        grid-template-columns: minmax(9rem, 13rem) minmax(0, 48rem);
+    }
+}
+
+@media (max-width: 52rem) {
+    .article-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .article-sidebar {
+        position: static;
+    }
+
+    #toggle-chapters {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--navy);
+        border-radius: 8px;
+        text-align: left;
+        font-weight: 700;
+    }
+
+    #toggle-chapters::after {
+        content: " ▾";
+    }
+
+    #toggle-chapters[aria-expanded="true"]::after {
+        content: " ▴";
+    }
+
+    #chapter-menu {
+        padding-top: 0.5rem;
+    }
+
+    .comment-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    #chapter-menu a {
+        transition: none;
+    }
+}
+.article-figure {
+    width: min(100%, 48rem);
+    margin: 0 auto 2rem;
+}
+.article-figure .article-cover { margin: 0; }
+.article-figure figcaption, .chapter-sources {
+    color: var(--slate);
+    font-size: 0.875rem;
+}
+.article-figure figcaption { margin-top: 0.5rem; }
+.article-figure a, .chapter-sources a, .article-sources a {
+    color: var(--navy);
+    text-underline-offset: 0.15em;
+}
+.article-sources {
+    margin-top: 2rem;
+    border-top: 1px solid var(--slate);
+    padding-top: 1.25rem;
+}
+.article-sources ol { padding-left: 1.5em; }
+.article-sources li { margin-top: 0.65rem; }
+.article-sources li:target { background: var(--yellow); }

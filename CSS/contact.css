@@ -1,0 +1,451 @@
+@scope (.team-content) {
+/* contact.css - AT WHAT COST? / Contact page
+  Styles this page's layout: the two-column contact form, the
+  contact details block, the two photos, the reply steps and the
+  privacy note. Base type, colours, skip link and breadcrumb match
+  about.css so the two pages read as one system.
+
+  Brand palette: Ivory #EEEADB · Navy Blue #092745 · Yellow #FCC100
+   Orange #E99A45 · Blue Grey #526575
+*/
+
+/* ---------- 1. Local typeface ---------- */
+/*Upright: every weight from 100 to 900 in one file. 400 body,
+  700 h2, 900 h1 all come from here.*/
+
+
+/*Italic*/
+
+
+
+/* ---------- 2. Base ---------- */
+
+*{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box; /*Border-box keeps padding and borders inside the declared width*/
+}
+
+:scope {
+   margin: 0;
+   font-family: "Archivo", Arial, sans-serif;
+   font-size: 18px;
+   line-height: 1.6;
+   color: #092745;
+   background: #EEEADB;
+}
+
+p{
+   margin: 0 0 16px;
+
+}
+
+h1, h2, h3{
+   margin: 0;
+}
+
+
+/* ---------- 3. Skip link ---------- */
+
+/*Sits off to the left, out of normal flow, so it takes no space on the page.*/
+.skip{
+   position: absolute; /* take it out of the normal flow */
+   left: -9999px; /* move it off the left edge of the page */
+   top: 0;
+   background: #092745; /* how it looks once it appears */
+   color: #EEEADB;
+   font-size: 16px;
+   font-weight: 700;
+   padding: 12px 20px;
+   text-decoration: none;
+}
+
+/* When the user presses Tab, it slides back into view. This is the only moment it is visible. */
+.skip:focus {
+   left: 16px;                   /* back to the left edge of the screen */
+   top: 8px;                     /* small gap below the top edge */
+   z-index: 10;                  /* paint on top of the navigation bar */
+   outline: 3px solid #FCC100;   /* yellow ring, hard to miss */
+   outline-offset: 2px;          /* the ring sits 2px outside the box */
+}
+
+
+/* ---------- 4. Breadcrumb ---------- */
+
+/* Same 960px frame as main, so the crumb lines up with the content column instead of the window edge. */
+.breadcrumb {
+   max-width: 960px;
+   margin: 0 auto;
+   padding: 24px 24px 0;
+   font-size: 14px;
+   line-height: 1.45;
+   color: #526575;
+}
+
+.breadcrumb a {
+   color: #526575;
+   text-decoration: underline;
+   text-underline-offset: 2px;
+}
+
+.breadcrumb a:hover {
+   color: #092745;
+}
+
+/* The current page goes bold and Navy: position in the site is signalled by weight as well as colour. */
+.breadcrumb a[aria-current="page"] {
+   color: #092745;
+   font-weight: 700;
+}
+
+.breadcrumb a:focus {
+   outline: 3px solid #092745;
+   outline-offset: 3px;
+}
+
+
+/* ---------- 5. Page frame ---------- */
+main {
+   max-width: 960px;
+   margin: 0 auto;
+   padding: 0 24px 64px;
+}
+
+
+/* ---------- 6. Hero ---------- */
+
+.hero {
+   padding: 48px 0 32px;
+}
+
+/* H1 on the brand scale: Black 900 at 40px with tight leading. */
+.hero h1 {
+   font-size: 40px;
+   font-weight: 900;
+   line-height: 1.1;
+   letter-spacing: -0.01em;
+   margin-bottom: 16px;
+}
+
+/* Lead steps down through colour, not size: 20px stays comfortable to read, Slate marks it as the supporting line. */
+.lead {
+   font-size: 20px;
+   line-height: 1.5;
+   color: #526575;
+   max-width: 660px;
+}
+
+/* Divider under the hero: a Navy hairline at 15% opacity, visible without competing with the h1. */
+hr {
+   border: 0;
+   border-top: 1px solid rgba(9, 39, 69, 0.15);
+   margin: 0;
+}
+
+
+/* ---------- 7. Contact layout ---------- */
+
+/* Two columns on desktop: the form card on the left, the aside on the right. 40px matches the About team row, so panels keep one shared gap. */
+.contact_layout{
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 40px;
+   margin-top: 32px;
+   align-items: start;
+}
+
+/* White panel like the value cards on About: same background and 8px card radius. */
+.contact_form{
+   background: #FFFFFF;
+   padding: 32px;
+   border-radius: 8px;
+}
+
+/* Card heading steps down from the 32px section h2, the same scale used on About's closing panels. */
+.form_card_heading{
+   font-size: 24px;
+   font-weight: 700;
+   line-height: 1.3;
+   margin-bottom: 24px;
+   text-align: center;
+}
+
+
+/* ---------- 8. Form fields ---------- */
+
+/* One vertical rhythm per field: label, control, then the error slot below. */
+.form_group{
+   margin-bottom: 24px;
+}
+
+/* Block label so it sits above the input instead of beside it; 8px ties it to the control. */
+.form_label{
+   display: block;
+   font-size: 16px;
+   font-weight: 700;
+   line-height: 1.4;
+   margin-bottom: 8px;
+}
+
+/* "(required)" steps down to regular weight and Slate, so it does not shout at the reader. */
+.required{
+   font-weight: 400;
+   color: #526575;
+}
+
+/* 44px minimum height keeps every control an easy tap target; width:100% fills the card edge to edge. Controls keep the smaller 4px radius. */
+.form_input{
+   width: 100%;
+   min-height: 44px;
+   padding: 10px 12px;
+   font-family: inherit;
+   font-size: 16px;
+   line-height: 1.4;
+   color: #092745;
+   background: #FFFFFF;
+   border: 1px solid #526575;
+   border-radius: 4px;
+}
+
+/* The textarea keeps a comfortable message box and can be resized only up or down, never sideways. */
+.form_textarea{
+   min-height: 160px;
+   resize: vertical;
+}
+
+/* Placeholder steps down to Slate so it is clearly sample text, not typed content. */
+.form_input::placeholder{
+   color: #526575;
+}
+
+/* Visible focus ring for keyboard users: Navy outline just outside the box. */
+.form_input:focus{
+   outline: 3px solid #092745;
+   outline-offset: 2px;
+}
+
+/* Error slot: red text appears only when the script writes a message into it. Empty slots take no extra line. */
+.form_error{
+   margin: 6px 0 0;
+   font-size: 14px;
+   line-height: 1.45;
+   color: #a83232;
+}
+
+/* Success box starts hidden. The script shows it only when every check passes. */
+.form_success{
+   display: none;
+   margin: 16px 0 24px;
+   padding: 16px;
+   background: #eef6f0;
+   border: 1px solid #1f6b3f;
+   border-radius: 4px;
+   color: #1f6b3f;
+   font-size: 16px;
+   line-height: 1.5;
+}
+
+/* Checkbox label: the box and the text sit on one line with a small gap. */
+.form_checkbox {
+   display: flex;
+   gap: 8px;
+   align-items: baseline;
+}
+
+
+
+/* ---------- 9. Right aside ---------- */
+/* The aside blocks stack in one column with a shared 32px gap. */
+.contact_aside{
+   display: flex;
+   flex-direction: column;
+   gap: 32px;
+}
+
+/* Channel heading uses the same 24px panel heading as the form card. */
+.contact_info_heading{
+   font-size: 24px;
+   font-weight: 700;
+   line-height: 1.3;
+   margin-bottom: 16px;
+}
+
+/* Remove the bullet marks and default list spacing; each channel row becomes a flex line. */
+.contact_list{
+   list-style: none;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+}
+
+.contact_list li{
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   font-size: 16px;
+   line-height: 1.5;
+}
+
+/* Icons do not shrink when the text wraps, so they stay aligned to the first line. */
+.contact_list img{
+   flex-shrink: 0;
+}
+
+/* Channel label stays bold while the address or reply time stays regular. */
+.contact_list span {
+   font-weight: 700;
+}
+
+.contact_list a {
+   color: #092745;
+   text-decoration: underline;
+   text-underline-offset: 2px;
+}
+
+.contact_list a:hover {
+   color: #526575;
+}
+
+/* The plain-text fallback note steps down to Slate and caps its width so it never stretches across the column. */
+.contact_info p{
+   margin-top: 16px;
+   font-size: 16px;
+   line-height: 1.6;
+   color: #526575;
+   max-width: 480px;
+}
+
+
+/* ---------- 10. Photos ---------- */
+
+/* Two photos side by side on desktop; figures have no default margin so the gap comes from the grid. */
+.contact_photos{
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 24px;
+}
+
+.contact_photos figure{
+   margin: 0;
+}
+
+.contact_photos img{
+   display: block;
+   width: 100%;
+   height: 240px;
+   object-fit: cover;
+   border-radius: 4px;
+}
+
+
+/* ---------- 11. Reply steps and privacy note ---------- */
+.next_steps h2,
+.keep_note h2{
+   font-size: 24px;
+   font-weight: 700;
+   line-height: 1.3;
+   margin-bottom: 16px;
+}
+
+/* Ordered list keeps the three reply steps in order; 20px side margin gives the numbers room. */
+.next_steps ol{
+   margin-left: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+}
+
+.next_steps li {
+   padding-left: 8px;
+}
+
+/* Body copy capped at 660px, the same readable measure used on About. */
+.keep_note p{
+   max-width: 660px;
+}
+
+/* ---------- 12. Buttons ---------- */
+
+/* 44px tall with 12/24 padding: the whole block is clickable */
+.btn{
+   display: inline-block;
+   min-height: 44px;
+   padding: 12px 24px;
+   background: #092745;
+   color: #EEEADB;
+   font-family: inherit;
+   font-size: 16px;
+   font-weight: 700;
+   line-height: 1.2;
+   text-decoration: none;
+   border-radius: 4px;
+}
+
+/* Send button sits on the card's right edge */
+.contact_form .btn_dark{
+   display: block;
+   margin-left: auto;
+}
+
+.btn:hover{
+   background: #FCC100;
+   color: #092745;
+}
+
+.btn:focus{
+   outline: 3px solid #092745;
+   outline-offset: 3px;
+}
+
+/* ---------- 13. Small screens ---------- */
+
+/* Below 768px the two-column layout becomes one column, and heading sizes drop one step so the hierarchy survives at 200% zoom. */
+@media (max-width: 768px) {
+   main {
+       padding: 0 20px 48px;
+   }
+
+   .hero {
+       padding: 32px 0 24px;
+   }
+
+   .hero h1 {
+       font-size: 32px;
+   }
+
+   .contact_layout {
+       grid-template-columns: 1fr;
+       gap: 24px;
+       margin-top: 24px;
+   }
+
+   /* 24px instead of 32px: the panel keeps a visible inset on a phone without eating the text width. */
+   .contact_form {
+       padding: 24px;
+   }
+
+   .form_card_heading,
+   .contact_info_heading,
+   .next_steps h2,
+   .keep_note h2 {
+       font-size: 20px;
+   }
+
+   /* Photos stay side by side on the phone with a smaller gap. */
+   .contact_photos {
+       gap: 16px;
+   }
+
+   .contact_photos img {
+   height: 200px;
+   }
+}
+}
+
+.team-content img {max-width:100%;height:auto}
+.team-content :is(.team-row,.contact_layout,.contact_form,.contact_info,.team,.team-card,figure,select) {min-width:0;max-width:100%}
+@media(max-width:48rem){
+ .team-content :is(.team-row,.contact_layout){display:grid;grid-template-columns:minmax(0,1fr)}
+ .team-content .contact_photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .team-content select {width:100%}
+}

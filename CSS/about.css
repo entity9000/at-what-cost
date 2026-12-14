@@ -1,0 +1,462 @@
+@scope (.team-content) {
+/* about.css - AT WHAT COST? / About page
+  Styles this page's content only: hero, the four .section blocks
+  (the third one holds the Q&A), the team panel and the two
+  closing panels (.section-support). Navigation, footer and the
+  group photo are styled in other files.
+
+   Brand palette: Ivory #EEEADB · Navy Blue #092745 · Yellow #FCC100
+   Orange #E99A45 · Blue Grey #526575
+*/
+
+
+/* ---------- 1. Local typeface ---------- */
+/*Upright: every weight from 100 to 900 in one file. 400 body,
+  700 h2, 900 h1 all come from here.*/
+
+
+/*Italic*/
+
+
+
+/* ---------- 2. Base ---------- */
+
+*{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box; /*Border-box keeps padding and borders inside the declared width*/
+}
+
+:scope {
+   margin: 0;
+   font-family: "Archivo", Arial, sans-serif;
+   font-size: 18px;
+   line-height: 1.6;
+   color: #092745;
+   background: #EEEADB;
+}
+
+p{
+   margin: 0 0 16px;
+
+}
+
+h1, h2, h3{
+   margin: 0;
+}
+
+
+/* ---------- 3. Skip link ---------- */
+
+/*Sits off to the left, out of normal flow, so it takes no space on the page.*/
+.skip{
+   position: absolute; /* take it out of the normal flow */
+   left: -9999px; /* move it off the left edge of the page */
+   top: 0;
+   background: #092745; /* how it looks once it appears */
+   color: #EEEADB;
+   font-size: 16px;
+   font-weight: 700;
+   padding: 12px 20px;
+   text-decoration: none;
+}
+
+/* When the user presses Tab, it slides back into view. This is the only moment it is visible. */
+.skip:focus {
+   left: 16px;                   /* back to the left edge of the screen */
+   top: 8px;                     /* small gap below the top edge */
+   z-index: 10;                  /* paint on top of the navigation bar */
+   outline: 3px solid #FCC100;   /* yellow ring, hard to miss */
+   outline-offset: 2px;          /* the ring sits 2px outside the box */
+}
+
+
+/* ---------- 4. Breadcrumb ---------- */
+
+/* Same 960px frame as main, so the crumb lines up with the content column instead of the window edge. */
+.breadcrumb {
+   max-width: 960px;
+   margin: 0 auto;
+   padding: 24px 24px 0;
+   font-size: 14px;
+   line-height: 1.45;
+   color: #526575;
+}
+
+.breadcrumb a {
+   color: #526575;
+   text-decoration: underline;
+   text-underline-offset: 2px;
+}
+
+.breadcrumb a:hover {
+   color: #092745;
+}
+
+/* The current page goes bold and Navy: position in the site is signalled by weight as well as colour. */
+.breadcrumb a[aria-current="page"] {
+   color: #092745;
+   font-weight: 700;
+}
+
+.breadcrumb a:focus {
+   outline: 3px solid #092745;
+   outline-offset: 3px;
+}
+
+
+/* ---------- 5. Page frame ---------- */
+main {
+   max-width: 960px;
+   margin: 0 auto;
+   padding: 0 24px 64px;
+}
+
+
+/* ---------- 6. Hero ---------- */
+
+.hero {
+   padding: 48px 0 32px;
+}
+
+/* H1 on the brand scale: Black 900 at 40px with tight leading. */
+.hero h1 {
+   font-size: 40px;
+   font-weight: 900;
+   line-height: 1.1;
+   letter-spacing: -0.01em;
+   margin-bottom: 16px;
+}
+
+/* Lead steps down through colour, not size: 20px stays comfortable to read, Slate marks it as the supporting line. */
+.lead {
+   font-size: 20px;
+   line-height: 1.5;
+   color: #526575;
+   max-width: 660px;
+}
+
+/* Divider under the hero: a Navy hairline at 15% opacity, visible without competing with the h1. */
+hr {
+   border: 0;
+   border-top: 1px solid rgba(9, 39, 69, 0.15);
+   margin: 0;
+}
+
+
+/* ---------- 7. Content blocks ---------- */
+
+/* One vertical rhythm shared by all four .section blocks.*/
+.section {
+   padding: 56px 0;
+}
+
+/* H2 on the scale: Bold 700 at 32px. */
+.section h2 {
+   font-size: 32px;
+   font-weight: 700;
+   line-height: 1.2;
+   margin-bottom: 16px;
+}
+
+/* Body copy capped at 660px, about 68 characters at 18px, inside the 45–75 measure. Left aligned, never justified. The child selector keeps this off text inside the cards below. */
+.section p {
+   max-width: 660px;
+}
+
+
+/* ---------- 8. What we stand for ---------- */
+/* Three equal columns with one gap; each card brings its own padding, so no extra margins are needed. */
+.values {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 24px;
+   margin-top: 32px;
+}
+
+.values div {
+   background: #FFFFFF;
+   padding: 32px 28px;
+   border-radius: 8px;
+   text-align: center;
+}
+
+/* Icons sit above the heading as a mark. display:block turns the inline image into a box, and the two auto side margins then centre it inside the card.*/
+.values img {
+   display: block;
+   margin: 0 auto 16px auto;
+}
+
+/* 24px keeps the three value names on a shared baseline and one step below the 32px section heading. */
+.values h3 {
+   font-size: 24px;
+   font-weight: 700;
+   line-height: 1.3;
+   margin-bottom: 8px;
+}
+
+.values p {
+   font-size: 16px;
+   line-height: 1.6;
+   margin: 0;
+   text-align: left;
+}
+
+
+/* ---------- 9. Q&A accordion ---------- */
+
+/* Narrower than the page frame: a full 960px row would strand a 20-word question in empty space. */
+#qa {
+   max-width: 780px;
+}
+
+/* The h3 is only a heading wrapper, not a visual element. Inheriting size and weight gives all type control to the button inside it. */
+#qa h3 {
+   font-size: inherit;
+   font-weight: inherit;
+   margin: 0;
+}
+
+/* The whole question row is the hit target: full width, 44px minimum. The hairline lives on the button, so every question is separated from the row above it. */
+.qa-toggle {
+   display: block;
+   width: 100%;
+   min-height: 44px;
+   padding: 20px 0;
+   text-align: left;
+   font-family: inherit;
+   font-size: 20px;
+   font-weight: 700;
+   line-height: 1.3;
+   color: #092745;
+   background: none;
+   border: 0; /* clear all sides first */
+   border-top: 1px solid rgba(9, 39, 69, 0.15); /* then add only the top */
+   cursor: pointer;
+}
+
+/* Underline on hover says "this opens"; the colour stays Navy so contrast never drops. */
+.qa-toggle:hover {
+   text-decoration: underline;
+}
+
+.qa-toggle:focus {
+   outline: 3px solid #092745;
+   outline-offset: 2px;
+}
+
+/* Closed by default. about.js adds and removes .open here*/
+.qa-answer {
+   display: none;
+   max-width: 660px;
+   padding: 0 0 24px;
+}
+
+.qa-answer.open {
+   display: block;
+}
+
+.qa-answer p {
+   margin: 0;
+}
+
+
+/* ---------- 10. Who we are ---------- */
+
+/* Two columns: roster on the left, photo on the right. The 40px gap separates the panel edge from the image edge.*/
+.team-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 40px;
+   align-items: stretch; /* the two columns are the same height, so the photo fills the panel */
+}
+
+.team-row figure {
+   margin: 0;
+   display: flex;
+   flex-direction: column;
+}
+
+.team-row img {
+   display: block;
+   width: 100%;
+   flex: 1; /* Photo fills whatever height the caption does not take. */
+   height: 100%;
+   object-fit: cover; /* Crop the overflow instead of stretching faces or figures. */
+   border-radius: 8px;
+}
+
+.team-row figcaption {
+   margin-top: 8px;
+   font-size: 14px;
+   line-height: 1.45;
+   color: #526575;
+}
+
+
+
+/* Same Ivory panel and 4px radius as the value cards, so the two sections read as parts of one system. */
+.team-card {
+   background: #FFFFFF;
+   padding: 40px;
+   border-radius: 8px;
+}
+
+/* Extra gap under the heading: the four names need air to scan as four separate entries. */
+.team-card h2 {
+   margin-bottom: 24px;
+}
+
+.team-card p {
+   margin: 0 0 20px;
+   font-size: 18px;
+   font-weight: 700;
+   line-height: 1.4;
+}
+
+/* display: block puts the page list on its own line whatever the length of the name; 4px keeps it tied to the name above. */
+.team-card span {
+   display: block;
+   margin-top: 4px;
+   font-size: 16px;
+   font-weight: 400;
+   color: #526575;
+}
+
+
+/* ---------- 11. Closing panels ---------- */
+
+/* Two columns on the same 24px gap as .values. A separate class because this block needs the grid while .section stays one column. */
+.section-support {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 24px;
+   padding: 56px 0 0;
+}
+
+/* Ivory panel like the cards above. Flex column lets the button drop to the bottom edge. */
+.section-support div {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   background: #FFFFFF;
+   padding: 32px;
+   border-radius: 8px;
+}
+
+/* Card heading steps down from the 32px section h2, so the panel keeps its own scale. */
+.section-support h2 {
+   font-size: 24px;
+   font-weight: 700;
+   line-height: 1.3;
+   margin-bottom: 12px;
+}
+
+.section-support p {
+   font-size: 16px;
+   line-height: 1.6;
+   margin: 0 0 24px;
+}
+
+/* margin-top:auto keeps the button on the bottom edge; the two auto side margins absorb the free space and centre it horizontally. */
+.section-support .btn {
+   margin-top: auto;
+   margin-left: auto;
+   margin-right: auto;
+}
+
+/* ---------- 12. Buttons ---------- */
+
+/* 44px tall with 12/24 padding: the whole block is clickable, which is the "buttons sized and spaced appropriately" item. */
+.btn {
+   display: inline-block;
+   min-height: 44px;
+   padding: 12px 24px;
+   background: #092745;
+   color: #EEEADB;
+   font-family: inherit;
+   font-size: 16px;
+   font-weight: 700;
+   line-height: 1.2;
+   text-decoration: none;
+   border-radius: 4px;
+}
+
+.btn:hover {
+   background: #FCC100;
+   color: #092745;
+}
+
+.btn:focus {
+   outline: 3px solid #092745;
+   outline-offset: 3px;
+}
+
+/* ---------- 13. Small screens ---------- */
+
+/* Below 768px every grid becomes one column, and heading sizes drop one step so the hierarchy survives at 200% zoom. */
+@media (max-width: 768px) {
+   main {
+       padding: 0 20px 48px;
+   }
+
+   .hero {
+       padding: 32px 0 24px;
+   }
+
+   /* 32px keeps the title inside three lines on a 375px screen. */
+   .hero h1 {
+       font-size: 32px;
+   }
+
+   .section {
+       padding: 40px 0;
+   }
+
+   .section h2 {
+       font-size: 26px;
+   }
+
+   .values {
+       grid-template-columns: 1fr;
+   }
+
+   .section-support{
+       display: flex;
+       flex-direction: column-reverse;
+       gap: 24px;
+   }
+
+   .values h3 {
+       font-size: 20px;
+   }
+
+   /* 24px instead of 40px: the panel keeps a visible inset on a phone without eating the text width. */
+   .team-card,
+   .section-support div {
+       padding: 24px;
+   }
+
+   /* 18px lets the longest question fit two lines on a phone. */
+   .qa-toggle {
+       font-size: 18px;
+       padding: 16px 0;
+   }
+
+   /* One column on a phone: stacking reads better than two 160px slivers. */
+   .team-row {
+       grid-template-columns: 1fr;
+       gap: 24px;
+   }
+}
+}
+
+.team-content img {max-width:100%;height:auto}
+.team-content :is(.team-row,.contact_layout,.contact_form,.contact_info,.team,.team-card,figure,select) {min-width:0;max-width:100%}
+@media(max-width:48rem){
+ .team-content :is(.team-row,.contact_layout){display:grid;grid-template-columns:minmax(0,1fr)}
+ .team-content .contact_photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .team-content select {width:100%}
+}
+
+.team-content .team-row{grid-template-columns:minmax(0,1fr)}

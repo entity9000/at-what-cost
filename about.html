@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>About Us - AT WHAT COST?</title>
+
+   <!--CSS-->
+   <link rel="stylesheet" href="CSS/common.css">
+<link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="CSS/about.css">
+    <link rel="icon" type="image/png" href="Assets/favicon.png">
+</head>
+<body id="top">
+
+  
+
+   <header id="header">
+        <div class="container">
+
+            <!-- Website Logo -->
+            <a href="index.html" class="logo">
+                <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+            </a>
+
+            <!-- Main Navigation -->
+            <nav id="nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="news.html">News</a>
+                <a href="community.html">Community</a>
+                <a href="stories.html">Stories</a>
+                <a href="about.html">About Us</a>
+                <a href="petition.html">Petition</a>
+                <a href="contact.html">Contact Us</a>
+
+                <!-- Add the href when the team confirms the filename. -->
+                <a href="financial.html">Financial Resources</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+
+                <!-- Search Button -->
+                <button type="button" id="search">
+                    <img src="Assets/icons/solid-magnifying-glass.svg" alt="Search" width="20" height="20">
+                </button>
+
+                <!-- Login Button -->
+                <button type="button" id="login">Login</button>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="menu" aria-controls="nav" aria-expanded="false">
+                    <img src="Assets/icons/solid-bars.svg" alt="Menu" width="24" height="24">
+                </button>
+
+            </div>
+<!-- End .nav-actions -->
+
+        </div>
+<!-- End header .container -->
+    </header>
+
+    <div class="team-content">
+<!-- Skip link is the first focusable element: keyboard users can jump past the menu in one Tab. -->
+   <a href="#main" class="skip">Skip to main content</a>
+
+
+   <!--header-->
+        <!--Nav Bar-->
+
+
+   <!-- Breadcrumb answers "where am I": the second nav needs its own label so it is not read as the main menu. -->
+   <nav class="breadcrumb" aria-label="Breadcrumb">
+       <a href="index.html">Home</a> / <a href="about.html" aria-current="page">About Us</a>
+   </nav>
+
+   <main id="main" tabindex="-1">
+       <!-- Hero Section -->
+       <div class="hero">
+           <h1 id="section-about-at-what-cost">About AT WHAT COST?</h1>
+           <p class="lead">AT WHAT COST? is a student-run platform that explains what is happening to OSAP, in plain language, and shows how those decisions land on real students in Ontario.</p>
+       </div>
+
+       <hr>
+
+       <!-- Four blocks share .section so the vertical rhythm is defined once in CSS. -->
+       <section class="section">
+           <h2 id="section-why-we-exist">Why we exist</h2>
+           <p>OSAP changes every year, and the announcements rarely arrive in language students can use. Eligibility rules, deadlines, and repayment terms are published for institutions, then repeated in news stories that assume you already know the background.</p>
+           <p>We do the translation work: one change at a time, in plain sentences, with a link to the document it came from. Then we ask students what the change actually did to their term, and we publish that too.</p>
+       </section>
+
+       <section class="section">
+           <h2 id="section-what-we-stand-for">What we stand for</h2>
+           <div class="values">
+               <!-- Icons are decorative: the h3 names the value, so empty alt avoids announcing it twice. -->
+                <div>
+                   <img src="Assets/icons/universal-access-solid-full.svg" width="40" height="40" alt="">
+                   <h3 id="section-accessibility">Accessibility</h3>
+                   <p>Plain language, 16px type, strong contrast, and a layout that works on a phone in a dorm room. If a page fails that test, it is not finished.</p>
+                </div>
+
+                <div>
+                   <img src="Assets/icons/users-solid-full.svg" width="40" height="40" alt="">
+                   <h3 id="section-community">Community</h3>
+                   <p>The stories on this site come from students. Every submission is edited with the writer and published with their name if they want it there.</p>
+                </div>
+
+                <div>
+                   <img src="Assets/icons/hand-back-fist-solid-full.svg" width="40" height="40" alt="">
+                   <h3 id="section-empowerment">Empowerment</h3>
+                   <p>Every explainer ends with something you can do this week: check a deadline, file an appeal, send a letter, ask for help.</p>
+                </div>
+
+           </div>
+       </section>
+
+       <section id="qa" class="section">
+           <h2 id="section-q-a">Q&amp;A</h2>
+           <div>
+               <h3 id="section-q1-new-to-osap-where-should-i-start">
+                   <button type="button" class="qa-toggle" aria-expanded="false" aria-controls="a1">Q1. New to OSAP? Where should I start?</button>
+               </h3>
+               <div class="qa-answer" id="a1">
+                   <p>Start with OSAP Explained to learn how the program works, understand recent changes, and discover what they mean for students.</p>
+               </div>
+           </div>
+
+           <div>
+               <h3 id="section-q2-want-to-know-how-osap-changes-affect-students">
+                   <button type="button" class="qa-toggle" aria-expanded="false" aria-controls="a2">Q2. Want to know how OSAP changes affect students?</button>
+               </h3>
+               <div class="qa-answer" id="a2">
+                   <p>Visit Student Stories to hear real experiences from students and understand how funding changes impact their education and daily lives.</p>
+               </div>
+           </div>
+
+             <div>
+               <h3 id="section-q3-need-financial-support-where-can-i-find-help">
+                   <button type="button" class="qa-toggle" aria-expanded="false" aria-controls="a3">Q3. Need financial support? Where can I find help?</button>
+               </h3>
+               <div class="qa-answer" id="a3">
+                   <p>Explore Financial Resources to find emergency funding, alternative financial assistance, and useful application deadlines.</p>
+               </div>
+           </div>
+
+            <div>
+               <h3 id="section-q4-how-can-i-make-my-voice-heard">
+                   <button type="button" class="qa-toggle" aria-expanded="false" aria-controls="a4">Q4. How can I make my voice heard?</button>
+               </h3>
+               <div class="qa-answer" id="a4">
+                   <p>You can participate in our petitions, share your opinions, and join community discussions to raise awareness and advocate for students affected by OSAP changes.</p>
+               </div>
+           </div>
+
+       </section>
+
+       <section class="section team-row">
+           <div class="team">
+               <div class="team-card">
+                   <h2 id="section-who-we-are">Who we are</h2>
+                   <p>Chris Zhang<span>Home, News</span></p>
+                   <p>Esther Wu<span>Community, Financial Resources</span></p>
+                   <p>Siyi Wu<span>About, Contact</span></p>
+                   <p>Shurui Guo<span>Petition, Stories</span></p>
+               </div>
+           </div>
+
+           <!-- figure ties the caption to the photo; width and height stop the layout jumping while it loads. -->
+           </section>
+
+       <!-- Two closing panels: .section-support sets the two-column grid and its own top spacing. -->
+       <div class="section-support">
+           <div>
+               <h2 id="section-accessibility-2">Accessibility</h2>
+               <p>Body text is 16px or larger, text contrast meets WCAG 2.2 AA (4.5:1), every image has alt text, and every button or link is at least 44 by 44 pixels. The whole site runs from a local folder with no internet connection, and every page works with a keyboard alone.</p>
+               <a class="btn" href="contact.html#contact_form">Report a barrier</a>
+           </div>
+
+           <div>
+               <h2 id="section-how-we-work">How we work</h2>
+               <p>Every policy claim on this site links to the government page or PDF it came from, with the date we last checked it. When a rule changes, we update the page and add a dated note at the top saying what changed. If we get something wrong, write to us: corrections are published within two working days.</p>
+               <a class="btn" href="contact.html">Tell us what we missed</a>
+           </div>
+       </div>
+
+   </main>
+
+
+
+
+
+
+
+
+   <!--External JS-->
+   </div>
+<footer id="footer">
+        <!-- Shared return link for desktop and mobile. -->
+        <a class="back_to_top" href="#top" hidden>
+            <img src="Assets/icons/solid-arrow-up.svg" width="16" height="16" alt="">
+            <span>Back to top</span>
+        </a>
+        <div class="container">
+            <div class="footer-content">
+
+                <!-- Brand Logo and Purpose -->
+                <div class="footer-brand">
+                    <a href="index.html">
+                        <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+                    </a>
+
+                    <p>
+                        Student-led news, resources and advocacy for
+                        a more affordable education in Ontario.
+                    </p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <h2>Quick Links</h2>
+                    <a href="index.html">Home</a>
+                    <a href="news.html">News</a>
+                    <a href="community.html">Community</a>
+                </nav>
+
+                <div class="footer-links">
+                    <h2>About the Project</h2>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+            </div>
+<!-- End .footer-content -->
+
+            <p class="footer-copyright">
+                © 2026 At What Cost? All rights reserved.
+            </p>
+        </div>
+<!-- End footer .container -->
+    </footer>
+
+    <script src="JavaScript/news-data.js"></script><script src="JavaScript/search-index.js"></script><script src="JavaScript/common.js"></script><script src="JavaScript/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Petition &amp; Advocacy | At What Cost</title>
+
+    <link rel="stylesheet" href="CSS/common.css">
+<link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="CSS/petition.css">
+    <link rel="icon" type="image/png" href="Assets/favicon.png">
+</head>
+
+<body id="top">
+
+    <header id="header">
+        <div class="container">
+
+            <!-- Website Logo -->
+            <a href="index.html" class="logo">
+                <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+            </a>
+
+            <!-- Main Navigation -->
+            <nav id="nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="news.html">News</a>
+                <a href="community.html">Community</a>
+                <a href="stories.html">Stories</a>
+                <a href="about.html">About Us</a>
+                <a href="petition.html">Petition</a>
+                <a href="contact.html">Contact Us</a>
+
+                <!-- Add the href when the team confirms the filename. -->
+                <a href="financial.html">Financial Resources</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+
+                <!-- Search Button -->
+                <button type="button" id="search">
+                    <img src="Assets/icons/solid-magnifying-glass.svg" alt="Search" width="20" height="20">
+                </button>
+
+                <!-- Login Button -->
+                <button type="button" id="login">Login</button>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="menu" aria-controls="nav" aria-expanded="false">
+                    <img src="Assets/icons/solid-bars.svg" alt="Menu" width="24" height="24">
+                </button>
+
+            </div>
+<!-- End .nav-actions -->
+
+        </div>
+<!-- End header .container -->
+    </header>
+
+    <div class="team-content petition-page">
+<main class="petition-container" id="main">
+
+        <section class="petition-hero">
+
+            <div class="hero-content">
+
+                <h1 id="section-petition-advocacy">Petition &amp; Advocacy</h1>
+
+                <p>
+                    Make your voice heard and take action for
+                    fairer, more accessible student financial support.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#petition-form" class="primary-button">
+                        Sign the Petition
+                    </a>
+
+                    <a href="#advocacy" class="secondary-button">
+                        Learn About the Issue
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="Assets/stories/student-advocacy.jpg" alt="Three students working together with documents and a laptop on campus" width="6000" height="4000">
+            </div>
+
+        </section>
+
+
+        <section class="advocacy-section" id="advocacy">
+
+            <h2 id="section-what-are-we-advocating-for">What Are We Advocating For?</h2>
+
+            <div class="advocacy-grid">
+
+                <div class="advocacy-card">
+
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+
+                    <h3 id="section-protect-osap-grants">Protect OSAP Grants</h3>
+
+                    <p>
+                        Maintain and strengthen non-repayable
+                        financial support for students.
+                    </p>
+
+                </div>
+
+                <div class="advocacy-card">
+
+                    <i class="fa-solid fa-dollar-sign" aria-hidden="true"></i>
+
+                    <h3 id="section-reduce-financial-barriers">Reduce Financial Barriers</h3>
+
+                    <p>
+                        Address the rising cost of tuition,
+                        rent, and daily living expenses.
+                    </p>
+
+                </div>
+
+                <div class="advocacy-card">
+
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+
+                    <h3 id="section-support-equitable-access">Support Equitable Access</h3>
+
+                    <p>
+                        Ensure all students can pursue post-secondary
+                        education, regardless of their financial background.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="current-petition-section">
+
+            <h2 id="section-current-petition">Current Petition</h2>
+
+            <div class="current-petition">
+
+                <div class="petition-information">
+
+                    <span class="petition-tag">Grants &amp; Bursaries</span>
+
+                    <h3 id="section-protect-student-financial-aid">Protect Student Financial Aid</h3>
+
+                    <p>
+                        Call on the government to reconsider OSAP cuts
+                        and restore sustainable, need-based funding
+                        for Ontario students.
+                    </p>
+
+                </div>
+
+                <div class="petition-statistics">
+
+                    <div class="signature-numbers">
+
+                        <div class="collected-signatures">
+
+                            <span class="signature-count" id="signature-count">
+                                1,248
+                            </span>
+
+                            <p>Signatures collected</p>
+
+                        </div>
+
+                        <div class="target-signatures">
+
+                            <span class="signature-target">5,000</span>
+
+                            <p>Target signatures</p>
+
+                        </div>
+
+                    </div>
+
+                    <progress id="petition-progress" class="petition-progress" value="1248" max="5000" aria-label="Petition signature progress">
+                        25%
+                    </progress>
+
+                    <div class="progress-information">
+
+                        <span id="progress-percentage">
+                            25% of our goal reached
+                        </span>
+
+                        <span id="remaining-signatures">
+                            3,752 to go
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="petition-form-section" id="petition-form">
+
+            <h2 id="section-sign-the-petition-form">Sign the Petition Form</h2>
+
+            <p class="form-intro">
+                Add your voice to support fairer, more accessible
+                student financial aid.
+            </p>
+
+            <p class="required-note">
+                Fields marked with * are required.
+            </p>
+
+            <form id="signature-form" action="#petition-form" method="post">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+
+                        <input type="text" id="full-name" name="full-name" placeholder="e.g. Alex Chen" autocomplete="name" aria-describedby="name-error" required>
+
+                        <p id="name-error" class="error-message" aria-live="polite"></p>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+
+                        <input type="email" id="email" name="email" placeholder="e.g. alex@example.com" autocomplete="email" aria-describedby="email-error" required>
+
+                        <p id="email-error" class="error-message" aria-live="polite"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postal-code">Postal Code *</label>
+
+                        <input type="text" id="postal-code" name="postal-code" placeholder="e.g. M1C 1A4" autocomplete="postal-code" aria-describedby="postal-error" required>
+
+                        <p id="postal-error" class="error-message" aria-live="polite"></p>
+                    </div>
+
+                    <div class="consent-field">
+
+                        <div class="consent-group">
+
+                            <input type="checkbox" id="consent" name="consent" aria-describedby="consent-error" required>
+
+                            <label for="consent">
+                                I agree to the Privacy Policy and consent
+                                to the use of my personal information
+                                for this petition. *
+                            </label>
+
+                        </div>
+
+                        <p id="consent-error" class="error-message" aria-live="polite"></p>
+
+                    </div>
+
+                    <div class="privacy-note">
+
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+
+                        <p>
+                            Your personal information will only be used for this petition.
+                        </p>
+
+                    </div>
+
+                    <div class="submit-group">
+
+                        <button type="submit" class="submit-button" disabled>
+                            Submit Signature
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p id="form-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <section class="take-action-section">
+
+            <h2 id="section-take-action">Take Action</h2>
+
+            <p class="action-intro">
+                Make a difference beyond signing the petition.
+                Explore more ways to get involved.
+            </p>
+
+            <div class="action-grid">
+
+                <div class="action-card">
+
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+
+                    <h3 id="section-share-the-petition">Share the Petition</h3>
+
+                    <p>
+                        Help raise awareness by sharing the petition
+                        with your friends and community.
+                    </p>
+
+                    <div class="action-card-bottom">
+
+                        <button type="button" class="action-link" id="share-petition">
+                            Share Petition
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="action-card">
+
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+
+                    <h3 id="section-read-policy-resources">Read Policy Resources</h3>
+
+                    <p>
+                        Learn more about OSAP, student financial aid,
+                        and related policy changes.
+                    </p>
+
+                    <div class="action-card-bottom">
+
+                        <a class="action-link" href="financial.html">
+                            Explore Resources
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="action-card">
+
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+
+                    <h3 id="section-explore-student-organizations">Explore Student Organizations</h3>
+
+                    <p>
+                        Connect with student groups and learn about
+                        ongoing advocacy initiatives.
+                    </p>
+
+                    <div class="action-card-bottom">
+
+                        <a class="action-link" href="community.html">Visit Community <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    </div>
+<footer id="footer">
+        <!-- Shared return link for desktop and mobile. -->
+        <a class="back_to_top" href="#top" hidden>
+            <img src="Assets/icons/solid-arrow-up.svg" width="16" height="16" alt="">
+            <span>Back to top</span>
+        </a>
+        <div class="container">
+            <div class="footer-content">
+
+                <!-- Brand Logo and Purpose -->
+                <div class="footer-brand">
+                    <a href="index.html">
+                        <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+                    </a>
+
+                    <p>
+                        Student-led news, resources and advocacy for
+                        a more affordable education in Ontario.
+                    </p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <h2>Quick Links</h2>
+                    <a href="index.html">Home</a>
+                    <a href="news.html">News</a>
+                    <a href="community.html">Community</a>
+                </nav>
+
+                <div class="footer-links">
+                    <h2>About the Project</h2>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+            </div>
+<!-- End .footer-content -->
+
+            <p class="footer-copyright">
+                © 2026 At What Cost? All rights reserved.
+            </p>
+        </div>
+<!-- End footer .container -->
+    </footer>
+
+    <script src="JavaScript/news-data.js"></script><script src="JavaScript/search-index.js"></script><script src="JavaScript/common.js"></script><script src="JavaScript/petition.js"></script>
+</body>
+
+</html>

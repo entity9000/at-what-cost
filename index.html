@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page Settings -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Home | At What Cost?</title>
+
+    <!-- Load shared styles before home page styles. -->
+    <link rel="stylesheet" href="CSS/common.css">
+<link rel="stylesheet" href="CSS/home.css">
+    <link rel="icon" type="image/png" href="Assets/favicon.png">
+</head>
+
+<body id="top">
+    <header id="header">
+        <div class="container">
+
+            <!-- Website Logo -->
+            <a href="index.html" class="logo">
+                <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+            </a>
+
+            <!-- Main Navigation -->
+            <nav id="nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="news.html">News</a>
+                <a href="community.html">Community</a>
+                <a href="stories.html">Stories</a>
+                <a href="about.html">About Us</a>
+                <a href="petition.html">Petition</a>
+                <a href="contact.html">Contact Us</a>
+
+                <!-- Add the href when the team confirms the filename. -->
+                <a href="financial.html">Financial Resources</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+
+                <!-- Search Button -->
+                <button type="button" id="search">
+                    <img src="Assets/icons/solid-magnifying-glass.svg" alt="Search" width="20" height="20">
+                </button>
+
+                <!-- Login Button -->
+                <button type="button" id="login">Login</button>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="menu" aria-controls="nav" aria-expanded="false">
+                    <img src="Assets/icons/solid-bars.svg" alt="Menu" width="24" height="24">
+                </button>
+
+            </div>
+<!-- End .nav-actions -->
+
+        </div>
+<!-- End header .container -->
+    </header>
+
+    <!-- Header and Navigation -->
+    <!-- Main Content -->
+    <main id="main">
+        <div class="container">
+
+            <!-- Hero Section -->
+            <section class="hero">
+
+                <!-- Hero Text -->
+                <div class="hero-text">
+                    <p class="hero-label">Ontario Student Aid</p>
+
+                    <h1 id="section-at-what-cost">At What Cost?</h1>
+
+                    <p class="hero-description">
+                        Student-led news, resources and advocacy for a more
+                        affordable education in Ontario.
+                    </p>
+
+                    <!-- Link to the news page -->
+                    <a href="news.html" class="primary-btn">
+                        Explore News
+                        <img src="Assets/icons/solid-arrow-right.svg" alt="" width="16" height="16">
+                    </a>
+                </div>
+<!-- End .hero-text -->
+
+                <!-- Hero Video -->
+                <div class="hero-video">
+                    <video controls preload="metadata" poster="Assets/osap.png" src="Assets/MEDE102_Rough Cut_Shuhao_Zhang_3.mp4">Your browser does not support video playback.</video>
+</div>
+
+            </section><!-- End .hero -->
+
+            <!-- News and Community Section -->
+            <div class="home-content">
+
+                <!-- Left Column: Explore News -->
+                <section class="explore-news">
+
+                    <!-- News Section Header -->
+                    <div class="section-header">
+                        <h2 id="section-explore-news">Explore News</h2>
+
+                        <a href="news.html" class="view-all">
+                            View all
+                            <img src="Assets/icons/solid-arrow-right.svg" alt="" width="14" height="14">
+                        </a>
+                    </div>
+
+                    <!-- News Category Filters -->
+                    <div id="filters">
+                        <button type="button" class="filter-btn active">All Categories</button>
+                        <button type="button" class="filter-btn">Tuition &amp; Education</button>
+                        <button type="button" class="filter-btn">Living Cost</button>
+                        <button type="button" class="filter-btn">Financial Stress</button>
+                        <button type="button" class="filter-btn">Changes in Education Plans</button>
+                    </div>
+
+                    <!-- JavaScript inserts news cards for the selected category here. -->
+                    <div id="home-news" class="news-grid"></div>
+
+                </section><!-- End .explore-news -->
+
+                <!-- Right Column: Community Forum -->
+                <section class="community-forum">
+                    <h2 id="section-community-forum">Community Forum</h2>
+
+                    <!-- Featured community post -->
+                    <div id="featured-post" class="forum-card">
+
+                        <!-- The avatar, author and question link to the same thread. -->
+                        <a class="forum-post-link" href="community.html#discussion-01">
+
+                            <!-- The outer row holds both the avatar and the username. -->
+                            <span class="forum-author">
+                                <span class="forum-avatar">
+                                    <img src="Assets/icons/solid-user.svg" alt="" width="16" height="16">
+                                </span>
+
+                                <span>Mark Wang</span>
+                            </span>
+
+                            <p class="forum-question">
+                                How are you managing tuition and living costs?
+                            </p>
+                        </a>
+
+                        <!-- Keep the action buttons outside the post link. -->
+                        <div class="forum-actions">
+                            <button type="button" id="forum-like" aria-label="Like post" aria-pressed="false">
+                                <img src="Assets/icons/regular-heart.svg" alt="" width="16" height="16">
+                                <span id="forum-like-count">24</span>
+                            </button>
+
+                            <a class="forum-replies" href="community.html#discussion-01">6 replies</a>
+
+                            <button type="button" id="forum-save" aria-label="Save post" aria-pressed="false">
+                                <img src="Assets/icons/regular-bookmark.svg" alt="" width="16" height="16">
+                            </button>
+                        </div>
+<!-- End .forum-actions -->
+
+                    </div>
+<!-- End #featured-post -->
+                </section><!-- End .community-forum -->
+
+            </div>
+<!-- End .home-content -->
+
+        </div>
+<!-- End main .container -->
+    </main>
+
+    <!-- Footer -->
+    <!-- JavaScript Files -->
+    <!-- Load news data and shared functions before the home page script. -->
+    <footer id="footer">
+        <!-- Shared return link for desktop and mobile. -->
+        <a class="back_to_top" href="#top" hidden>
+            <img src="Assets/icons/solid-arrow-up.svg" width="16" height="16" alt="">
+            <span>Back to top</span>
+        </a>
+        <div class="container">
+            <div class="footer-content">
+
+                <!-- Brand Logo and Purpose -->
+                <div class="footer-brand">
+                    <a href="index.html">
+                        <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+                    </a>
+
+                    <p>
+                        Student-led news, resources and advocacy for
+                        a more affordable education in Ontario.
+                    </p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <h2>Quick Links</h2>
+                    <a href="index.html">Home</a>
+                    <a href="news.html">News</a>
+                    <a href="community.html">Community</a>
+                </nav>
+
+                <div class="footer-links">
+                    <h2>About the Project</h2>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+            </div>
+<!-- End .footer-content -->
+
+            <p class="footer-copyright">
+                © 2026 At What Cost? All rights reserved.
+            </p>
+        </div>
+<!-- End footer .container -->
+    </footer>
+
+    <script src="JavaScript/news-data.js"></script><script src="JavaScript/search-index.js"></script><script src="JavaScript/common.js"></script><script src="JavaScript/home.js"></script>
+</body>
+</html>

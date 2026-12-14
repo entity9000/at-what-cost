@@ -1,0 +1,812 @@
+/* General Styling */
+.petition-page * {
+    box-sizing: border-box; /* Includes padding and borders in the total element size. */
+}
+
+.petition-page {
+    margin: 0;
+    font-family: "Archivo", sans-serif;
+    background-color: #EEEADB;
+    color: #092745;
+    font-size: 1rem;
+    line-height: 1.6; /* Provides comfortable spacing between lines of text. */
+}
+
+
+/* Main Container */
+.petition-page .petition-container {
+    width: 80%;
+    max-width: 1200px; /* Prevents the content from becoming too wide on large screens. */
+    margin: 0 auto; /* Centers the main container horizontally. */
+    padding: 32px 0 64px;
+}
+
+
+/* Default Text Margins */
+.petition-page main h1,
+.petition-page main h2,
+.petition-page main h3,
+.petition-page main p {
+    margin: 0; /* Removes default browser margins for consistent spacing. */
+}
+
+
+/* Section Spacing */
+.petition-page main section {
+    margin-bottom: 48px; /* Creates consistent spacing between page sections. */
+}
+
+
+/* Page Headings */
+.petition-page main h1 {
+    font-size: 3rem;
+    font-weight: 800; /* Makes the main heading stand out in the visual hierarchy. */
+    line-height: 1.2;
+    color: #092745;
+    margin-bottom: 32px;
+}
+
+.petition-page main h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #092745;
+    margin-bottom: 24px;
+}
+
+.petition-page main h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* Button and Input Font */
+.petition-page main button,
+.petition-page main input {
+    font-family: "Archivo", sans-serif; /* Maintains consistent typography across form controls. */
+}
+
+
+/* Navigation and Footer Placeholders */
+.petition-page .nav-placeholder {
+    width: 100%;
+    height: 80px;
+    background-color: #092745;
+}
+
+.petition-page .footer-placeholder {
+    width: 100%;
+    height: 100px;
+    background-color: #092745;
+}
+
+
+/* Hero Section */
+
+.petition-page .petition-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Creates two equal-width columns for the text and image. */
+    gap: 32px;
+    align-items: center; /* Vertically centers the text beside the image. */
+}
+
+.petition-page .hero-content p {
+    max-width: 550px; /* Limits the line length to improve readability. */
+    font-size: 1.25rem;
+    line-height: 1.8; /* Adds more space between lines in the introduction. */
+    color: #526575;
+}
+
+
+/* Hero Buttons */
+
+.petition-page .hero-buttons {
+    display: flex;
+    flex-wrap: wrap; /* Allows the buttons to move to another line when space is limited. */
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.petition-page .primary-button,
+.petition-page .secondary-button {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 30px; /* Creates a rounded button shape. */
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s; /* Creates a smooth background colour change on hover. */
+}
+
+
+/* Primary Button */
+.petition-page .primary-button {
+    background-color: #FCC100; /* Highlights the main call-to-action button. */
+    color: #092745;
+    border: none;
+}
+
+.petition-page .primary-button:hover {
+    background-color: #E99A45;
+}
+
+
+/* Secondary Button */
+.petition-page .secondary-button {
+    background-color: transparent;
+    color: #092745;
+    border: 1px solid #092745; /* Distinguishes the secondary button from the primary button. */
+}
+
+.petition-page .secondary-button:hover {
+    background-color: #092745;
+    color: #FFFFFF;
+}
+
+
+/* Hero Image */
+.petition-page .hero-image {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden; /* Keeps the image within the rounded corners. */
+}
+
+.petition-page .hero-image img {
+    display: block; /* Removes the default space below an inline image. */
+    width: 100%;
+    height: auto; /* Preserves the original image proportions as its width changes. */
+}
+
+
+/* Advocacy Grid Layout */
+.petition-page .advocacy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Arranges the advocacy cards into three equal columns. */
+    align-items: stretch; /* Keeps the cards in each row the same height. */
+    gap: 24px;
+}
+
+
+/* Advocacy Cards */
+.petition-page .advocacy-card {
+    display: flex;
+    flex-direction: column; /* Arranges the icon, heading and description vertically. */
+    background-color: #EEEADB;
+    border: 1px solid #526575;
+    border-top: 5px solid #E99A45; /* Adds an orange accent to highlight each advocacy goal. */
+    border-radius: 8px;
+    padding: 28px;
+    min-width: 0; /* Allows the card to shrink within its grid column. */
+}
+
+
+/* Advocacy Card Icons */
+.petition-page .advocacy-card>i {
+    font-size: 2.125rem;
+    color: #092745;
+    width: 44px;
+    height: 36px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+
+/* Advocacy Card Text */
+.petition-page .advocacy-card h3 {
+    min-height: 1.4em; /* Reserves a minimum amount of space for each card heading. */
+    color: #092745;
+    margin-bottom: 16px;
+}
+
+.petition-page .advocacy-card p {
+    font-size: 1rem;
+    color: #526575;
+    line-height: 1.6;
+}
+
+
+/* Current Petition Section */
+.petition-page .current-petition {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr; /* Gives slightly more space to the petition information. */
+    align-items: center;
+    gap: 32px;
+    background-color: #092745;
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 36px;
+}
+
+
+/* Petition Category Tag */
+.petition-page .petition-tag {
+    display: inline-block;
+    background-color: #E99A45;
+    color: #092745;
+    padding: 5px 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+
+/* Petition Information */
+.petition-page main .petition-information h3 {
+    font-size: 1.625rem;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+}
+
+.petition-page .petition-information p {
+    color: #EEEADB;
+    font-size: 1rem;
+}
+
+
+/* Signature Statistics Layout */
+.petition-page .petition-statistics {
+    border-left: 1px solid #526575; /* Visually separates the petition information from the statistics. */
+    padding-left: 32px;
+    min-width: 0;
+}
+
+.petition-page .signature-numbers {
+    display: flex;
+    justify-content: space-between; /* Positions the collected and target signatures on opposite sides. */
+    align-items: flex-end; /* Aligns the statistics at the bottom despite different number sizes. */
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+/* Collected and Target Signatures */
+.petition-page .signature-count {
+    display: block;
+    font-size: 2.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #FCC100; /* Draws attention to the current number of signatures. */
+}
+
+.petition-page .signature-target {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.petition-page .target-signatures {
+    text-align: right;
+}
+
+.petition-page main .signature-numbers p {
+    color: #EEEADB;
+    font-size: 0.875rem;
+    margin-top: 6px;
+}
+
+
+/* Petition Progress Bar */
+.petition-page .petition-progress {
+    appearance: none; /* Removes the default browser appearance of the progress bar. */
+    display: block;
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: #526575;
+    accent-color: #FCC100; /* Sets the accent colour where native progress styling is supported. */
+    overflow: hidden; /* Keeps the progress indicator within the rounded bar. */
+    margin: 20px 0 8px;
+}
+
+
+/* Progress Bar Browser Styles */
+.petition-page .petition-progress::-webkit-progress-bar {
+    background-color: #526575; /* Styles the progress bar background in WebKit-based browsers. */
+    border-radius: 10px;
+}
+
+.petition-page .petition-progress::-webkit-progress-value {
+    background-color: #FCC100; /* Styles the completed portion in WebKit-based browsers. */
+    border-radius: 10px;
+}
+
+.petition-page .petition-progress::-moz-progress-bar {
+    background-color: #FCC100; /* Styles the completed portion of the progress bar in Firefox. */
+    border-radius: 10px;
+}
+
+
+/* Progress Information */
+.petition-page .progress-information {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Allows the progress information to wrap on smaller screens. */
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: #EEEADB;
+}
+
+
+/* Sign the Petition Form */
+.petition-page .petition-form-section {
+    background-color: #FFFFFF; /* Separates the form visually from the main page background. */
+    border-radius: 8px;
+    padding: 36px;
+}
+
+
+/* Form Title and Introduction */
+.petition-page .petition-form-section h2 {
+    margin-bottom: 10px;
+}
+
+.petition-page .form-intro {
+    color: #526575;
+    font-size: 1rem;
+}
+
+.petition-page main .required-note {
+    color: #526575;
+    font-size: 0.8125rem;
+    margin-top: 10px;
+}
+
+
+/* Form Layout */
+.petition-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Organizes the form fields into two equal columns. */
+    gap: 20px 32px; /* Sets vertical and horizontal spacing between form elements. */
+    margin-top: 28px;
+}
+
+.petition-page .form-group {
+    display: flex;
+    flex-direction: column; /* Places each label above its input field and error message. */
+    min-width: 0;
+}
+
+
+/* Form Labels and Inputs */
+.petition-page .form-group label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #092745;
+    margin-bottom: 8px;
+}
+
+.petition-page .form-group input {
+    width: 100%; /* Makes each input fill the available column width. */
+    padding: 13px 14px;
+    border: 1px solid #526575;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #092745;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+/* Input Placeholder Text */
+.petition-page .form-group input::placeholder {
+    color: #526575;
+    font-size: 0.875rem;
+    opacity: 1; /* Prevents browsers from making the placeholder text too faint. */
+}
+
+
+/* Form Error Messages */
+.petition-page main .error-message:not(:empty) { /* Applies these styles only when an error message contains text. */
+    color: #B42318; /* Uses red to indicate a validation error. */
+    font-size: 0.875rem;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+
+/* Invalid Form Fields */
+.petition-page .form-group input.invalid {
+    border-color: #B42318; /* Highlights input fields that fail validation. */
+}
+
+.petition-page .consent-group input.invalid {
+    box-shadow: 0 0 0 1px #B42318; /* Adds a red outline around an invalid consent checkbox. */
+}
+
+
+/* Consent Checkbox */
+.petition-page .consent-field {
+    min-width: 0;
+}
+
+.petition-page .consent-group {
+    display: flex;
+    align-items: flex-start; /* Aligns the checkbox with the beginning of the consent text. */
+    gap: 10px;
+}
+
+.petition-page .consent-group input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0; /* Prevents the checkbox from shrinking beside longer text. */
+    margin: 4px 0 0;
+    accent-color: #092745; /* Matches the native checkbox colour to the brand palette. */
+    cursor: pointer;
+}
+
+.petition-page .consent-group label {
+    font-size: 0.875rem;
+    color: #092745;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+
+/* Consent Error Message */
+.petition-page main .consent-field .error-message {
+    margin-left: 28px; /* Aligns the error message with the consent text rather than the checkbox. */
+}
+
+
+/* Privacy Note */
+.petition-page .privacy-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #526575;
+}
+
+.petition-page .privacy-note i {
+    font-size: 1rem;
+    flex-shrink: 0; /* Keeps the privacy icon at its intended size. */
+}
+
+.petition-page .privacy-note p {
+    font-size: 0.8125rem;
+}
+
+
+/* Submit Button */
+.petition-page .submit-button {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: #FCC100;
+    color: #092745;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.petition-page .submit-button:not(:disabled):hover { /* Applies the hover effect only when the button is enabled. */
+    background-color: #E99A45;
+}
+
+.petition-page .submit-button:disabled {
+    background-color: #526575;
+    color: #FFFFFF;
+    cursor: not-allowed; /* Indicates that the button cannot currently be clicked. */
+}
+
+
+/* Disabled Form Fields */
+.petition-page .form-group input:disabled {
+    background-color: #F5F5F5; /* Visually distinguishes disabled fields from editable fields. */
+    cursor: not-allowed;
+}
+
+.petition-page .consent-group input:disabled,
+.petition-page .consent-group input:disabled+label {
+    cursor: not-allowed;
+}
+
+
+/* Form Feedback Message */
+.petition-page #form-message:not(:empty) {
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #216E39; /* Uses green to indicate successful form submission. */
+}
+
+
+/* Take Action Section */
+.petition-page main .take-action-section {
+    margin-bottom: 0; /* Removes extra spacing after the final page section. */
+}
+
+.petition-page .take-action-section h2 {
+    margin-bottom: 12px;
+}
+
+.petition-page main .action-intro {
+    color: #526575;
+    margin-bottom: 24px;
+}
+
+
+/* Action Grid Layout */
+.petition-page .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Displays the three action cards in equal-width columns. */
+    gap: 24px;
+}
+
+
+/* Action Cards */
+.petition-page .action-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #092745;
+    border-radius: 8px;
+    padding: 28px;
+    color: #FFFFFF;
+    min-width: 0;
+}
+
+
+/* Action Card Icons */
+.petition-page .action-card>i {
+    font-size: 2.125rem;
+    color: #FCC100; /* Creates a clear visual contrast against the dark blue background. */
+    margin-bottom: 20px;
+}
+
+
+/* Action Card Text */
+.petition-page main .action-card h3 {
+    color: #FFFFFF;
+    min-height: 2.8em; /* Reserves space for two lines of text to align the card descriptions. */
+    margin-bottom: 12px;
+}
+
+.petition-page .action-card p {
+    color: #EEEADB;
+    font-size: 1rem;
+    line-height: 1.6;
+    flex-grow: 1; /* Expands the description area to help align the bottom links. */
+}
+
+
+/* Action Card Divider */
+.petition-page .action-card-bottom {
+    border-top: 1px solid #526575; /* Separates the description from the action link. */
+    padding-top: 16px;
+    margin-top: 28px;
+}
+
+
+/* Action Card Links */
+.petition-page .action-link {
+    display: flex;
+    align-items: center; /* Vertically aligns the link text and arrow icon. */
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: #FCC100;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    line-height: 1.5;
+    opacity: 1;
+}
+
+.petition-page .action-link i {
+    font-size: 0.875rem;
+    color: #FCC100;
+}
+
+
+/* Action Link States */
+.petition-page a.action-link:hover,
+.petition-page button.action-link:not(:disabled):hover {
+    color: #E99A45;
+    text-decoration: underline; /* Provides an additional visual indication when hovering over an active link. */
+}
+
+.petition-page button.action-link:disabled {
+    cursor: not-allowed;
+}
+
+
+/* Keyboard Focus */
+.petition-page main a:focus,
+.petition-page main button:focus,
+.petition-page main input:focus {
+    outline: 3px solid #092745; /* Makes the focused element visible during keyboard navigation. */
+    outline-offset: 3px; /* Creates space between the element and its focus outline. */
+}
+
+.petition-page main .action-card a:focus,
+.petition-page main .action-card button:focus {
+    outline: 3px solid #FCC100; /* Uses a yellow focus outline for better visibility on dark blue cards. */
+    outline-offset: 4px;
+}
+
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .petition-page .primary-button,
+    .petition-page .secondary-button,
+    .petition-page .submit-button {
+        transition: none; /* Removes transitions for users who prefer reduced motion. */
+    }
+
+}
+
+
+/* Tablet Responsive Layout */
+@media (max-width: 1024px) {
+
+    .petition-page .petition-container {
+        width: 88%; /* Uses more available screen space on tablets. */
+    }
+
+    .petition-page main h1 {
+        font-size: 2.5rem;
+    }
+
+    .petition-page main h2 {
+        font-size: 1.6875rem;
+    }
+
+    .petition-page .petition-hero {
+        gap: 24px;
+    }
+
+    .petition-page .advocacy-grid,
+    .petition-page .action-grid {
+        gap: 16px; /* Reduces the spacing between cards on smaller screens. */
+    }
+
+    .petition-page .advocacy-card,
+    .petition-page .action-card {
+        padding: 20px;
+    }
+
+    .petition-page .advocacy-card h3,
+    .petition-page main .action-card h3 {
+        font-size: 1.125rem;
+        min-height: 4.2em; /* Reserves space for longer headings that may wrap on tablets. */
+    }
+
+    .petition-page .advocacy-card p,
+    .petition-page .action-card p {
+        font-size: 0.9375rem;
+    }
+
+    .petition-page .current-petition {
+        padding: 28px;
+        gap: 24px;
+    }
+
+    .petition-page .petition-statistics {
+        padding-left: 24px;
+    }
+
+    .petition-page .signature-count {
+        font-size: 2.375rem;
+    }
+
+    .petition-page .signature-target {
+        font-size: 1.75rem;
+    }
+
+}
+
+
+/* Mobile Responsive Layout */
+@media (max-width: 767px) {
+
+    .petition-page .nav-placeholder {
+        height: 64px;
+    }
+
+    .petition-page .petition-container {
+        width: 90%; /* Maximizes the content area while maintaining side margins. */
+        padding: 24px 0 40px;
+    }
+
+    .petition-page main section {
+        margin-bottom: 36px; /* Reduces vertical spacing between sections on mobile screens. */
+    }
+
+   .petition-page main h1 {
+        font-size: 2.125rem; /* Adjusts the main heading for smaller screen widths. */
+    }
+
+    .petition-page main h2 {
+        font-size: 1.5625rem;
+        margin-bottom: 18px;
+    }
+
+    .petition-page .petition-hero,
+    .petition-page .advocacy-grid,
+    .petition-page .current-petition,
+    .petition-page .form-grid,
+    .petition-page .action-grid {
+        grid-template-columns: 1fr; /* Changes multi-column layouts into a single column on mobile devices. */
+    }
+
+    .petition-page .petition-hero {
+        gap: 20px;
+    }
+
+    .petition-page .hero-content p {
+        font-size: 1rem;
+    }
+
+    .petition-page .hero-buttons {
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .petition-page .primary-button,
+    .petition-page .secondary-button {
+        width: 100%; /* Stacks the buttons vertically and provides larger touch areas. */
+        padding: 10px 16px;
+    }
+
+    .petition-page .advocacy-card,
+    .petition-page .action-card {
+        padding: 24px;
+    }
+
+    .petition-page .advocacy-card h3,
+    .petition-page main .action-card h3 {
+        min-height: 0; /* Removes reserved heading space because the cards are stacked vertically. */
+        font-size: 1.25rem;
+    }
+
+    .petition-page .current-petition {
+        padding: 24px;
+    }
+
+    .petition-page main .petition-information h3 {
+        font-size: 1.5rem;
+    }
+
+    .petition-page .petition-statistics {
+        border-left: none; /* Removes the vertical divider used in the desktop layout. */
+        border-top: 1px solid #526575; /* Adds a horizontal divider for the stacked mobile layout. */
+        padding-left: 0;
+        padding-top: 24px;
+    }
+
+    .petition-page .signature-count {
+        font-size: 2.375rem;
+    }
+
+    .petition-page .signature-target {
+        font-size: 1.625rem;
+    }
+
+    .petition-page .petition-form-section {
+        padding: 24px;
+    }
+
+    .petition-page .form-grid {
+        gap: 20px;
+    }
+
+    .petition-page .action-card-bottom {
+        margin-top: 24px;
+    }
+
+    .petition-page main .take-action-section {
+        margin-bottom: 0;
+    }
+
+}

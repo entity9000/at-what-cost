@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380">
+<defs>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#092745"/></pattern>
+<pattern id="windows" width="44" height="55" patternUnits="userSpaceOnUse"><path fill="#092745" d="M6 6h23v38H6z"/><path stroke="#EEEADB" stroke-width="3" d="M17 6v38M6 19h23"/></pattern>
+<pattern id="pillars" width="57" height="200" patternUnits="userSpaceOnUse"><path fill="#EEEADB" d="M1 0h47v11H1zM6 14h37v7H6zM10 24h29l4 152H6z"/></pattern>
+</defs>
+<path fill="#E99A45" d="M0 0h720v380H0z"/>
+<circle fill="#FCC100" cx="492" cy="181" r="209"/>
+<path fill="url(#dots)" d="M0 0h217L0 161zM720 0v380H550z"/>
+<g transform="translate(-40 45) rotate(-9 300 230)">
+<path fill="#EEEADB" d="M0 168h760v300H0z"/>
+<path fill="url(#windows)" d="M0 178h760v300H0z"/>
+<path fill="#092745" d="M0 151h760v20H0zM146 134h417v300H146z"/>
+<path fill="url(#pillars)" d="M171 200h386v200H171z"/>
+<path fill="#EEEADB" stroke="#092745" stroke-width="7" d="M114 137L354 12l241 125v15H114z"/>
+<path fill="#092745" d="M174 127l180-91 181 91z"/>
+<circle fill="#EEEADB" cx="354" cy="88" r="27"/>
+<path stroke="#092745" fill="none" stroke-width="5" d="M354 68v20l14 7"/>
+<path fill="#EEEADB" d="M129 158h450v14H129zM137 179h434v7H137z"/>
+</g>
+<path fill="#092745" d="M0 349l720-68v99H0z"/>
+<path stroke="#EEEADB" fill="none" stroke-width="5" d="M541 85q14-12 29 1 7-18 26-16M600 113q10-10 21-1 6-14 20-13"/>
+</svg>

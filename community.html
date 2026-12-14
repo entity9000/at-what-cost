@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forum - AT WHAT COST?</title>
+    <link rel="stylesheet" href="CSS/common.css">
+<link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="CSS/community.css">
+    <link rel="icon" type="image/png" href="Assets/favicon.png">
+</head>
+
+
+<body id="top">
+
+    <header id="header">
+        <div class="container">
+
+            <!-- Website Logo -->
+            <a href="index.html" class="logo">
+                <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+            </a>
+
+            <!-- Main Navigation -->
+            <nav id="nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="news.html">News</a>
+                <a href="community.html">Community</a>
+                <a href="stories.html">Stories</a>
+                <a href="about.html">About Us</a>
+                <a href="petition.html">Petition</a>
+                <a href="contact.html">Contact Us</a>
+
+                <!-- Add the href when the team confirms the filename. -->
+                <a href="financial.html">Financial Resources</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+
+                <!-- Search Button -->
+                <button type="button" id="search">
+                    <img src="Assets/icons/solid-magnifying-glass.svg" alt="Search" width="20" height="20">
+                </button>
+
+                <!-- Login Button -->
+                <button type="button" id="login">Login</button>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="menu" aria-controls="nav" aria-expanded="false">
+                    <img src="Assets/icons/solid-bars.svg" alt="Menu" width="24" height="24">
+                </button>
+
+            </div>
+<!-- End .nav-actions -->
+
+        </div>
+<!-- End header .container -->
+    </header>
+
+    <div class="team-content community-page">
+<!--Site Header-->
+    <!--Main Content-->
+    <main id="main">
+        <!--Page Introduction-->
+        <section class="forum-intro">
+            <!--Breadcrumb Navigation-->
+            <div class="forum-breadcrumb">
+                <a class="breadcrumb-link" href="index.html">Home</a>
+                <span>/ Community Forum</span>
+            </div>
+
+            <!--Page Heading-->
+            <div class="forum-heading">
+                <!--title and subtitle-->
+                <div class="forum-heading-text">
+                    <h1 class="forum-title" id="section-community-forum">Community Forum</h1>
+                    <p class="forum-subtitle">Ask questions, share experiences, and support each other.</p>
+                </div>
+                <!--post button-->
+                <button class="create-post-button" id="create-post-button" type="button" aria-haspopup="dialog"> +
+                    Create a Post</button>
+            </div>
+        </section>
+
+        <!--Forum Layout-->
+        <div class="forum-layout">
+            <!-- Left Sidebar-->
+            <aside class="forum-sidebar-left">
+                <div class="sidebar-discover">
+                    <h2 class="sidebar-heading" id="section-discover">Discover</h2>
+                    <button class="sidebar-button sidebar-active category-button" type="button" data-category="All Discussions">
+                        <i class="fa-solid fa-list sidebar-icon" aria-hidden="true"></i>
+                        <span>All Discussions</span>
+                    </button>
+                    <button class="sidebar-button category-button" type="button" data-category="OSAP Questions">
+                        <i class="fa-regular fa-circle-question sidebar-icon" aria-hidden="true"></i>
+                        <span>OSAP Questions</span>
+                    </button>
+                    <button class="sidebar-button  category-button" type="button" data-category="Financial Concerns">
+                        <i class="fa-regular fa-credit-card sidebar-icon" aria-hidden="true"></i>
+                        <span>Financial Concerns</span>
+                    </button>
+                    <button class="sidebar-button  category-button" type="button" data-category="Student Life">
+                        <i class="fa-solid fa-graduation-cap sidebar-icon" aria-hidden="true"></i>
+                        <span>Student Life</span>
+                    </button>
+                    <button class="sidebar-button  category-button" type="button" data-category="Peer Support">
+                        <i class="fa-solid fa-hand-holding-heart sidebar-icon" aria-hidden="true"></i>
+                        <span>Peer Support</span>
+                    </button>
+                </div>
+                <div class="sidebar-activity">
+                    <h2 class="sidebar-heading" id="section-your-activity">Your Activity</h2>
+                    <button class="sidebar-button" id="saved-posts-button" type="button">
+                        <i class="fa-regular fa-bookmark sidebar-icon" aria-hidden="true"></i>
+                        <span>Saved Posts</span>
+                    </button>
+                    <button class="sidebar-button" id="my-discussions-button" type="button">
+                        <i class="fa-regular fa-comment  sidebar-icon" aria-hidden="true"></i>
+                        <span>My Discussions</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!--Main Discussion area-->
+            <section class="forum-discussions">
+                <div class="discussion-search">
+                    <i class="fa-solid fa-magnifying-glass discussion-search-icon" aria-hidden="true"></i>
+                    <input class="discussion-search-input" id="discussion-search-input" type="text" name="discussion-search" placeholder="Search discussions..." aria-label="Search discussions">
+                </div>
+                <div class="discussion-toolbar">
+                    <h2 class="discussion-title" id="discussion-title">All Discussions</h2>
+                    <select class="discussion-sort" id="discussion-sort" name="discussion-sort" aria-label="Sort discussions">
+                        <option value="recent">Most Recent</option>
+                        <option value="popular">Most Likes</option>
+                        <option value="replies">Most Replies</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+
+                <!--Discussion Card 01-->
+                <div class="discussion-card" id="discussion-01" data-category="Financial Concerns" data-hours="2">
+                    <div class="card-header">
+                        <div class="card-author">
+                            <div class="card-avatar">
+                                <img class="avatar-image" src="Assets/community/avatar01.jpg" alt="">
+                            </div>
+                            <div class="card-author-info">
+                                <p class="card-username">Mark Wang</p>
+                                <p class="card-time">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="card-header-right">
+                            <span class="card-category">
+                                Financial Concerns
+                            </span>
+                            <button class="card-more-button" type="button" aria-label="More options" aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                            </button>
+                            <div class="more-menu discussion-hidden">
+                                <button class="more-menu-button copy-link-button" type="button">
+                                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                    <span>Copy Link</span>
+                                </button>
+                                <button class="more-menu-button report-button" type="button">
+                                    <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    <span>Report Post</span>
+                                </button>
+                                <p class="report-feedback" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            How are you managing tuition and living costs?
+                        </h3>
+                        <p class="card-description">
+                            Between rent, groceries, and tuition, I'm finding it difficult to balance everything. How
+                            are other students managing their expenses?
+                        </p>
+                    </div>
+                    <div class="card-interactions">
+                        <div class="interaction-left">
+                            <button class="interaction-button like-button" type="button" aria-label="Like post">
+                                <i class="fa-regular fa-heart interaction-icon" aria-hidden="true"></i>
+                                <span class="like-count">24</span>
+                            </button>
+                            <button class="interaction-button reply-button" type="button" aria-expanded="false">
+                                <i class="fa-regular fa-comment interaction-icon" aria-hidden="true"></i>
+                                <span class="reply-count">6 Replies</span>
+                                <i class="fa-solid fa-chevron-down reply-arrow" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="interaction-right">
+                            <button class="interaction-button save-button" type="button">
+                                <i class="fa-regular fa-bookmark interaction-icon" aria-hidden="true"></i>
+                                <span class="save-text">Save</span>
+                            </button>
+                            <button class="interaction-button share-button" type="button">
+                                <i class="fa-solid fa-share-nodes interaction-icon" aria-hidden="true"></i>
+                                <span class="share-text" aria-live="polite">Share</span>
+
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reply-panel discussion-hidden" id="discussion-01-replies">
+                        <h4 class="reply-heading">Discussion Replies</h4>
+                        <div class="reply-list" aria-live="polite">
+                            <div class="reply-entry">
+                                <p class="reply-author">Jessica Lin</p>
+                                <p class="reply-time">1 hour ago</p>
+                                <p class="reply-message">
+                                    I started tracking my monthly expenses, and it helped me understand where my money
+                                    was going.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Mia Patel</p>
+                                <p class="reply-time">50 minutes ago</p>
+                                <p class="reply-message">
+                                    Have you checked your university's emergency bursaries? There might be additional
+                                    financial support available.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Ryan Chen</p>
+                                <p class="reply-time">45 minutes ago</p>
+                                <p class="reply-message">
+                                    Sharing an apartment with roommates has helped me reduce my rent and utility
+                                    expenses.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Sophie Martin</p>
+                                <p class="reply-time">30 minutes ago</p>
+                                <p class="reply-message">
+                                    Meal planning and cooking at home have made a big difference in my grocery expenses.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Ethan Park</p>
+                                <p class="reply-time">20 minutes ago</p>
+                                <p class="reply-message">
+                                    I'm struggling with the same situation. With the OSAP changes, I'm worried about how
+                                    much more I'll need to borrow.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Rachel Wong</p>
+                                <p class="reply-time">10 minutes ago</p>
+                                <p class="reply-message">
+                                    My financial aid office helped me explore additional funding options. It might be
+                                    worth making an appointment.
+                                </p>
+                            </div>
+                        </div>
+                        <form class="reply-form">
+                            <label class="reply-label">
+                                Join the Discussion
+                                <textarea class="reply-input" name="reply" placeholder="Write your reply..." required></textarea>
+                            </label>
+                            <button class="post-reply-button" type="submit">
+                                <span>Post Reply</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!--Discussion Card 02-->
+                <div class="discussion-card" id="discussion-02" data-category="OSAP Questions" data-hours="5">
+                    <div class="card-header">
+                        <div class="card-author">
+                            <div class="card-avatar">
+                                <img class="avatar-image" src="Assets/community/avatar02.jpg" alt="">
+                            </div>
+                            <div class="card-author-info">
+                                <p class="card-username">Olivia Chen</p>
+                                <p class="card-time">5 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="card-header-right">
+                            <span class="card-category">
+                                OSAP Questions
+                            </span>
+                            <button class="card-more-button" type="button" aria-label="More options" aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                            </button>
+                            <div class="more-menu discussion-hidden">
+                                <button class="more-menu-button copy-link-button" type="button">
+                                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                    <span>Copy Link</span>
+                                </button>
+                                <button class="more-menu-button report-button" type="button">
+                                    <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    <span>Report Post</span>
+                                </button>
+                                <p class="report-feedback" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            How will the OSAP changes affect your education plans?
+                        </h3>
+                        <p class="card-description">
+                            I'm worried about relying more on student loans to complete my degree. Has anyone considered
+                            working more hours or changing their academic plans because of the new funding changes?
+                        </p>
+                    </div>
+                    <div class="card-interactions">
+                        <div class="interaction-left">
+                            <button class="interaction-button like-button" type="button" aria-label="Like post">
+                                <i class="fa-regular fa-heart interaction-icon" aria-hidden="true"></i>
+                                <span class="like-count">18</span>
+                            </button>
+                            <button class="interaction-button reply-button" type="button" aria-expanded="false">
+                                <i class="fa-regular fa-comment interaction-icon" aria-hidden="true"></i>
+                                <span class="reply-count">4 Replies</span>
+                                <i class="fa-solid fa-chevron-down reply-arrow" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="interaction-right">
+                            <button class="interaction-button save-button" type="button">
+                                <i class="fa-regular fa-bookmark interaction-icon" aria-hidden="true"></i>
+                                <span class="save-text">Save</span>
+                            </button>
+                            <button class="interaction-button share-button" type="button">
+                                <i class="fa-solid fa-share-nodes interaction-icon" aria-hidden="true"></i>
+                                <span class="share-text" aria-live="polite">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reply-panel discussion-hidden" id="discussion-02-replies">
+                        <h4 class="reply-heading">Discussion Replies</h4>
+                        <div class="reply-list" aria-live="polite">
+                            <div class="reply-entry">
+                                <p class="reply-author">Emily Zhang</p>
+                                <p class="reply-time">4 hours ago</p>
+                                <p class="reply-message"> I'm also concerned about receiving fewer grants and taking on
+                                    more student debt. It's making me reconsider my future plans.</p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Jason Lee</p>
+                                <p class="reply-time">3 hours ago</p>
+                                <p class="reply-message">
+                                    Does anyone know how to estimate the amount of OSAP funding we might receive next
+                                    year?
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Sarah Ahmed</p>
+                                <p class="reply-time">2 hours ago</p>
+                                <p class="reply-message">
+                                    I would recommend speaking with your school's financial aid office. They may be able
+                                    to explain your funding options.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Matthew Kim</p>
+                                <p class="reply-time">30 minutes ago</p>
+                                <p class="reply-message">
+                                    I wish there were clearer explanations of these changes and how they will affect
+                                    students from different financial backgrounds.
+                                </p>
+                            </div>
+                        </div>
+                        <form class="reply-form">
+                            <label class="reply-label">
+                                Join the Discussion
+                                <textarea class="reply-input" name="reply" placeholder="Write your reply..." required></textarea>
+                            </label>
+                            <button class="post-reply-button" type="submit">
+                                <span>Post Reply</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!--Discussion Card 03-->
+                <div class="discussion-card" id="discussion-03" data-category="Student Life" data-hours="8">
+                    <div class="card-header">
+                        <div class="card-author">
+                            <div class="card-avatar">
+                                <img class="avatar-image" src="Assets/community/avatar03.jpg" alt="">
+                            </div>
+                            <div class="card-author-info">
+                                <p class="card-username">Karen Wilson</p>
+                                <p class="card-time">8 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="card-header-right">
+                            <span class="card-category">
+                                Student Life
+                            </span>
+                            <button class="card-more-button" type="button" aria-label="More options" aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                            </button>
+                            <div class="more-menu discussion-hidden">
+                                <button class="more-menu-button copy-link-button" type="button">
+                                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                    <span>Copy Link</span>
+                                </button>
+                                <button class="more-menu-button report-button" type="button">
+                                    <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    <span>Report Post</span>
+                                </button>
+                                <p class="report-feedback" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            How do you balance school and part-time work?
+                        </h3>
+                        <p class="card-description">
+                            I've been working more hours to cover my living expenses, but it's becoming difficult to
+                            keep up with assignments and exams. Does anyone have advice on managing both work and school
+                            without feeling overwhelmed?
+                        </p>
+                    </div>
+                    <div class="card-interactions">
+                        <div class="interaction-left">
+                            <button class="interaction-button like-button" type="button" aria-label="Like post">
+                                <i class="fa-regular fa-heart interaction-icon" aria-hidden="true"></i>
+                                <span class="like-count">32</span>
+                            </button>
+                            <button class="interaction-button reply-button" type="button" aria-expanded="false">
+                                <i class="fa-regular fa-comment interaction-icon" aria-hidden="true"></i>
+                                <span class="reply-count">6 Replies</span>
+                                <i class="fa-solid fa-chevron-down reply-arrow" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="interaction-right">
+                            <button class="interaction-button save-button" type="button">
+                                <i class="fa-regular fa-bookmark interaction-icon" aria-hidden="true"></i>
+                                <span class="save-text">Save</span>
+                            </button>
+                            <button class="interaction-button share-button" type="button">
+                                <i class="fa-solid fa-share-nodes interaction-icon" aria-hidden="true"></i>
+                                <span class="share-text" aria-live="polite">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reply-panel discussion-hidden" id="discussion-03-replies">
+                        <h4 class="reply-heading">Discussion Replies</h4>
+                        <div class="reply-list" aria-live="polite">
+                            <div class="reply-entry">
+                                <p class="reply-author">Isabella Morgan</p>
+                                <p class="reply-time">7 hours ago</p>
+                                <p class="reply-message">
+                                    I usually plan my work shifts around my class schedule, but it gets really difficult
+                                    during midterms.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">William Chen</p>
+                                <p class="reply-time">6 hours ago</p>
+                                <p class="reply-message">
+                                    I try to finish most of my assignments before the weekend because that's when I work
+                                    the longest shifts.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Amelia Roberts</p>
+                                <p class="reply-time">5 hours ago</p>
+                                <p class="reply-message">
+                                    Working more hours has made it harder for me to participate in campus events and
+                                    spend time with friends.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Nathan Park</p>
+                                <p class="reply-time">3 hours ago</p>
+                                <p class="reply-message">
+                                    Finding an on-campus job helped me reduce my commuting time. I also have more
+                                    flexibility with my schedule.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Chloe Anderson</p>
+                                <p class="reply-time">2 hours ago</p>
+                                <p class="reply-message">
+                                    Sometimes I feel guilty when I take a break because there is always something else I
+                                    need to finish.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Benjamin Brown</p>
+                                <p class="reply-time">40 minutes ago</p>
+                                <p class="reply-message">
+                                    I think it's important to remember that rest is necessary too. Our well-being
+                                    matters just as much as our academic performance.
+                                </p>
+                            </div>
+                        </div>
+                        <form class="reply-form">
+                            <label class="reply-label">
+                                Join the Discussion
+                                <textarea class="reply-input" name="reply" placeholder="Write your reply..." required></textarea>
+                            </label>
+                            <button class="post-reply-button" type="submit">
+                                <span>Post Reply</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!--Discussion Card 04-->
+                <div class="discussion-card" id="discussion-04" data-category="Peer Support" data-hours="12">
+                    <div class="card-header">
+                        <div class="card-author">
+                            <div class="card-avatar">
+                                <img class="avatar-image" src="Assets/community/avatar04.jpg" alt="">
+                            </div>
+                            <div class="card-author-info">
+                                <p class="card-username">Estelle Brown</p>
+                                <p class="card-time">12 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="card-header-right">
+                            <span class="card-category">Peer Support</span>
+                            <button class="card-more-button" type="button" aria-label="More options" aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                            </button>
+                            <div class="more-menu discussion-hidden">
+                                <button class="more-menu-button copy-link-button" type="button">
+                                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                    <span>Copy Link</span>
+                                </button>
+                                <button class="more-menu-button report-button" type="button">
+                                    <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    <span>Report Post</span>
+                                </button>
+                                <p class="report-feedback" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            You're not alone in this.
+                        </h3>
+                        <p class="card-description">
+                            Financial uncertainty can be stressful, especially when you're trying to focus on your
+                            education. Let's use this space to share helpful resources, encourage one another, and
+                            remind each other that it's okay to ask for help.
+                        </p>
+                    </div>
+                    <div class="card-interactions">
+                        <div class="interaction-left">
+                            <button class="interaction-button like-button" type="button" aria-label="Like post">
+                                <i class="fa-regular fa-heart interaction-icon" aria-hidden="true"></i>
+                                <span class="like-count">26</span>
+                            </button>
+                            <button class="interaction-button reply-button" type="button" aria-expanded="false">
+                                <i class="fa-regular fa-comment interaction-icon" aria-hidden="true"></i>
+                                <span class="reply-count">5 Replies</span>
+                                <i class="fa-solid fa-chevron-down reply-arrow" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="interaction-right">
+                            <button class="interaction-button save-button" type="button">
+                                <i class="fa-regular fa-bookmark interaction-icon" aria-hidden="true"></i>
+                                <span class="save-text">Save</span>
+                            </button>
+                            <button class="interaction-button share-button" type="button">
+                                <i class="fa-solid fa-share-nodes interaction-icon" aria-hidden="true"></i>
+                                <span class="share-text" aria-live="polite">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reply-panel discussion-hidden" id="discussion-04-replies">
+                        <h4 class="reply-heading">Discussion Replies</h4>
+                        <div class="reply-list" aria-live="polite">
+                            <div class="reply-entry">
+                                <p class="reply-author">Emma Taylor</p>
+                                <p class="reply-time">10 hours ago</p>
+                                <p class="reply-message">
+                                    Thank you for sharing this. Sometimes it feels like everyone else is managing
+                                    everything better than I am. It's comforting to know I'm not alone.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Joshua Davis</p>
+                                <p class="reply-time">8 hours ago</p>
+                                <p class="reply-message">
+                                    Financial stress can be really exhausting. I hope more students feel comfortable
+                                    talking about what they're going through.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Lily Chen</p>
+                                <p class="reply-time">6 hours ago</p>
+                                <p class="reply-message">
+                                    Talking to a friend about my financial concerns helped me feel less overwhelmed. We
+                                    don't have to figure everything out on our own.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Samuel Wilson</p>
+                                <p class="reply-time">3 hours ago</p>
+                                <p class="reply-message">
+                                    If anyone is struggling, it might be helpful to reach out to campus support
+                                    services. Asking for help is completely okay.
+                                </p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Ava Thompson</p>
+                                <p class="reply-time">1 hour ago</p>
+                                <p class="reply-message">
+                                    I'm really glad we have a space like this where students can share their experiences
+                                    and support one another without judgment.
+                                </p>
+                            </div>
+                        </div>
+                        <form class="reply-form">
+                            <label class="reply-label">
+                                Join the Discussion
+                                <textarea class="reply-input" name="reply" placeholder="Write your reply..." required></textarea>
+                            </label>
+                            <button class="post-reply-button" type="submit">
+                                <span>Post Reply</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!--Discussion Card 05-->
+                <div class="discussion-card" id="discussion-05" data-category="Financial Concerns" data-hours="24">
+                    <div class="card-header">
+                        <div class="card-author">
+                            <div class="card-avatar">
+                                <img class="avatar-image" src="Assets/community/avatar05.jpg" alt="">
+                            </div>
+                            <div class="card-author-info">
+                                <p class="card-username">Jonathan Tremblay</p>
+                                <p class="card-time">1 day ago</p>
+                            </div>
+                        </div>
+                        <div class="card-header-right">
+                            <span class="card-category">Financial Concerns</span>
+                            <button class="card-more-button" type="button" aria-label="More options" aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                            </button>
+                            <div class="more-menu discussion-hidden">
+                                <button class="more-menu-button copy-link-button" type="button">
+                                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                    <span>Copy Link</span>
+                                </button>
+                                <button class="more-menu-button report-button" type="button">
+                                    <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    <span>Report Post</span>
+                                </button>
+                                <p class="report-feedback" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            Are there any financial resources beyond OSAP?
+                        </h3>
+                        <p class="card-description">With the recent changes to OSAP, I'm looking for alternative ways to
+                            cover my tuition and living expenses. Has anyone successfully applied for scholarships,
+                            bursaries, or emergency financial assistance? I'd really appreciate any recommendations.
+                        </p>
+                    </div>
+                    <div class="card-interactions">
+                        <div class="interaction-left">
+                            <button class="interaction-button like-button" type="button" aria-label="Like post">
+                                <i class="fa-regular fa-heart interaction-icon" aria-hidden="true"></i>
+                                <span class="like-count">15</span>
+                            </button>
+                            <button class="interaction-button reply-button" type="button" aria-expanded="false">
+                                <i class="fa-regular fa-comment interaction-icon" aria-hidden="true"></i>
+                                <span class="reply-count">3 Replies</span>
+                                <i class="fa-solid fa-chevron-down reply-arrow" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="interaction-right">
+                            <button class="interaction-button save-button" type="button">
+                                <i class="fa-regular fa-bookmark interaction-icon" aria-hidden="true"></i>
+                                <span class="save-text">Save</span>
+                            </button>
+                            <button class="interaction-button share-button" type="button">
+                                <i class="fa-solid fa-share-nodes interaction-icon" aria-hidden="true"></i>
+                                <span class="share-text" aria-live="polite">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reply-panel discussion-hidden" id="discussion-05-replies">
+                        <h4 class="reply-heading">
+                            Discussion Replies
+                        </h4>
+                        <div class="reply-list" aria-live="polite">
+                            <div class="reply-entry">
+                                <p class="reply-author">Pip</p>
+                                <p class="reply-time">Fictional student reaction</p>
+                                <p class="reply-message">At Centennial I’d check the bursary finder in myCentennial. I’d still ask Financial Aid when a payment could land. A kit deposit has a due date.</p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Zee</p>
+                                <p class="reply-time">Fictional student reaction</p>
+                                <p class="reply-message">I’ll apply, but I’m bringing my equipment invoice to the next student union meeting too. If everyone in my program needs the kit, why are we each writing an essay to afford it?</p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Cam</p>
+                                <p class="reply-time">Fictional student reaction</p>
+                                <p class="reply-message">I’d bring the course supply list with the invoice. It shows which items we have to buy and which ones we could borrow from a campus lending desk.</p>
+                            </div>
+                        </div>
+                        <form class="reply-form">
+                            <label class="reply-label">Join the Discussion
+                                <textarea class="reply-input" name="reply" placeholder="Write your reply..." required></textarea>
+                            </label>
+                            <button class="post-reply-button" type="submit">
+                                <span>Post Reply</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!--Discussion Card06-->
+                <div class="discussion-card" id="discussion-06" data-category="Student Life" data-hours="48">
+                    <div class="card-header">
+                        <div class="card-author">
+                            <div class="card-avatar">
+                                <img class="avatar-image" src="Assets/community/avatar06.jpg" alt="">
+                            </div>
+                            <div class="card-author-info">
+                                <p class="card-username">Yuki Maeda</p>
+                                <p class="card-time">2 days ago</p>
+                            </div>
+                        </div>
+                        <div class="card-header-right">
+                            <span class="card-category"> Student Life</span>
+                            <button class="card-more-button" type="button" aria-label="More options" aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                            </button>
+                            <div class="more-menu discussion-hidden">
+                                <button class="more-menu-button copy-link-button" type="button">
+                                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                    <span>Copy Link</span>
+                                </button>
+                                <button class="more-menu-button report-button" type="button">
+                                    <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    <span>Report Post</span>
+                                </button>
+                                <p class="report-feedback" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Has financial pressure changed your university experience?</h3>
+                        <p class="card-description">I've started turning down social activities and campus events
+                            because I'm trying to save money. Sometimes it feels like I'm missing out on an important
+                            part of university life. Has anyone else experienced this? How do you stay connected without
+                            spending too much?</p>
+                    </div>
+                    <div class="card-interactions">
+                        <div class="interaction-left">
+                            <button class="interaction-button like-button" type="button" aria-label="Like post">
+                                <i class="fa-regular fa-heart interaction-icon" aria-hidden="true"></i>
+                                <span class="like-count">11</span>
+                            </button>
+                            <button class="interaction-button reply-button" type="button" aria-expanded="false">
+                                <i class="fa-regular fa-comment interaction-icon" aria-hidden="true"></i>
+                                <span class="reply-count">3 Replies</span>
+                                <i class="fa-solid fa-chevron-down reply-arrow" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="interaction-right">
+                            <button class="interaction-button save-button" type="button">
+                                <i class="fa-regular fa-bookmark interaction-icon" aria-hidden="true"></i>
+                                <span class="save-text">Save</span>
+                            </button>
+                            <button class="interaction-button share-button" type="button">
+                                <i class="fa-solid fa-share-nodes interaction-icon" aria-hidden="true"></i>
+                                <span class="share-text" aria-live="polite">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reply-panel discussion-hidden" id="discussion-06-replies">
+                        <h4 class="reply-heading"> Discussion Replies</h4>
+                        <div class="reply-list" aria-live="polite">
+                            <div class="reply-entry">
+                                <p class="reply-author">Bea</p>
+                                <p class="reply-time">Fictional student reaction</p>
+                                <p class="reply-message">My friends switched our Friday dinner to lunch from home between classes. Same people, same terrible jokes, and I can catch my usual bus.</p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Sol</p>
+                                <p class="reply-time">Fictional student reaction</p>
+                                <p class="reply-message">The cost for me is the shift I’d have to turn down. A free event at six still costs me four hours of pay. Could clubs run some things at lunch?</p>
+                            </div>
+                            <div class="reply-entry">
+                                <p class="reply-author">Lou</p>
+                                <p class="reply-time">Fictional student reaction</p>
+                                <p class="reply-message">I’d vote to put student-fee money toward free commuter events before spending another dollar on a ticketed gala. Put both options on the ballot and let us choose.</p>
+                            </div>
+                        </div>
+                        <form class="reply-form">
+                            <label class="reply-label">Join the Discussion
+                                <textarea class="reply-input" name="reply" placeholder="Write your reply..." required></textarea>
+                            </label>
+                            <button class="post-reply-button" type="submit">
+                                <span>Post Reply</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="no-results discussion-hidden" id="no-results">
+                    <i class="fa-solid fa-magnifying-glass no-results-icon" aria-hidden="true"></i>
+                    <h3 class="no-results-title">
+                        No discussions found.
+                    </h3>
+                    <p class="no-results-description">Try a different keyword or category.</p>
+                </div>
+                <div class="load-more-container">
+                    <button class="load-more-button" id="load-more-button" type="button">
+                        <span>Load More Discussions</span>
+                        <i class="fa-solid fa-chevron-down load-more-icon" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!--Right sidebar-->
+            <aside class="forum-sidebar-right">
+                <div class="guidelines-card">
+                    <div class="guidelines-header">
+                        <i class="fa-solid fa-shield-halved guidelines-header-icon" aria-hidden="true"></i>
+                        <h2 class="guidelines-title" id="section-community-guidelines">Community Guidelines</h2>
+                    </div>
+                    <p class="guidelines-intro"> Help us maintain a safe, respectful, supportive space for all students.
+                    </p>
+                    <div class="guidelines-list">
+                        <div class="guideline-item">
+                            <i class="fa-solid fa-circle-check guideline-icon" aria-hidden="true"></i>
+                            <div class="guideline-text">
+                                <h3 class="guideline-title" id="section-be-respectful">
+                                    Be respectful
+                                </h3>
+                                <p class="guideline-description">
+                                    Respect different experiences and perspectives.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fa-solid fa-circle-check guideline-icon" aria-hidden="true"></i>
+                            <div class="guideline-text">
+                                <h3 class="guideline-title" id="section-protect-your-privacy">
+                                    Protect your privacy
+                                </h3>
+                                <p class="guideline-description">
+                                    Avoid sharing personal or sensitive information.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fa-solid fa-circle-check guideline-icon" aria-hidden="true"></i>
+                            <div class="guideline-text">
+                                <h3 class="guideline-title" id="section-stay-on-topic">
+                                    Stay on topic
+                                </h3>
+                                <p class="guideline-description">
+                                    Keep discussions relevant to student experiences.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fa-solid fa-circle-check guideline-icon" aria-hidden="true"></i>
+                            <div class="guideline-text">
+                                <h3 class="guideline-title" id="section-support-each-other">
+                                    Support each other
+                                </h3>
+                                <p class="guideline-description">
+                                    Offer constructive advice and encouragement.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="support-card">
+                    <i class="fa-solid fa-hand-holding-heart support-icon" aria-hidden="true"></i>
+                    <h2 class="support-title" id="section-need-support">
+                        Need Support?
+                    </h2>
+                    <p class="support-description">
+                        Facing financial challenges? Explore scholarships, bursaries, emergency aid, and other student
+                        support resources.
+                    </p>
+                    <a class="support-button" href="financial.html">
+                        <span>Explore Resources</span>
+                        <i class="fa-solid fa-arrow-right support-button-icon" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!--Create Post Modal-->
+    <div class="create-post-overlay discussion-hidden" id="create-post-overlay">
+        <div class="create-post-modal" role="dialog" aria-modal="true" aria-labelledby="create-post-title">
+            <div class="modal-header">
+                <h2 class="modal-title" id="create-post-title">
+                    Create a Post
+                </h2>
+                <button class="modal-close-button" id="close-post-button" type="button" aria-label="Close create post dialog">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p class="modal-description">
+                Ask a question, share your experiences, or support other students.
+            </p>
+            <form class="create-post-form" id="create-post-form">
+                <div class="post-form-group">
+                    <label class="post-form-label" for="post-category"> Category *
+                    </label>
+                    <select class="post-form-select" id="post-category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="OSAP Questions">
+                            OSAP Questions
+                        </option>
+                        <option value="Financial Concerns">Financial Concerns</option>
+                        <option value="Student Life">
+                            Student Life
+                        </option>
+                        <option value="Peer Support">
+                            Peer Support
+                        </option>
+                    </select>
+                </div>
+                <div class="post-form-group">
+                    <label class="post-form-label" for="post-title">Post Title *</label>
+                    <input class="post-form-input" id="post-title" name="title" type="text" placeholder="Enter your post title" maxlength="100" required>
+                </div>
+                <div class="post-form-group">
+                    <label class="post-form-label" for="post-message">
+                        Your Message *
+                    </label>
+                    <textarea class="post-form-textarea" id="post-message" name="message" placeholder="Share your thoughts, questions, or experiences..." maxlength="2000" required></textarea>
+                </div>
+                <div class="post-reminder">
+                    <i class="fa-solid fa-bell reminder-icon" aria-hidden="true"></i>
+                    <div class="reminder-content">
+                        <h3 class="reminder-title">
+                            Community Reminder
+                        </h3>
+                        <p class="reminder-description">
+                            Be respectful, protect your privacy, and keep discussions relevant to student experiences.
+                        </p>
+                    </div>
+                </div>
+                <div class="post-form-actions">
+                    <button class="cancel-post-button" id="cancel-post-button" type="button">
+                        Cancel
+                    </button>
+                    <button class="publish-post-button" type="submit">
+                        <span>Publish Post</span>
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!--Footer-->
+
+
+    <!--Community Forum js-->
+    </div>
+<footer id="footer">
+        <!-- Shared return link for desktop and mobile. -->
+        <a class="back_to_top" href="#top" hidden>
+            <img src="Assets/icons/solid-arrow-up.svg" width="16" height="16" alt="">
+            <span>Back to top</span>
+        </a>
+        <div class="container">
+            <div class="footer-content">
+
+                <!-- Brand Logo and Purpose -->
+                <div class="footer-brand">
+                    <a href="index.html">
+                        <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+                    </a>
+
+                    <p>
+                        Student-led news, resources and advocacy for
+                        a more affordable education in Ontario.
+                    </p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <h2>Quick Links</h2>
+                    <a href="index.html">Home</a>
+                    <a href="news.html">News</a>
+                    <a href="community.html">Community</a>
+                </nav>
+
+                <div class="footer-links">
+                    <h2>About the Project</h2>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+            </div>
+<!-- End .footer-content -->
+
+            <p class="footer-copyright">
+                © 2026 At What Cost? All rights reserved.
+            </p>
+        </div>
+<!-- End footer .container -->
+    </footer>
+
+    <script src="JavaScript/news-data.js"></script><script src="JavaScript/search-index.js"></script><script src="JavaScript/common.js"></script><script src="JavaScript/community.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,682 @@
+/* Load the local Archivo variable font to support multiple font weights without requiring an internet connection. */
+@font-face {
+    font-family: "Archivo";
+    src: url("../Fonts/Archivo.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Load Archivo Black for prominent headings and display typography. */
+@font-face {
+    font-family: "Archivo Black";
+    src: url("../Fonts/ArchivoBlack.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Define global brand colors to maintain visual consistency and simplify future color adjustments across all pages. */
+:root{
+    --navy: #092745;
+    --ivory: #EEEADB;
+    --yellow: #FCC100;
+    --orange: #E99A45;
+    --slate: #526575;
+    --black: #000000;
+    --red: #C42028;
+}
+
+/* CSS Reset*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Apply the brand background and default text styles.
+Relative font sizing supports user accessibility settings. */
+
+body{
+    background-color: var(--ivory);
+    color: var(--navy);
+    font-family: "Archivo",Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* Establish a chonsistent typography hierarchy across all pages using the brand guidelines. */
+h1{
+    font-family: "Archivo Black", Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+h2{
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2{
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Limit the maximum content width and center the container horizontally to maintain consistent spacing across pages. */
+
+.container {
+    width: 90%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* Apply the primary brand color to the header and provide contrast for navigation text. */
+
+#header {
+    background-color: var(--navy);
+    color: var(--ivory);
+}
+
+/* Arrange the logo, navigation and action buttons horizontally. Distribute available space between the three groups and vertically center their contents. */
+
+#header .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 92px;
+    gap: 16px;
+}
+
+/* Prevent the logo from shrinking and preserve
+   its original aspect ratio. */
+
+.logo {
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 150px;
+    height: auto;
+}
+
+#nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+#nav a {
+    position: relative;
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 8px 0;
+}
+
+/* Create a decorative underline below each navigation link. Initially hide it by scaling its horizontal width to zero.*/
+#nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+/* Expand the underline on hover, keyboard focus, and the currently active navigation link. */
+#nav a:hover::after,
+#nav a:focus-visible::after,
+#nav a.active::after{
+    transform: scaleX(1);
+}
+
+/* Remove default browser button styles and inherit typography and text color from the parent element. */
+
+button{
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Align navigation action buttons horizontally and prevent the group from shrinking. */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+/* Center icons inside a larger clickable area to improve unsability on desktop and touchscreens. */
+#search,
+#menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+}
+
+/* Smoothly enlarge the icon when the user hovers over the search or menu button. */
+
+#search img,
+#menu img{
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+#search:hover img,
+#menu:hover img{
+    transform: scale(1.15);
+}
+
+#login {
+    background-color: var(--yellow);
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 50px;
+    transition: background-color 0.25s ease,transform 0.25s ease;
+}
+
+/* Change the button color and move it sligntly upward to provide visual feedback on hover. */
+#login:hover {
+    background-color: var(--orange);
+    transform: translateY(-2px);
+}
+
+/* Hide the mobile menu button on large screens. */
+#menu {
+    display: none;
+}
+
+#login:active {
+    transform: translateY(0);
+}
+
+/* Make the video responsive while proserving its original sapecy ratio and rounded corners. */
+.hero-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+/* Create a reusable primary button with consistent brand colors, */
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    
+    background-color: var(--yellow);
+    color: var(--navy);
+
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    padding: 12px 24px;
+    border-radius: 50px;
+
+    transition: background-color 0.25s ease transform 0.25s ease;
+}
+
+/* Allow the arrow icon to move smoothly without affecting the surrouding layout. */
+
+.primary-btn img{
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+/* Change the button color and lift it slightly to provide visual feedback during interaction. */
+
+.primary-btn:hover {
+    background-color: var(--orange);
+    transform: translateY(-2px);
+}
+
+/* Move the arrow to the right to visually indicate forward navigation. */
+.primary-btn:hover img{
+    transform: translateX(5px);
+}
+
+/* Slightly reduce the button size when pressed to simulate a physical button interaction. */
+.primary-btn:active {
+    transform: scale(0.97);
+}
+
+/* Shared return link */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+.back_to_top {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    background: var(--yellow);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back_to_top:hover,
+.back_to_top:focus-visible {
+    background: var(--ivory);
+}
+
+.back_to_top:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+@media (max-width: 36rem) {
+    body > #footer { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+}
+
+/* Header and mobile navigation */
+
+/* Anchor the mobile navigation panel to the header's inner container. */
+#header .container {
+    position: relative;
+}
+
+#header {
+    position: relative;
+    z-index: 10;
+}
+
+/* Keep the avatar and nickname together in the original Login button. */
+#login.profile-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 6px 14px 6px 6px;
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--navy);
+}
+
+.profile-avatar img {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+/* Show the compact menu before the eight links crowd the logo. */
+@media (max-width: 80rem) {
+    #menu {
+        display: flex;
+    }
+
+    #nav {
+        display: none;
+    }
+
+    #nav.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: min(100%, 22rem);
+        max-height: 70vh;
+        overflow-y: auto;
+        gap: 0.25rem;
+        padding: 1rem 1.5rem 1.5rem;
+        border-radius: 0 0 16px 16px;
+        background-color: var(--navy);
+    }
+
+    #nav.is-open a {
+        padding: 0.65rem 0;
+    }
+}
+
+@media (max-width: 36rem) {
+    #header .container {
+        min-height: 72px;
+        gap: 0.4rem;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .nav-actions {
+        gap: 0.15rem;
+    }
+
+    #login {
+        padding: 8px 12px;
+    }
+}
+
+
+/* Shared search and login dialogs */
+
+/* Limit the dialog height so its contents can scroll on small screens. */
+.site-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(92%, 30rem);
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 1.75rem;
+    border: 2px solid var(--navy);
+    border-radius: 16px;
+    background-color: var(--ivory);
+    color: var(--navy);
+}
+
+.site-dialog::backdrop {
+    background-color: var(--navy);
+    opacity: 0.7;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dialog-header h2 {
+    font-size: 1.6rem;
+}
+
+.dialog-close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--navy);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.site-dialog label {
+    display: block;
+    margin: 1rem 0 0.35rem;
+    font-weight: 700;
+}
+
+.site-dialog input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    background-color: var(--ivory);
+    color: var(--navy);
+    font: inherit;
+}
+
+.site-dialog input:focus-visible,
+.site-dialog button:focus-visible,
+.site-dialog a:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+}
+
+.dialog-note,
+.search-status {
+    color: var(--slate);
+    font-size: 0.95rem;
+}
+
+.password-toggle {
+    margin-top: 0.4rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.form-error {
+    margin-top: 0.75rem;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.site-dialog .primary-btn {
+    margin-top: 1rem;
+}
+
+.search-status {
+    margin-top: 1rem;
+}
+
+.search-results {
+    margin-top: 0.5rem;
+    list-style: none;
+}
+
+.search-results a {
+    display: block;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--slate);
+    color: var(--navy);
+    text-underline-offset: 3px;
+}
+
+
+/* Footer */
+
+/* Use one wide brand column and two narrower link columns. */
+#footer {
+    padding: 2.5rem 0 1rem;
+    background-color: var(--navy);
+    color: var(--ivory);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer-brand img {
+    display: block;
+    width: 150px;
+    height: auto;
+}
+
+.footer-brand p {
+    max-width: 32ch;
+    margin-top: 0.85rem;
+    font-size: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+}
+
+.footer-links h2 {
+    margin-bottom: 0.35rem;
+    font-size: 1.125rem;
+}
+
+.footer-links a {
+    color: inherit;
+    font-size: 1rem;
+    text-underline-offset: 3px;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--yellow);
+}
+
+.footer-copyright {
+    padding-top: 1rem;
+    border-top: 1px solid var(--slate);
+    font-size: 0.875rem;
+}
+
+@media (max-width: 42rem) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Give each news card one image column and one text column. */
+.story-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--navy);
+    border-radius: 16px;
+    background-color: var(--ivory);
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.story-card:hover .story-read,
+.story-card:focus-visible .story-read {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* The brand-colour placeholder remains visible until a photo is supplied. */
+.story-media,
+.article-cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--slate);
+}
+
+.story-media {
+    min-height: 10rem;
+}
+
+.story-media img,
+.article-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.story-tag {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid currentColor;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.story-copy h3 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.story-copy p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.story-read {
+    margin-top: auto;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Both the recommended list and the related list use two columns. */
+#recommended-news,
+#more-news {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 48rem) {
+    #recommended-news,
+    #more-news {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 28rem) {
+    .story-card {
+        grid-template-columns: 1fr;
+    }
+
+    .story-media {
+        min-height: 0;
+        aspect-ratio: 2 / 1;
+    }
+}
+html {scroll-padding-top:7rem}
+[hidden] {display:none!important}
+
+@media(max-width:24rem){
+ #header .container {width:96%;gap:.15rem}
+ #header .logo img {width:86px}
+ #header .nav-actions{gap:0}
+}
+
+.search-results small { display: block; color: var(--slate); }
+
+.search-excerpt { display: block; font-size: 0.9rem; }

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page Settings -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>News | At What Cost?</title>
+
+    <!-- Load shared styles before news page styles. -->
+    <link rel="stylesheet" href="CSS/common.css">
+<link rel="stylesheet" href="CSS/news.css">
+<link rel="stylesheet" href="CSS/article.css">
+    <link rel="icon" type="image/png" href="Assets/favicon.png">
+</head>
+
+<body id="top">
+    <header id="header">
+        <div class="container">
+
+            <!-- Website Logo -->
+            <a href="index.html" class="logo">
+                <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+            </a>
+
+            <!-- Main Navigation -->
+            <nav id="nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="news.html">News</a>
+                <a href="community.html">Community</a>
+                <a href="stories.html">Stories</a>
+                <a href="about.html">About Us</a>
+                <a href="petition.html">Petition</a>
+                <a href="contact.html">Contact Us</a>
+
+                <!-- Add the href when the team confirms the filename. -->
+                <a href="financial.html">Financial Resources</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+
+                <!-- Search Button -->
+                <button type="button" id="search">
+                    <img src="Assets/icons/solid-magnifying-glass.svg" alt="Search" width="20" height="20">
+                </button>
+
+                <!-- Login Button -->
+                <button type="button" id="login">Login</button>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="menu" aria-controls="nav" aria-expanded="false">
+                    <img src="Assets/icons/solid-bars.svg" alt="Menu" width="24" height="24">
+                </button>
+
+            </div>
+<!-- End .nav-actions -->
+
+        </div>
+<!-- End header .container -->
+    </header>
+
+    <!-- Header and Navigation -->
+    <!-- Main Content -->
+    <main id="main">
+        <div class="container">
+
+            <!-- Hottest News Carousel -->
+            <section class="hottest-news" aria-labelledby="hottest-title">
+                <h1 id="hottest-title">Hottest News</h1>
+
+                <!-- The viewport clips the slides during the horizontal transition. -->
+                <div class="carousel-viewport" id="featured-carousel">
+                    <div class="carousel-track" id="featured-track">
+                        <!-- news.js creates each slide from news-data.js.
+                             Each slide includes an image or placeholder, category,
+                             view count, headline, summary and article link. -->
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="carousel-controls" role="group" aria-label="Featured news controls">
+
+                    <button type="button" id="previous-slide" aria-label="Previous story" aria-controls="featured-track">
+                        <img src="Assets/icons/solid-arrow-left.svg" alt="" width="18" height="18">
+                    </button>
+
+                    <!-- news.js creates one progress button per featured story.
+                         With four featured stories, four buttons appear here. -->
+                    <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choose a featured story">
+                    </div>
+
+                    <button type="button" id="next-slide" aria-label="Next story" aria-controls="featured-track">
+                        <img src="Assets/icons/solid-arrow-right.svg" alt="" width="18" height="18">
+                    </button>
+
+                    <!-- The label changes to Play when the slideshow is paused. -->
+                    <button type="button" id="toggle-autoplay" aria-controls="featured-track">
+                        Pause
+                    </button>
+
+                </div>
+<!-- End .carousel-controls -->
+
+            </section><!-- End .hottest-news -->
+
+            <!-- Recommended News -->
+            <section class="recommended-news" aria-labelledby="recommended-title">
+                <h2 id="recommended-title">Recommended News</h2>
+
+                <!-- news.js inserts cards linking to article.html?id=... -->
+                <div id="recommended-news" class="news-grid"></div>
+
+            </section><!-- End .recommended-news -->
+
+        </div>
+<!-- End main .container -->
+    </main>
+
+    <!-- Footer -->
+    <!-- JavaScript Files -->
+    <footer id="footer">
+        <!-- Shared return link for desktop and mobile. -->
+        <a class="back_to_top" href="#top" hidden>
+            <img src="Assets/icons/solid-arrow-up.svg" width="16" height="16" alt="">
+            <span>Back to top</span>
+        </a>
+        <div class="container">
+            <div class="footer-content">
+
+                <!-- Brand Logo and Purpose -->
+                <div class="footer-brand">
+                    <a href="index.html">
+                        <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+                    </a>
+
+                    <p>
+                        Student-led news, resources and advocacy for
+                        a more affordable education in Ontario.
+                    </p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <h2>Quick Links</h2>
+                    <a href="index.html">Home</a>
+                    <a href="news.html">News</a>
+                    <a href="community.html">Community</a>
+                </nav>
+
+                <div class="footer-links">
+                    <h2>About the Project</h2>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+            </div>
+<!-- End .footer-content -->
+
+            <p class="footer-copyright">
+                © 2026 At What Cost? All rights reserved.
+            </p>
+        </div>
+<!-- End footer .container -->
+    </footer>
+
+    <template id="article-template"><main>
+        <div class="container">
+
+            <!-- Return to the news listing -->
+            <a href="news.html" class="back-to-news">
+                <img src="Assets/icons/solid-arrow-left.svg" alt="" width="16" height="16">
+                Back to News
+            </a>
+
+            <!-- Article Detail -->
+            <article class="article-detail" aria-labelledby="article-title">
+
+                <!-- article.js inserts the image when the story has an image path. -->
+                <figure class="article-figure" id="article-figure">
+                    <div id="article-cover" class="article-cover"></div>
+                    <figcaption id="photo-credit"></figcaption>
+                </figure>
+
+                <!-- Desktop: chapter navigation on the left and story on the right. -->
+                <div class="article-layout">
+
+                    <!-- Chapter Navigation -->
+                    <nav class="article-sidebar" aria-label="Article chapters">
+
+                        <!-- Mobile readers can expand or collapse the chapter list. -->
+                        <button type="button" id="toggle-chapters" aria-controls="chapter-menu" aria-expanded="true">
+                            Table of Contents
+                        </button>
+
+                        <div id="chapter-menu">
+                            <!-- Each generated link points to a heading in the article. -->
+                            <ul id="chapter-links"></ul>
+
+                            <a href="#comments">Comments</a>
+                        </div>
+
+                    </nav><!-- End .article-sidebar -->
+
+                    <!-- Article Text -->
+                    <div class="article-body">
+
+                        <header class="article-heading">
+                            <p id="article-category" class="news-tag"></p>
+
+                            <!-- Replaced with the title from news-data.js. -->
+                            <h1 id="article-title">News Article</h1>
+
+                            <!-- Filled when author and date information is available. -->
+                            <p id="article-byline" class="article-byline"></p>
+                        </header>
+
+                        <!-- article.js creates chapter headings and paragraphs here. -->
+                        <div id="article-sections"></div>
+                        <section class="article-sources" aria-labelledby="sources-heading" hidden>
+                            <h2 id="sources-heading">Reporting sources</h2>
+                            <ol id="source-list"></ol>
+                        </section>
+
+                    </div>
+<!-- End .article-body -->
+
+                </div>
+<!-- End .article-layout -->
+
+            </article><!-- End .article-detail -->
+
+            <!-- Comments -->
+            <section id="comments" class="article-comments" aria-labelledby="comments-title">
+
+                <h2 id="comments-title">
+                    Comments <span id="comment-count">(0)</span>
+                </h2>
+
+                <!-- article.js handles submission and adds the comment to this page. -->
+                <form id="comment-form">
+                    <label for="comment-text">Join the discussion</label>
+
+                    <textarea id="comment-text" name="comment" rows="4" maxlength="500" required aria-describedby="comment-remaining comment-error" placeholder="Write your comment here..."></textarea>
+
+                    <div class="comment-form-actions">
+                        <span id="comment-remaining">500 characters left</span>
+
+                        <button type="submit" class="primary-btn">
+                            Post Comment
+                        </button>
+                    </div>
+
+                    <!-- Validation feedback for blank or whitespace-only comments. -->
+                    <p id="comment-error" class="form-error" role="alert"></p>
+                </form>
+
+                <p>The prewritten student reactions are fictional examples for this class project.</p>
+                <div id="comment-list" class="comment-grid"></div>
+
+            </section><!-- End .article-comments -->
+
+            <!-- Related Articles -->
+            <section class="more-news" aria-labelledby="more-news-title">
+                <h2 id="more-news-title">More News</h2>
+
+                <!-- Show other stories from the same local news data. -->
+                <div id="more-news" class="news-grid"></div>
+            </section>
+
+        </div>
+<!-- End main .container -->
+    </main>
+
+    </template><script src="JavaScript/news-data.js"></script><script src="JavaScript/search-index.js"></script><script src="JavaScript/common.js"></script><script src="JavaScript/article.js"></script>
+    <script src="JavaScript/news.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Contact Us - AT WHAT COST?</title>
+
+   <!--CSS-->
+   <link rel="stylesheet" href="CSS/common.css">
+<link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="CSS/contact.css">
+    <link rel="icon" type="image/png" href="Assets/favicon.png">
+</head>
+<body id="top">
+  
+  
+   <header id="header">
+        <div class="container">
+
+            <!-- Website Logo -->
+            <a href="index.html" class="logo">
+                <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+            </a>
+
+            <!-- Main Navigation -->
+            <nav id="nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="news.html">News</a>
+                <a href="community.html">Community</a>
+                <a href="stories.html">Stories</a>
+                <a href="about.html">About Us</a>
+                <a href="petition.html">Petition</a>
+                <a href="contact.html">Contact Us</a>
+
+                <!-- Add the href when the team confirms the filename. -->
+                <a href="financial.html">Financial Resources</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+
+                <!-- Search Button -->
+                <button type="button" id="search">
+                    <img src="Assets/icons/solid-magnifying-glass.svg" alt="Search" width="20" height="20">
+                </button>
+
+                <!-- Login Button -->
+                <button type="button" id="login">Login</button>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="menu" aria-controls="nav" aria-expanded="false">
+                    <img src="Assets/icons/solid-bars.svg" alt="Menu" width="24" height="24">
+                </button>
+
+            </div>
+<!-- End .nav-actions -->
+
+        </div>
+<!-- End header .container -->
+    </header>
+
+    <div class="team-content">
+<!-- Skip link is the first focusable element: keyboard users can jump past the menu in one Tab. -->
+   <a href="#main" class="skip">Skip to main content</a>
+
+   <!-- Breadcrumb answers "where am I": the second nav needs its own label so it is not read as the main menu. -->
+   <nav class="breadcrumb" aria-label="Breadcrumb">
+       <a href="index.html">Home</a> / <a href="contact.html" aria-current="page">Contact Us</a>
+   </nav>
+
+   <main id="main" tabindex="-1">
+       <!-- Hero Section -->
+       <div class="hero">
+           <h1 id="section-contact-us">Contact Us</h1>
+           <p class="lead">Try the contact form for corrections, story pitches or accessibility feedback. This classroom demo validates your message locally.</p>
+       </div>
+
+       <hr>
+
+       <!--Contact layout: form card on the left, contact details, photos, next steps and privacy note on the right.-->
+       <section class="contact">
+           <div class="container">
+               <div class="contact_layout">
+                   <!--Left: the message form. id="form" matches the "Report a barrier" link on the About page.-->
+                   <form class="contact_form" id="contact_form">
+                       <h2 class="form_card_heading" id="section-send-us-a-message">Send us a message</h2>
+
+                       <!--Your name-->
+                       <div class="form_group">
+                           <label class="form_label" for="contact_name">Your name <span class="required">(required)</span></label>
+                           <input class="form_input" type="text" id="contact_name" name="contact_name" placeholder="Your name">
+                           <!--Each field owns its own message slot; the script fills it when something is wrong-->
+                           <!--Error message for name-->
+                           <p class="form_error" id="contact_name_error"></p>
+                       </div>
+
+                       <!--Email address-->
+                       <div class="form_group">
+                           <label class="form_label" for="contact_email">Email address <span class="required">(required)</span></label>
+                           <input class="form_input" type="email" id="contact_email" name="contact_email" placeholder="name@example.com">
+                           <!--Error message for email-->
+                           <p class="form_error" id="contact_email_error"></p>
+                       </div>
+
+                       <!--Topic. This field is optional, so it has no error slot.-->
+                       <div class="form_group">
+                           <label class="form_label" for="contact_type">What is this about</label>
+                           <select class="form_input" name="contact_type" id="contact_type">
+                               <option value="">Choose a topic</option>
+                               <option value="correction">Correction or update</option>
+                               <option value="story">Story submission</option>
+                               <option value="partnership">Partnership or press</option>
+                               <option value="accessibility">Accessibility feedback</option>
+                               <option value="general">General inquiry</option>
+                           </select>
+                       </div>
+
+                       <!--Your message-->
+                       <div class="form_group">
+                           <label class="form_label" for="contact_message">Your message <span class="required">(required)</span></label>
+                           <textarea class="form_input form_textarea" name="contact_message" id="contact_message" rows="6" placeholder="20 characters minimum. If you are reporting a correction, paste the page address."></textarea>
+                           <!--Error message for message-->
+                           <p class="form_error" id="contact_message_error"></p>
+                       </div>
+
+                       <!--Agreement. Required, because we cannot store and reply without this consent.-->
+                       <div class="form_group">
+                           <label class="form_label form_checkbox" for="contact_consent">
+                               <input type="checkbox" id="contact_consent" name="consent">I understand this is a classroom demonstration. <span class="required">(required)</span>
+                           </label>
+                           <!--Error message for consent-->
+                           <p class="form_error" id="contact_consent_error"></p>
+                       </div>
+
+                       <!--Submit button-->
+                       <button class="btn btn_dark" type="submit">Send</button>
+
+                       <!--Shown only after a successful check-->
+                       <p class="form_success" id="form_success"></p>
+                   </form>
+
+               <!--Right: other ways to reach us, two photos, what happens next, and what we keep.-->
+               <aside class="contact_aside">
+                   <!--Other ways to reach us: email, Instagram, reply time, and the plain-text fallback.-->
+                   <div class="contact_info">
+                       <h2 class="contact_info_heading" id="section-other-ways-to-reach-us">Other ways to reach us</h2>
+                       <!--Icons are decorative: the line of text names the channel, so empty alt avoids announcing it twice.-->
+                       <ul class="contact_list">
+                           <li>
+                               <img src="Assets/icons/envelope-solid-full.svg" width="24" height="24" alt="">
+                               <span>Email:</span>
+                               <a href="mailto:hello@atwhatcost.ca">hello@atwhatcost.ca</a>
+                           </li>
+
+                           <li>
+                               <img src="Assets/icons/brands-instagram.svg" width="24" height="24" alt="">
+                               <span>Instagram:</span>
+                               @atwhatcost
+                           </li>
+
+                           <li>
+                               <img src="Assets/icons/bell-solid-full.svg" width="24" height="24" alt="">
+                               <span>Reply time:</span>
+                               two working days during term
+                           </li>                 
+                       </ul>
+                       <p>If the form gets in your way, email us and we will send the questions in plain text.</p>
+                   </div>
+
+                   <!--Two side-by-side photos. width and height stop the layout jumping while the images load.-->
+                   <div class="contact_photos">
+                       <figure>
+                           <img src="Assets/contact/4604624.jpg" width="400" height="300" alt="A student holding a phone while checking the site between classes.">
+                       </figure>
+
+                       <figure>
+                           <img src="Assets/contact/8572939.jpg" width="400" height="300" alt="Hands typing a message on a laptop at a shared table.">
+                       </figure>
+                   </div>
+
+                   <!--How this demo works: the three reply steps stay in order in an ordered list.-->
+                   <section class="next_steps">
+                       <h2 id="section-how-this-demo-works">How this demo works</h2>
+                       <ol>
+                           <li>Write a sample message and select a topic.</li>
+                           <li>Review any field marked with an error.</li>
+                           <li>A confirmation appears when the form passes its checks.</li>
+                       </ol>
+                   </section>
+
+                   <!--What we keep: the short privacy note about stored messages.-->
+                   <section class="keep_note">
+                       <h2 id="section-what-we-keep">What we keep</h2>
+                       <p>The form checks your entries in this browser. Submitting clears the fields.</p>
+                   </section>
+            </aside>
+           </div>
+       </div>
+       </section>
+  
+   </main>
+
+   <!--External JS-->
+   </div>
+<footer id="footer">
+        <!-- Shared return link for desktop and mobile. -->
+        <a class="back_to_top" href="#top" hidden>
+            <img src="Assets/icons/solid-arrow-up.svg" width="16" height="16" alt="">
+            <span>Back to top</span>
+        </a>
+        <div class="container">
+            <div class="footer-content">
+
+                <!-- Brand Logo and Purpose -->
+                <div class="footer-brand">
+                    <a href="index.html">
+                        <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
+                    </a>
+
+                    <p>
+                        Student-led news, resources and advocacy for
+                        a more affordable education in Ontario.
+                    </p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <h2>Quick Links</h2>
+                    <a href="index.html">Home</a>
+                    <a href="news.html">News</a>
+                    <a href="community.html">Community</a>
+                </nav>
+
+                <div class="footer-links">
+                    <h2>About the Project</h2>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+            </div>
+<!-- End .footer-content -->
+
+            <p class="footer-copyright">
+                © 2026 At What Cost? All rights reserved.
+            </p>
+        </div>
+<!-- End footer .container -->
+    </footer>
+
+    <script src="JavaScript/news-data.js"></script><script src="JavaScript/search-index.js"></script><script src="JavaScript/common.js"></script><script src="JavaScript/contact.js"></script>
+</body>
+</html>

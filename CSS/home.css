@@ -1,0 +1,333 @@
+/* Hero Section */
+
+/* Give the video slightly more space than the text.
+   Both columns shrink with the available page width. */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: 4%;
+    padding: 44px 0;
+    border-bottom: 2px solid var(--navy);
+}
+
+/* Place the decorative line and the label on the same row. */
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-label::before {
+    content: "";
+    width: 40px;
+    height: 4px;
+    background-color: var(--orange);
+}
+
+/* Scale the heading with the viewport and limit its largest size. */
+.hero h1 {
+    font-size: clamp(3rem, 5.5vw, 5.25rem);
+    letter-spacing: -0.065em;
+    margin: 12px 0 16px;
+}
+
+/* Limit the line length so the introductory paragraph is easy to read. */
+.hero-description {
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    line-height: 1.45;
+    max-width: 34ch;
+    margin-bottom: 26px;
+}
+
+/* Let the local video fill its column while keeping its aspect ratio. */
+.hero-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+
+/* News and Community Layout */
+
+/* Place news and community side by side.
+   Padding leaves room between the hero divider and the section headings. */
+.home-content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+/* Separate the forum from the news and leave space beside the divider. */
+.community-forum {
+    border-left: 1px solid var(--slate);
+    padding-left: 2rem;
+}
+
+
+/* Explore News */
+
+/* Place the heading and link at opposite ends of the news column.
+   They can wrap when the user increases the text size. */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Move whole category buttons onto the next row when space runs out. */
+#filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--navy);
+    border-radius: 2rem;
+    background-color: var(--ivory);
+    color: var(--navy);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: background-color 0.2s ease;
+}
+
+/* Orange gives hover feedback. Yellow marks the selected category. */
+.filter-btn:hover {
+    background-color: var(--orange);
+}
+
+.filter-btn.active {
+    background-color: var(--yellow);
+}
+
+.filter-btn:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+
+/* News Cards */
+
+/* Arrange the two news cards in equal-width columns. */
+#home-news {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+/* Inside each card, put the image on the left and the text on the right. */
+#home-news .news-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    background-color: var(--orange);
+    color: var(--navy);
+}
+
+/* Keep the photo area visible while the image path is empty. */
+.news-card-media {
+    position: relative;
+    overflow: hidden;
+    min-height: 8rem;
+    border-radius: 10px;
+    background-color: var(--ivory);
+}
+
+/* Fill the photo area and crop the edges to preserve image proportions. */
+.news-card-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Size the category label to its text. */
+.news-tag {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--navy);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#home-news .news-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+#home-news .news-card a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Underline the headline on hover and keyboard focus. */
+#home-news .news-card a:hover,
+#home-news .news-card a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Give the summary breathing room beneath the headline. */
+#home-news .news-card p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+/* Community Forum */
+
+/* Use a dark background to distinguish the post from the news cards. */
+.forum-card {
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: var(--navy);
+    color: var(--ivory);
+}
+
+/* The avatar, username and question form one clickable area. */
+.forum-post-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Let the author row grow naturally when the username wraps. */
+.forum-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Only the avatar gets a fixed size and a circular background. */
+.forum-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--yellow);
+}
+
+.forum-avatar img {
+    display: block;
+    filter: brightness(0);
+}
+
+.forum-question {
+    margin: 1rem 0 1.25rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.forum-post-link:hover .forum-question,
+.forum-post-link:focus-visible .forum-question {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Keep the actions together below the post and allow wrapping on narrow screens. */
+.forum-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--slate);
+}
+
+.forum-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border-radius: 24px;
+    background-color: var(--ivory);
+    color: var(--navy);
+}
+
+.forum-replies {
+    color: inherit;
+    font-size: 0.875rem;
+    text-underline-offset: 3px;
+}
+
+/* Use the remaining space to push the bookmark to the right edge. */
+#forum-save {
+    margin-left: auto;
+}
+
+
+/* Responsive Layout */
+
+/* Move the forum below the news when the two sections become too narrow. */
+@media (max-width: 64rem) {
+    .home-content {
+        grid-template-columns: 1fr;
+    }
+
+    .community-forum {
+        border-left: 0;
+        border-top: 1px solid var(--slate);
+        padding: 1.5rem 0 0;
+    }
+}
+
+/* Stack the hero text and video on smaller screens. */
+@media (max-width: 48rem) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 9vw, 3.5rem);
+    }
+}
+
+/* Give each news card a full row on phones. */
+@media (max-width: 40rem) {
+    #home-news {
+        grid-template-columns: 1fr;
+    }
+}
+.local-film input {max-width:100%} .local-film label {display:block;font-weight:bold;font-size:1rem}
