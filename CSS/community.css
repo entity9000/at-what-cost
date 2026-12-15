@@ -1,3 +1,4 @@
+/* Restricts Community Forum styles to the team content section. */
 @scope (.team-content) {
 /* Global Page Styles */
 .community-page{
@@ -11,76 +12,12 @@
     line-height: 1.5;
 }
 
-/* Site Header */
-.site-header{
-    background-color: #092745;
-    width: 100%;
-}
-
-/* Header Layout */
-.header-container{
-   margin: 0 96px;
-   min-height: 80px;
-   padding: 0;
-   display: flex;
-   flex-direction: row;
-   justify-content: flex-start;
-   align-items: center;
-}
-
-/* Brand Logo */
-.header-brand{
-    width: 236px;
-}
-
-.header-logo{
-    width: 160px;
-    height: auto;
-    display: block;
-}
-
-/* Main Navigation */
-.header-nav{
-    width: 886px;
-    margin-left: 24px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.header-link{
-    color: #EEEADB;
-    font-size: 16px;
-    font-weight: 400;
-    text-decoration: none;
-    text-align: center;
-    padding: 12px 0;
-}
-
-/* Active Navigation */
-.active-link{
-    color: #FCC100;
-    font-weight: 700;
-}
-
 /* Page Introduction */
 .forum-intro{
-    margin: 0 96px;
-    padding-top: 48px;
-}
-
-/* Breadcrumb Navigation */
-.forum-breadcrumb{
-    font-size: 16px;
-    font-weight: 400;
-    color: #526575;
-    margin-bottom: 32px;
-}
-
-.breadcrumb-link{
-    color: #526575;
-    text-decoration: none;
+    width: 90%;
+    max-width: 1320px;
+    margin: 0 auto;  /* Centers the introduction horizontally. */
+    padding-top: 32px;
 }
 
 /* Page Heading */
@@ -89,15 +26,12 @@
     padding: 0;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-between; /* Places the heading and create post button at opposite ends. */
     align-items: flex-start;
 }
 
 /* Page Typography */
 .forum-title{
-    font-size: 64px;
-    font-weight: 900;
-    line-height: 72px;
     color: #092745;
     margin: 0;
 }
@@ -107,7 +41,7 @@
     font-weight: 400;
     line-height: 28px;
     color: #526575;
-    margin: 8px 0 0 0;
+    margin: 16px 0 0 0;
 }
 
 /* Create Post Button */
@@ -126,17 +60,20 @@
 }
 
 /* Forum Layout */
+/* Main Discussion Column */
 .forum-discussions{
-    width: 886px;
+    flex: 1; /* Allows the discussion column to fill the remaining space. */
     margin-left: 24px;
-    min-height: 400px;
+    min-width: 400px;
 }
 
+/* Discover Category Navigation */
 .sidebar-discover{
     display: flex;
     flex-direction: column;
 }
 
+/* Right Sidebar */
 .forum-sidebar-right{
     width: 366px;
     margin-left: 24px;
@@ -149,13 +86,17 @@
     min-height: 400px;
 }
 
+/* Three-Column Desktop Forum Layout */
 .forum-layout{
-    margin: 72px 96px 0 96px;
+    width: 90%;
+    max-width: 1320px;
+    margin: 48px auto 0;
     display: flex;
     flex-direction: row;
     align-items: flex-start;
 }
 
+/* Sidebar Section Heading */
 .sidebar-heading{
     color: #526575;
     font-size: 14px;
@@ -163,7 +104,7 @@
     margin: 0 0 16px 0;
 }
 
-/* Active Category */
+/* Category Navigation Buttons */
 .sidebar-button{
     width: 100%;
     min-height: 48px;
@@ -190,8 +131,9 @@
     color: #092745;
 }
 
+/* Active Category Button and Icon States */
 .sidebar-button.sidebar-active{
-    background-color: #092745;
+    background-color: #092745; /* Highlights the currently selected category. */
     color: #EEEADB;
     font-weight: 700;
 }
@@ -241,7 +183,7 @@
 /* Discussion Toolbar */
 .discussion-toolbar{
     margin-top: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 8px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -249,12 +191,11 @@
 }
 
 .discussion-title{
-    font-size: 28px;
-    font-weight: 700;
     color: #092745;
     margin: 0;
 }
 
+/* Discussion Sorting Dropdown */
 .discussion-sort{
     width: 176px;
     height: 48px;
@@ -266,6 +207,15 @@
     font-family: 'Archivo', Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
+}
+
+/* Discussion Results Status */
+.discussion-results-status{
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #526575;
+    margin: 0 0 24px 0;
 }
 
 /* Discussion Cards */
@@ -292,6 +242,7 @@
     align-items: center;
 }
 
+/* Author Avatar and Circular Image Styling */
 .card-avatar{
    width: 40px;
    height: 40px;
@@ -302,10 +253,10 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: cover; 	/* Crops the avatar image without distorting it. */
 }
 
-/* Card Header Controls */
+/* Author Username and Post Timestamp */
 .card-author-info{
     display: flex;
     flex-direction: column;
@@ -325,14 +276,15 @@
     margin: 0;
 }
 
+/* Card Header Controls */
 .card-header-right{
     display: flex;
     flex-direction: row;
     align-items: center;
-    position: relative;
+    position: relative; /* Provides a positioning reference for the options menu. */
 }
 
-/* Post Content */
+/* Discussion Category Tag */
 .card-category{
     background-color: #FCC100;
     color: #092745;
@@ -342,6 +294,7 @@
     font-weight: 700;
 }
 
+/* More Options Button */
 .card-more-button{
     width: 40px;
     height: 40px;
@@ -353,6 +306,7 @@
     font-size: 20px;
 }
 
+/* Post Content and Typography */
 .card-content{
     margin-top: 24px;
 }
@@ -384,6 +338,7 @@
     align-items: center;
 }
 
+/* Left and Right Interaction Button Groups */
 .interaction-left{
     display: flex;
     flex-direction: row;
@@ -398,6 +353,7 @@
     gap: 24px;
 }
 
+/* Shared Styles for Discussion Interaction Buttons */
 .interaction-button{
     min-height: 40px;
     padding: 0;
@@ -574,9 +530,10 @@
 
 /* Visibility Control */
 .discussion-hidden{
-    display: none;
+    display: none; /* Removes hidden discussions from the page layout. */
 }
 
+/* Empty State When No Discussions Match the Search or Filter */
 .no-results{
     text-align: center;
     padding: 48px 24px;
@@ -604,7 +561,7 @@
     margin: 0 0 8px 0;
 }
 
-/* Interaction States */
+/* Active States for Like and Save Buttons */
 .like-active .fa-heart{
     color: var(--red);
 }
@@ -633,6 +590,7 @@
     margin: 0 0 16px 0;
 }
 
+/* Reply Form Layout */
 .reply-form{
     display: flex;
     flex-direction: column;
@@ -640,7 +598,6 @@
     padding-top: 16px;
     border-top: 1px solid #526575;
 }
-
 
 .reply-label{
     display: flex;
@@ -651,6 +608,7 @@
     color: #EEEADB;
 }
 
+/* Reply Textarea */
 .reply-input{
     min-height: 96px;
     padding: 12px;
@@ -663,6 +621,7 @@
     line-height: 24px;
 }
 
+/* Post Reply Button */
 .post-reply-button{
     width: 144px;
     height: 44px;
@@ -676,7 +635,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    align-self: flex-end;
+    align-self: flex-end; /* Aligns the reply button to the right. */
     gap: 8px;
     cursor: pointer;
 }
@@ -702,14 +661,16 @@
     margin: 0;
 }
 
+/* Reply Expansion Arrow */
 .reply-arrow{
     font-size: 12px;
     margin-left: 8px;
 }
 
+/* Scrollable Reply List with a Maximum Height */
 .reply-list{
     max-height: 400px;
-    overflow-y: auto;
+    overflow-y: auto; /* Allows long reply lists to scroll vertically. */
     padding-right: 8px;
     margin-bottom: 24px;
 }
@@ -725,9 +686,10 @@
     color: #FCC100;
 }
 
+/* More Options Dropdown Menu */
 .more-menu{
     position: absolute;
-    top: 100%;
+    top: 100%; 	/* Positions the dropdown directly below its controls. */
     right: 0;
     margin-top: 8px;
     width: 180px;
@@ -735,11 +697,12 @@
     background-color: #EEEADB;
     border: 1px solid #526575;
     border-radius: 4px;
-    z-index: 10;
+    z-index: 10; /* Keeps the dropdown above nearby content. */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     
 }
 
+/* Dropdown Menu Buttons and Hover States */
 .more-menu-button{
     width: 100%;
     min-height: 44px;
@@ -761,6 +724,7 @@
     background-color: #FCC100;
 }
 
+/* Report Button and Submission Feedback */
 .report-button{
     color: var(--navy);
 }
@@ -772,9 +736,9 @@
     margin: 0;
 }
 
-/* Create Post Modal */
+/* Create Post Modal and Full-Screen Background Overlay */
 .create-post-overlay{
-    position: fixed;
+    position: fixed; /* Keeps the overlay fixed to the viewport. */
     top: 0;
     left: 0;
     width: 100%;
@@ -788,19 +752,21 @@
     z-index: 100;
 }
 
+/* Scrollable Modal Container */
 .create-post-modal{
     width: 100%;
     max-width: 600px;
-    max-height: 90vh;
+    max-height: 90vh; /* Limits the modal height to 90% of the viewport. */
     background-color: #EEEADB;
     color: #092745;
     padding: 32px;
     border-radius: 8px;
     box-sizing: border-box;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    overflow-y: auto;
+    overflow-y: auto; /* Allows modal content to scroll when needed. */
 }
 
+/* Hides the Create Post Modal When It Is Inactive */
 .create-post-overlay.discussion-hidden{
     display: none;
 }
@@ -861,7 +827,7 @@
     color: #092745;
 }
 
-
+/* Minimum Form Field Heights and Textarea Resizing */
 .post-form-select{
     width: 100%;
     padding: 12px;
@@ -872,7 +838,7 @@
     font-family: 'Archivo', Arial, sans-serif;
     font-size: 16px;
     line-height: 24px;
-    box-sizing: border-box;
+    box-sizing: border-box; /* Includes padding and borders in the field width. */
 }
 
 .post-form-input{
@@ -901,6 +867,7 @@
     box-sizing: border-box;
 }
 
+/* Minimum Form Field Heights and Textarea Resizing */
 .post-form-select{
      min-height: 48px;
 }
@@ -912,7 +879,7 @@
 
 .post-form-textarea{
     min-height: 144px;
-    resize: vertical;
+    resize: vertical; 	/* Allows users to resize the textarea vertically. */
 }
 
 .post-form-input::placeholder{
@@ -920,11 +887,13 @@
     opacity: 1;
 }
 
+/* Placeholder Text Colour and Opacity */
 .post-form-textarea::placeholder{
     color: #526575;
     opacity: 1;
 }
 
+/* Visible Focus Indicators for Keyboard Accessibility */
 .post-form-select:focus{
     outline: 2px solid #092745;
     outline-offset: 2px;
@@ -940,6 +909,7 @@
     outline-offset: 2px;
 }
 
+/* Community Guidelines Reminder within the Create Post Form */
 .post-reminder{
     display: flex;
     align-items: flex-start;
@@ -967,17 +937,18 @@
     color: #526575;
     margin: 0;
 }
-
+/* Form Action Button Layout */
 .post-form-actions{
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 16px;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Allows action buttons to wrap when space is limited. */
     padding-top: 24px;
     border-top: 1px solid #526575;
 }
 
+/* Cancel Post Button and Hover State */
 .cancel-post-button{
     min-width: 104px;
     min-height: 48px;
@@ -997,6 +968,7 @@
     color: #EEEADB;
 }
 
+/* Publish Post Button and Hover State */
 .publish-post-button{
     min-height: 48px;
     padding: 12px 24px;
@@ -1018,6 +990,7 @@
     background-color: #E99A45;
 }
 
+/* Default Avatar for Newly Created Discussion Posts */
 .new-post-avatar{
     width: 40px;
     height: 40px;
@@ -1031,29 +1004,11 @@
     font-weight: 700;
 }
 
-/* Desktop Responsive Design */
+/* Desktop Responsive Design - Screens up to 1600px */
 @media (max-width: 1600px){
-    .header-container{
-        margin: 0 40px;
-    }
-
-    .header-brand{
-        width: 200px;
-    }
-
-    .header-nav{
-        flex: 1;
-        gap: 12px;
-    }
-
     .forum-intro{
-        margin: 0 40px;
-        padding-top: 40px;
-    }
-
-    .forum-title{
-        font-size: 52px;
-        line-height: 60px;
+        margin: 0 auto;
+        padding-top: 32px;
     }
 
     .forum-subtitle{
@@ -1062,9 +1017,10 @@
     }
 
     .forum-layout{
-        margin: 48px 40px 0 40px;
+        margin: 48px auto 0;
     }
 
+/* Adjusts Column Widths for Smaller Desktop Screens */
     .forum-sidebar-left{
         width: 200px;
         flex-shrink: 0;
@@ -1083,44 +1039,27 @@
     }
 }
 
-/* Tablet Responsive Design */
+/* Tablet Responsive Design - Screens up to 1200px */
 @media(max-width: 1200px){
-    .header-container{
-        margin: 0 24px;
-    }
-
-    .header-brand{
-        width: 160px;
-    }
-
-    .header-nav{
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
     .forum-intro{
-        margin: 0 24px;
+        margin: 0 auto;
         padding-top: 32px;
-    }
-
-    .forum-title{
-        font-size: 44px;
-        line-height: 52px;
     }
 
     .forum-subtitle{
         font-size: 16px;
         line-height: 24px;
     }
-
+/* Converts the Desktop Layout into a Two-Column Grid */
     .forum-layout{
         display: grid;
         grid-template-columns: 180px 1fr;
         gap: 24px;
-        margin: 32px 24px 0 24px;
+        margin: 32px auto 0;
         align-items: start;
     }
 
+/* Keeps the Category Sidebar in the First Grid Column */
     .forum-sidebar-left{
         width: 100%;
         margin: 0;
@@ -1128,6 +1067,7 @@
         grid-row: 1 / 3;
     }
 
+/* Places the Discussion List in the Second Grid Column */
     .forum-discussions{
         width: 100%;
         min-width: 0;
@@ -1135,7 +1075,7 @@
         grid-column: 2;
         grid-row: 1;
     }
-
+/* Moves the Right Sidebar below the Discussion List */
     .forum-sidebar-right{
         width: 100%;
         min-width: 0;
@@ -1149,64 +1089,23 @@
     }
 }
 
-/* Mobile Responsive Design */
+/* Mobile Responsive Design - Screens up to 768px */
 @media (max-width: 768px){
-    .header-container{
-        margin: 0 16px;
-        padding: 16px 0;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .header-brand{
-        width: auto;
-    }
-
-    .header-logo{
-        width: 140px;
-    }
-
-    .header-nav{
-        width: 100%;
-        margin: 0;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px 16px;
-    }
-
-    .header-link{
-        font-size: 14px;
-        padding: 8px 0;
-        min-height: 44px;
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
-    }
-
     .forum-intro{
-        margin: 0 16px;
+        margin: 0 auto;
         padding-top: 24px;
     }
 
-    .forum-breadcrumb{
-        font-size: 14px;
-        margin-bottom: 24px;
-    }
-
+    /* Stacks the Page Heading and Create Post Button Vertically */
     .forum-heading{
         flex-direction: column;
         gap: 24px;
     }
 
-    .forum-title{
-        font-size: 36px;
-        line-height: 44px;
-    }
-
     .forum-subtitle{
         font-size: 16px;
         line-height: 24px;
-        margin-top: 12px;
+        margin-top: 16px;
     }
 
     .create-post-button{
@@ -1214,11 +1113,11 @@
         height: 48px;
         font-size: 16px;
     }
-
+/* Converts the Forum into a Single-Column Mobile Layout */
     .forum-layout{
         display: flex;
         flex-direction: column;
-        margin: 32px 16px;
+        margin: 32px auto;
         gap: 32px;
     }
 
@@ -1227,7 +1126,7 @@
         min-height: 0;
         margin: 0;
     }
-
+/* Displays Discover Categories in a Two-Column Grid */
     .sidebar-discover{
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1235,7 +1134,7 @@
     }
 
     .sidebar-heading{
-        grid-column: 1 / -1;
+        grid-column: 1 / -1; /* Makes the sidebar heading span both grid columns. */
         margin-bottom: 4px;
     }
 
@@ -1254,6 +1153,7 @@
         flex-shrink: 0;
     }
 
+/* Displays User Activity Buttons in a Two-Column Grid */
     .sidebar-activity{
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1273,16 +1173,16 @@
         min-width: 0;
     }
 
+    /* Stacks the Discussion Heading and Sorting Controls */
     .discussion-toolbar{
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 8px;
     }
 
-    .discussion-title{
-        font-size: 24px;
-        line-height: 32px;
+    .discussion-results-status{
+        margin-bottom: 16px;
     }
 
     .discussion-sort{
@@ -1290,11 +1190,13 @@
         height: 48px;
     }
 
+/* Adjusts Discussion Card Spacing for Mobile Screens */
     .discussion-card{
         padding: 16px;
         margin-bottom: 16px;
     }
 
+/* Allows Card Header Elements to Wrap on Smaller Screens */
     .card-header{
         flex-wrap: wrap;
         gap: 12px;
@@ -1305,18 +1207,18 @@
     }
 
     .card-avatar{
-        flex-shrink: 0;
+        flex-shrink: 0; /* Prevents the avatar from shrinking. */
     }
 
     .card-header-right{
-        margin-left: auto;
+        margin-left: auto; /* Pushes the header controls to the right. */
         max-width: 100%;
     }
 
     .card-category{
         font-size: 12px;
     }
-
+/* Increases the More Options Button Size for Touch Interaction */
     .card-more-button{
         width: 44px;
         height: 44px;
@@ -1330,13 +1232,15 @@
     .card-title{
         font-size: 20px;
         line-height: 28px;
+        overflow-wrap: anywhere;
     }
 
     .card-description{
         font-size: 16px;
         line-height: 24px;
+        overflow-wrap: anywhere;
     }
-
+/* Adjusts Post Typography and Prevents Text Overflow */
     .card-title{
         overflow-wrap: anywhere;
     }
@@ -1348,7 +1252,7 @@
     .reply-message{
         overflow-wrap: anywhere;
     }
-
+    /* Allows Interaction Buttons to Wrap on Mobile Screens */
     .card-interactions{
         flex-wrap: wrap;
         gap: 8px;
@@ -1363,7 +1267,7 @@
     .interaction-right{
         gap: 16px;
     }
-
+    /* Maintains a Minimum Touch Target Height of 44px */
     .interaction-button{
         min-height: 44px;
     }
@@ -1373,6 +1277,7 @@
         margin-right: 6px;
     }
 
+    /* Responsive Reply Panel and Form Layout */
     .reply-panel{
         margin-top: 16px;
         padding-top: 16px;
@@ -1391,6 +1296,7 @@
         width: 100%;
     }
 
+    /* Full-Width Load More Button on Mobile Screens */
     .load-more-container{
         margin-top: 24px;
         margin-bottom: 0;
@@ -1400,6 +1306,7 @@
         width: 100%;
     }
 
+    /* Stacks Community Guidelines and Student Support Cards */
     .forum-sidebar-right{
         width: 100%;
         min-height: 0;
@@ -1422,12 +1329,12 @@
         box-sizing: border-box;
     }
 }
-
+/* Create Post Modal - Mobile Responsive Design */
 @media (max-width: 768px){
     .create-post-overlay{
         padding: 16px;
     }
-
+/* Adjusts Modal Width, Height and Scrolling for Mobile Screens */
     .create-post-modal{
         width: 100%;
         max-width: 480px;
@@ -1436,7 +1343,7 @@
         box-sizing: border-box;
         overflow-y: auto;
     }
-
+/* Responsive Modal Header and Close Button */
     .modal-header{
         gap: 12px;
         margin-bottom: 8px;
@@ -1460,6 +1367,7 @@
         padding-bottom: 16px;
     }
 
+/* Adjusts Form Spacing and Labels for Mobile Screens */
     .create-post-form{
         gap: 20px;
     }
@@ -1472,6 +1380,7 @@
         font-size: 16px;
     }
 
+/* Full-Width Form Controls for Mobile Screens */
     .post-form-select{
         width: 100%;
         font-size: 16px;
@@ -1493,6 +1402,7 @@
         box-sizing: border-box;
     }
 
+/* Maintains Minimum Form Field Heights for Touch Interaction */
     .post-form-select{
         min-height: 48px;
     }
@@ -1504,7 +1414,7 @@
     .post-form-textarea{
         min-height: 120px;
     }
-
+/* Responsive Community Guidelines Reminder */
     .post-reminder{
         padding: 12px;
         gap: 10px;
@@ -1524,6 +1434,7 @@
         line-height: 22px;
     }
 
+/* Stacks Cancel and Publish Buttons Vertically on Mobile Screens */
     .post-form-actions{
         flex-direction: column;
         gap: 12px;
@@ -1542,27 +1453,5 @@
         box-sizing: border-box;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }

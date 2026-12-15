@@ -9,12 +9,15 @@
 
     <!-- Load shared styles before news page styles. -->
     <link rel="stylesheet" href="CSS/common.css">
-<link rel="stylesheet" href="CSS/news.css">
-<link rel="stylesheet" href="CSS/article.css">
+    <link rel="stylesheet" href="CSS/news.css">
+    <link rel="stylesheet" href="CSS/article.css">
     <link rel="icon" type="image/png" href="Assets/favicon.png">
 </head>
 
 <body id="top">
+    <!-- Skip Navigation -->
+    <a href="#main" class="skip">Skip to main content</a>
+    
     <header id="header">
         <div class="container">
 
@@ -29,12 +32,10 @@
                 <a href="news.html">News</a>
                 <a href="community.html">Community</a>
                 <a href="stories.html">Stories</a>
-                <a href="about.html">About Us</a>
                 <a href="petition.html">Petition</a>
-                <a href="contact.html">Contact Us</a>
-
-                <!-- Add the href when the team confirms the filename. -->
                 <a href="financial.html">Financial Resources</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
             </nav>
 
             <!-- Navigation Actions -->
@@ -62,12 +63,21 @@
 
     <!-- Header and Navigation -->
     <!-- Main Content -->
-    <main id="main">
+    <main id="main" tabindex="-1">
         <div class="container">
+            <!-- Breadcrumb Navigation -->
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a> 
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">News</span>
+            </nav>
 
-            <!-- Hottest News Carousel -->
-            <section class="hottest-news" aria-labelledby="hottest-title">
-                <h1 id="hottest-title">Hottest News</h1>
+            <!-- Page Heading -->
+            <h1 class="news-page-title">News &amp; Updates</h1>
+
+            <!-- Popular News Carousel -->
+            <section class="popular-news" aria-labelledby="popular-title">
+                <h2 id="popular-title">Popular News</h2>
 
                 <!-- The viewport clips the slides during the horizontal transition. -->
                 <div class="carousel-viewport" id="featured-carousel">
@@ -102,13 +112,13 @@
                 </div>
 <!-- End .carousel-controls -->
 
-            </section><!-- End .hottest-news -->
+            </section><!-- End .popular-news -->
 
             <!-- Recommended News -->
             <section class="recommended-news" aria-labelledby="recommended-title">
                 <h2 id="recommended-title">Recommended News</h2>
 
-                <!-- news.js inserts cards linking to article.html?id=... -->
+                <!-- news.js inserts cards linking to news.html?id=... -->
                 <div id="recommended-news" class="news-grid"></div>
 
             </section><!-- End .recommended-news -->
@@ -146,6 +156,9 @@
                     <a href="index.html">Home</a>
                     <a href="news.html">News</a>
                     <a href="community.html">Community</a>
+                    <a href="stories.html">Student Stories</a>
+                    <a href="petition.html">Petition &amp; Advocacy</a>
+                    <a href="financial.html">Financial Resources</a>
                 </nav>
 
                 <div class="footer-links">
@@ -164,7 +177,7 @@
 <!-- End footer .container -->
     </footer>
 
-    <template id="article-template"><main>
+    <template id="article-template"><main tabindex="-1">
         <div class="container">
 
             <!-- Return to the news listing -->
@@ -218,7 +231,7 @@
                         <!-- article.js creates chapter headings and paragraphs here. -->
                         <div id="article-sections"></div>
                         <section class="article-sources" aria-labelledby="sources-heading" hidden>
-                            <h2 id="sources-heading">Reporting sources</h2>
+                            <h2 id="sources-heading">Reporting Sources</h2>
                             <ol id="source-list"></ol>
                         </section>
 
@@ -258,7 +271,8 @@
                 <p>The prewritten student reactions are fictional examples for this class project.</p>
                 <div id="comment-list" class="comment-grid"></div>
 
-            </section><!-- End .article-comments -->
+            </section>
+            <!-- End .article-comments -->
 
             <!-- Related Articles -->
             <section class="more-news" aria-labelledby="more-news-title">

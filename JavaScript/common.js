@@ -42,6 +42,13 @@ function setMenuOpen(open) {
 menuButton.addEventListener("click", function () {
     const open = menuButton.getAttribute("aria-expanded") === "true";
     setMenuOpen(!open);
+    // Move keyboard focus to the first navigation link.
+    if (!open) {
+        const firstLink = siteNav.querySelector("a");
+        if (firstLink) {
+            firstLink.focus();
+        }
+    }
 });
 
 document.addEventListener("click", function (event) {
@@ -110,7 +117,15 @@ let searchSessionCache = { posts: [], replies: [], comments: [] };
 function readSearchSession() {
     try {
         const saved = sessionStorage.getItem("awc-search-session-v1");
-        if (saved) searchSessionCache = JSON.parse(saved);
+        if (saved) {
+            const session = JSON.parse(saved);
+            searchSessionCache = {
+                ...session,
+                posts: session.posts || [],
+                replies: session.replies || [],
+                comments: session.comments || []
+            };
+        }
     } catch { /* Local browsing can restrict storage. */ }
     return searchSessionCache;
 }
@@ -120,39 +135,78 @@ function saveSearchSession(session) {
 }
 
 function collectSearchEntries() {
-    // Start from a fresh copy so reopening Search never duplicates results.
-    const entries = siteSearchIndex.slice();
+    // Add reader contributions to a fresh index each time the search dialog opens.
+    const entries = siteSearchIndex.map(entry => ({...entry}));
     const session = readSearchSession();
     for (const post of session.posts) {
-        entries.push({ title: post.title, group: "Forum post", text: [post.author, post.category, post.message].join(" "), url: "community.html#" + post.id });
+        entries.push({
+            title: post.title,
+            group: "Forum post",
+            text: [post.author, post.category, post.message].join(" "),
+            url: "community.html#" + post.id
+        });
     }
-    const replies = session.replies.concat((readFeaturedState().replies || []).map(reply => ({...reply, postId: "discussion-01"})));
-    const replyGroups = new Map();
-    for (const reply of replies) {
-        const url = "community.html#" + reply.postId;
-        if (!replyGroups.has(url)) replyGroups.set(url, []);
-        replyGroups.get(url).push(reply.author, reply.message);
-    }
-    for (const [url, messages] of replyGroups) {
-        const replyURL = url + "-replies";
-        const index = entries.findIndex(entry => entry.url === replyURL);
-        if (index >= 0) entries[index] = {...entries[index], text: entries[index].text + " " + messages.join(" ")};
-        else {
-            const post = entries.find(entry => entry.url === url);
-            if (post) entries.push({title: "Replies to " + post.title, group: "Forum replies", text: messages.join(" "), url: replyURL});
+
+    // All replies to a thread open the same panel, so they share one search result.
+    const byUrl = new Map();
+    for (const entry of entries) byUrl.set(entry.url, entry);
+
+    const featuredReplies = readFeaturedState().replies || [];
+    for (const reply of session.replies.concat(featuredReplies)) {
+        // Older replies on the home preview were saved without the featured post ID.
+        const postUrl = "community.html#" + (reply.postId || "discussion-01");
+        const panelUrl = postUrl + "-replies";
+        let panel = byUrl.get(panelUrl);
+        if (!panel) {
+            const post = byUrl.get(postUrl);
+            if (!post) continue;
+            panel = {
+                title: "Replies to " + post.title,
+                group: "Forum replies",
+                text: "",
+                url: panelUrl
+            };
+            entries.push(panel);
+            byUrl.set(panelUrl, panel);
         }
+        panel.text += " " + reply.author + " " + reply.message;
     }
+
     for (const article of articles) {
         const url = "news.html?id=" + article.id;
-        entries.push({title: article.title, group: "News", text: article.category + " " + article.summary, url});
-        article.sections.forEach(([title, ...paragraphs], index) => {
-            entries.push({title, group: article.title, text: paragraphs.join(" "), url: url + "#chapter-" + (index + 1)});
+        entries.push({
+            title: article.title,
+            group: "News",
+            text: article.category + " " + article.summary,
+            url
         });
-        if (article.photoCredit) entries.push({title: "Photo by " + article.photoCredit.author, group: article.title,
-            text: article.imageAlt + " Pexels License", url: url + "#article-figure"});
-        const sources = article.sources || [];
-        if (sources.length) entries.push({title: "Reporting sources", group: article.title, text: sources.map(s => s.publisher + " " + s.title).join(" "), url: url + "#sources-heading"});
-        // Both published and reader comments link directly to their place in the article.
+        article.sections.forEach(([title, ...paragraphs], index) => {
+            entries.push({
+                title,
+                group: article.title,
+                text: paragraphs.join(" "),
+                url: url + "#chapter-" + (index + 1)
+            });
+        });
+        if (article.photoCredit) {
+            entries.push({
+                title: "Photo by " + article.photoCredit.author,
+                group: article.title,
+                text: article.imageAlt + " Pexels License",
+                url: url + "#article-figure"
+            });
+        }
+        if (article.sources?.length) {
+            const sources = article.sources.map(source => source.publisher + " " + source.title);
+            entries.push({
+                title: "Reporting Sources",
+                group: article.title,
+                text: sources.join(" "),
+                url: url + "#sources-heading"
+            });
+        }
+
+        // Link both the prewritten comments and the reader's comments to the article.
         const publishedComments = (article.comments || []).map((comment, index) => ({
             ...comment,
             id: "comment-" + (index + 1)
@@ -175,6 +229,47 @@ function searchWords(value) {
         .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
+function findSearchMatches(entries, query) {
+    const terms = query.split(" ");
+    const matches = [];
+    for (const entry of entries) {
+        if (!terms.every(term => entry.body.includes(term))) continue;
+
+        // Prefer an exact headline, then a phrase in the headline, then individual words.
+        if (entry.heading === query) entry.score = 3;
+        else if (entry.heading.includes(query)) entry.score = 2;
+        else if (terms.some(term => entry.heading.includes(term))) entry.score = 1;
+        else entry.score = 0;
+        matches.push(entry);
+    }
+    return matches.sort((first, second) => second.score - first.score);
+}
+
+function createSearchResult(item, query) {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = item.url;
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const context = document.createElement("small");
+    context.textContent = item.group;
+    link.append(title, context);
+
+    if (!item.heading.includes(query) && item.text) {
+        const text = item.text.trim();
+        const firstWord = query.split(" ")[0];
+        const offset = text.toLowerCase().indexOf(firstWord);
+        const start = Math.max(0, offset - 28);
+        const end = start + 100;
+        const excerpt = document.createElement("span");
+        excerpt.className = "search-excerpt";
+        excerpt.textContent = (start ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+        link.append(excerpt);
+    }
+    row.append(link);
+    return row;
+}
+
 searchButton.addEventListener("click", function () {
     const dialog = openSiteDialog("Search website", `
         <label for="site-search-input">Search the whole site</label>
@@ -185,9 +280,11 @@ searchButton.addEventListener("click", function () {
     const input = dialog.querySelector("input");
     const results = dialog.querySelector(".search-results");
     const status = dialog.querySelector(".search-status");
-    const entries = collectSearchEntries().map(item => ({
-        ...item, heading: searchWords(item.title), body: searchWords([item.title, item.group, item.text].join(" "))
-    }));
+    const entries = collectSearchEntries();
+    for (const entry of entries) {
+        entry.heading = searchWords(entry.title);
+        entry.body = searchWords([entry.title, entry.group, entry.text].join(" "));
+    }
 
     function updateResults() {
         const query = searchWords(input.value);
@@ -196,46 +293,26 @@ searchButton.addEventListener("click", function () {
             status.textContent = "Enter a keyword to search.";
             return;
         }
-        const terms = query.split(" ");
-        const matches = entries.filter(item => terms.every(term => item.body.includes(term)));
-        function rank(item) {
-            if (item.heading === query) return 3;
-            if (item.heading.includes(query)) return 2;
-            return Number(terms.some(term => item.heading.includes(term)));
+        const matches = findSearchMatches(entries, query);
+        if (matches.length === 0) {
+            status.textContent = "No results. Try another keyword.";
+            return;
         }
-        matches.sort((a, b) => rank(b) - rank(a));
-        status.textContent = matches.length ? matches.length + (matches.length === 1 ? " result" : " results") : "No results. Try another keyword.";
-        for (const item of matches) {
-            const row = document.createElement("li");
-            const link = document.createElement("a");
-            link.href = item.url;
-            const title = document.createElement("strong");
-            title.textContent = item.title;
-            const context = document.createElement("small");
-            context.textContent = item.group;
-            link.append(title, context);
-            if (!item.heading.includes(query) && item.text) {
-                const excerpt = document.createElement("span");
-                const text = item.text.trim();
-                const offset = text.toLowerCase().indexOf(terms[0]);
-                const start = Math.max(0, offset - 28);
-                excerpt.textContent = (start ? "…" : "") + text.slice(start, start + 100) + (text.length > start + 100 ? "…" : "");
-                excerpt.className = "search-excerpt";
-                link.append(excerpt);
-            }
-            link.addEventListener("click", event => {
-                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                dialog.close();
-                if (link.href === location.href && location.hash) {
-                    event.preventDefault();
-                    window.dispatchEvent(new Event("hashchange"));
-                    document.getElementById(location.hash.slice(1))?.scrollIntoView();
-                }
-            });
-            row.append(link);
-            results.append(row);
-        }
+        status.textContent = matches.length + (matches.length === 1 ? " result" : " results");
+        for (const item of matches) results.append(createSearchResult(item, query));
     }
+
+    results.addEventListener("click", function (event) {
+        const link = event.target.closest("a");
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        dialog.close();
+        // Selecting the current address again should reopen a collapsed answer or thread.
+        if (link.href === location.href && location.hash) {
+            event.preventDefault();
+            window.dispatchEvent(new Event("hashchange"));
+            document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        }
+    });
     input.addEventListener("input", updateResults);
     updateResults();
     input.focus();
@@ -252,14 +329,6 @@ const demoAccount = {
 
 const loginStorageKey = "at-what-cost-demo-login";
 let isLoggedIn = false;
-
-// Some browsers limit storage when an HTML file is opened from disk.
-// The account still works on the current page if storage is unavailable.
-try {
-    isLoggedIn = sessionStorage.getItem(loginStorageKey) === "yes";
-} catch {
-    isLoggedIn = false;
-}
 
 function updateLoginButton() {
     loginButton.replaceChildren();
@@ -307,7 +376,17 @@ function getCommentAuthor() {
     return isLoggedIn ? demoAccount.nickname : "Anonymous Student";
 }
 
-updateLoginButton();
+function restoreLogin() {
+    try {
+        isLoggedIn = sessionStorage.getItem(loginStorageKey) === "yes";
+    } catch {
+        // Keep the current page's value when local-file storage is unavailable.
+    }
+    updateLoginButton();
+}
+
+restoreLogin();
+window.addEventListener("pageshow", restoreLogin);
 
 loginButton.addEventListener("click", function () {
     if (isLoggedIn) {
@@ -436,25 +515,20 @@ function createStoryCard(article) {
 
     const readMore = document.createElement("span");
     readMore.className = "story-read";
-    readMore.textContent = "Read article →";
+    readMore.textContent = "Read Article →";
 
     content.append(category, heading, summary, readMore);
     link.append(media, content);
     return link;
 }
-window.addEventListener("pageshow", function () {
-    try { isLoggedIn = sessionStorage.getItem(loginStorageKey) === "yes"; } catch {}
-    updateLoginButton();
-});
 
-// The home preview and the original thread share the same session state.
-// Keep the controls usable on this page even when the browser disables storage.
+// The home preview and the original thread share this state.
 let featuredStateCache = {};
 function readFeaturedState() {
     try {
         const saved = sessionStorage.getItem("awc-featured");
-        if (saved) featuredStateCache = JSON.parse(saved);
-    } catch { /* Use the in-memory copy. */ }
+        if (saved) featuredStateCache = JSON.parse(saved) || {};
+    } catch { /* Local files can have restricted storage. */ }
     return featuredStateCache;
 }
 
@@ -462,7 +536,7 @@ function writeFeaturedState(changes) {
     featuredStateCache = {...readFeaturedState(), ...changes};
     try {
         sessionStorage.setItem("awc-featured", JSON.stringify(featuredStateCache));
-    } catch { /* Changes last for the current page. */ }
+    } catch { /* The changes remain available on the current page. */ }
 }
 
 // Show the return link after the reader has scrolled past the top of the page.
@@ -473,3 +547,19 @@ function updateBackToTop() {
 window.addEventListener("scroll", updateBackToTop, { passive: true });
 window.addEventListener("pageshow", updateBackToTop);
 updateBackToTop();
+
+// Skip Navigation
+const skipLink = document.querySelector(".skip");
+if (skipLink){
+    skipLink.addEventListener("click", function (event){
+        const mainContent = document.getElementById("main");
+
+        if (mainContent){
+            event.preventDefault();
+            mainContent.focus();
+            mainContent.scrollIntoView();
+        }
+    });
+}
+
+

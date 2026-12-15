@@ -4,7 +4,7 @@ const siteSearchIndex = [
     "title": "Site footer",
     "url": "index.html#footer",
     "group": "Home",
-    "text": "Back to top Student-led news, resources and advocacy for a more affordable education in Ontario. Quick Links Home News Community About the Project About Us Contact Us © 2026 At What Cost? All rights reserved."
+    "text": "Back to top Student-led news, resources and advocacy for a more affordable education in Ontario. Quick Links Home News Community Student Stories Petition & Advocacy Financial Resources About the Project About Us Contact Us © 2026 At What Cost? All rights reserved."
   },
   {
     "title": "Login and account",
@@ -28,31 +28,31 @@ const siteSearchIndex = [
     "title": "Explore News",
     "url": "index.html#section-explore-news",
     "group": "Home",
-    "text": " Explore News View all All Categories Tuition & Education Living Cost Financial Stress Changes in Education Plans"
+    "text": " Explore News View All All Categories Tuition & Education Costs Living Costs Financial Stress Changes in Educational Plans"
   },
   {
     "title": "Community Forum",
     "url": "index.html#section-community-forum",
     "group": "Home",
-    "text": " Community Forum Mark Wang How are you managing tuition and living costs? 24 6 replies"
+    "text": " Community Forum Mark How are you managing tuition and living costs? 24 6 replies"
   },
   {
     "title": "Featured news slideshow",
     "url": "news.html#featured-carousel",
     "group": "News",
-    "text": "hottest news carousel pause next previous slide"
+    "text": "popular news carousel pause next previous slide"
   },
   {
     "title": "News",
     "url": "news.html",
     "group": "News",
-    "text": "Hottest News"
+    "text": "News & Updates"
   },
   {
-    "title": "Hottest News",
-    "url": "news.html#hottest-title",
+    "title": "Popular News",
+    "url": "news.html#popular-title",
     "group": "News",
-    "text": " Hottest News Pause"
+    "text": " Popular News Pause"
   },
   {
     "title": "Recommended News",
@@ -97,28 +97,28 @@ const siteSearchIndex = [
     "text": " Community Guidelines Help us maintain a safe, respectful, supportive space for all students."
   },
   {
-    "title": "Be respectful",
+    "title": "Be Respectful",
     "url": "community.html#section-be-respectful",
     "group": "Community",
-    "text": " Be respectful Respect different experiences and perspectives."
+    "text": " Be Respectful Respect different experiences and perspectives."
   },
   {
-    "title": "Protect your privacy",
+    "title": "Protect Your Privacy",
     "url": "community.html#section-protect-your-privacy",
     "group": "Community",
-    "text": " Protect your privacy Avoid sharing personal or sensitive information."
+    "text": " Protect Your Privacy Avoid sharing personal or sensitive information."
   },
   {
-    "title": "Stay on topic",
+    "title": "Stay on Topic",
     "url": "community.html#section-stay-on-topic",
     "group": "Community",
-    "text": " Stay on topic Keep discussions relevant to student experiences."
+    "text": " Stay on Topic Keep discussions relevant to student experiences."
   },
   {
-    "title": "Support each other",
+    "title": "Support Each Other",
     "url": "community.html#section-support-each-other",
     "group": "Community",
-    "text": " Support each other Offer constructive advice and encouragement."
+    "text": " Support Each Other Offer constructive advice and encouragement."
   },
   {
     "title": "Need Support?",
@@ -130,55 +130,55 @@ const siteSearchIndex = [
     "title": "How are you managing tuition and living costs?",
     "url": "community.html#discussion-01",
     "group": "Forum post",
-    "text": "Mark Wang Financial Concerns Between rent, groceries, and tuition, I'm finding it difficult to balance everything. How are other students managing their expenses?"
+    "text": "Mark Financial Concerns Between rent, groceries, and tuition, I'm finding it difficult to balance everything. How are other students managing their expenses?"
   },
   {
     "title": "Replies to How are you managing tuition and living costs?",
     "url": "community.html#discussion-01-replies",
     "group": "Forum replies",
-    "text": "Jessica Lin I started tracking my monthly expenses, and it helped me understand where my money was going. Mia Patel Have you checked your university's emergency bursaries? There might be additional financial support available. Ryan Chen Sharing an apartment with roommates has helped me reduce my rent and utility expenses. Sophie Martin Meal planning and cooking at home have made a big difference in my grocery expenses. Ethan Park I'm struggling with the same situation. With the OSAP changes, I'm worried about how much more I'll need to borrow. Rachel Wong My financial aid office helped me explore additional funding options. It might be worth making an appointment."
+    "text": "Jessica I started tracking my monthly expenses, and it helped me understand where my money was going. Mia Have you checked your university's emergency bursaries? There might be additional financial support available. Ryan Sharing an apartment with roommates has helped me reduce my rent and utility expenses. Sophie Meal planning and cooking at home have made a big difference in my grocery expenses. Ethan I'm struggling with the same situation. With the OSAP changes, I'm worried about how much more I'll need to borrow. Rachel My financial aid office helped me explore additional funding options. It might be worth making an appointment."
   },
   {
     "title": "How will the OSAP changes affect your education plans?",
     "url": "community.html#discussion-02",
     "group": "Forum post",
-    "text": "Olivia Chen OSAP Questions I'm worried about relying more on student loans to complete my degree. Has anyone considered working more hours or changing their academic plans because of the new funding changes?"
+    "text": "Olivia OSAP Questions I'm worried about relying more on student loans to complete my degree. Has anyone considered working more hours or changing their academic plans because of the new funding changes?"
   },
   {
     "title": "Replies to How will the OSAP changes affect your education plans?",
     "url": "community.html#discussion-02-replies",
     "group": "Forum replies",
-    "text": "Emily Zhang I'm also concerned about receiving fewer grants and taking on more student debt. It's making me reconsider my future plans. Jason Lee Does anyone know how to estimate the amount of OSAP funding we might receive next year? Sarah Ahmed I would recommend speaking with your school's financial aid office. They may be able to explain your funding options. Matthew Kim I wish there were clearer explanations of these changes and how they will affect students from different financial backgrounds."
+    "text": "Emily I'm also concerned about receiving fewer grants and taking on more student debt. It's making me reconsider my future plans. Jason Does anyone know how to estimate the amount of OSAP funding we might receive next year? Sarah I would recommend speaking with your school's financial aid office. They may be able to explain your funding options. Matthew I wish there were clearer explanations of these changes and how they will affect students from different financial backgrounds."
   },
   {
     "title": "How do you balance school and part-time work?",
     "url": "community.html#discussion-03",
     "group": "Forum post",
-    "text": "Karen Wilson Student Life I've been working more hours to cover my living expenses, but it's becoming difficult to keep up with assignments and exams. Does anyone have advice on managing both work and school without feeling overwhelmed?"
+    "text": "Karen Student Life I've been working more hours to cover my living costs, but it's becoming difficult to keep up with assignments and exams. Does anyone have advice on managing both work and school without feeling overwhelmed?"
   },
   {
     "title": "Replies to How do you balance school and part-time work?",
     "url": "community.html#discussion-03-replies",
     "group": "Forum replies",
-    "text": "Isabella Morgan I usually plan my work shifts around my class schedule, but it gets really difficult during midterms. William Chen I try to finish most of my assignments before the weekend because that's when I work the longest shifts. Amelia Roberts Working more hours has made it harder for me to participate in campus events and spend time with friends. Nathan Park Finding an on-campus job helped me reduce my commuting time. I also have more flexibility with my schedule. Chloe Anderson Sometimes I feel guilty when I take a break because there is always something else I need to finish. Benjamin Brown I think it's important to remember that rest is necessary too. Our well-being matters just as much as our academic performance."
+    "text": "Isabella I usually plan my work shifts around my class schedule, but it gets really difficult during midterms. William I try to finish most of my assignments before the weekend because that's when I work the longest shifts. Amelia Working more hours has made it harder for me to participate in campus events and spend time with friends. Nathan Finding an on-campus job helped me reduce my commuting time. I also have more flexibility with my schedule. Chloe Sometimes I feel guilty when I take a break because there is always something else I need to finish. Benjamin I think it's important to remember that rest is necessary too. Our well-being matters just as much as our academic performance."
   },
   {
     "title": "You're not alone in this.",
     "url": "community.html#discussion-04",
     "group": "Forum post",
-    "text": "Estelle Brown Peer Support Financial uncertainty can be stressful, especially when you're trying to focus on your education. Let's use this space to share helpful resources, encourage one another, and remind each other that it's okay to ask for help."
+    "text": "Estelle Peer Support Financial uncertainty can be stressful, especially when you're trying to focus on your education. Let's use this space to share helpful resources, encourage one another, and remind each other that it's okay to ask for help."
   },
   {
     "title": "Replies to You're not alone in this.",
     "url": "community.html#discussion-04-replies",
     "group": "Forum replies",
-    "text": "Emma Taylor Thank you for sharing this. Sometimes it feels like everyone else is managing everything better than I am. It's comforting to know I'm not alone. Joshua Davis Financial stress can be really exhausting. I hope more students feel comfortable talking about what they're going through. Lily Chen Talking to a friend about my financial concerns helped me feel less overwhelmed. We don't have to figure everything out on our own. Samuel Wilson If anyone is struggling, it might be helpful to reach out to campus support services. Asking for help is completely okay. Ava Thompson I'm really glad we have a space like this where students can share their experiences and support one another without judgment."
+    "text": "Emma Thank you for sharing this. Sometimes it feels like everyone else is managing everything better than I am. It's comforting to know I'm not alone. Joshua Financial stress can be really exhausting. I hope more students feel comfortable talking about what they're going through. Lily Talking to a friend about my financial concerns helped me feel less overwhelmed. We don't have to figure everything out on our own. Samuel If anyone is struggling, it might be helpful to reach out to campus support services. Asking for help is completely okay. Ava I'm really glad we have a space like this where students can share their experiences and support one another without judgment."
   },
   {
     "title": "Are there any financial resources beyond OSAP?",
     "url": "community.html#discussion-05",
     "group": "Forum post",
-    "text": "Jonathan Tremblay Financial Concerns With the recent changes to OSAP, I'm looking for alternative ways to cover my tuition and living expenses. Has anyone successfully applied for scholarships, bursaries, or emergency financial assistance? I'd really appreciate any recommendations."
+    "text": "Jonathan Financial Concerns With the recent changes to OSAP, I'm looking for alternative ways to cover my tuition and living costs. Has anyone successfully applied for scholarships, bursaries, or emergency financial assistance? I'd really appreciate any recommendations."
   },
   {
     "title": "Replies to Are there any financial resources beyond OSAP?",
@@ -190,7 +190,7 @@ const siteSearchIndex = [
     "title": "Has financial pressure changed your university experience?",
     "url": "community.html#discussion-06",
     "group": "Forum post",
-    "text": "Yuki Maeda Student Life I've started turning down social activities and campus events because I'm trying to save money. Sometimes it feels like I'm missing out on an important part of university life. Has anyone else experienced this? How do you stay connected without spending too much?"
+    "text": "Yuki Student Life I've started turning down social activities and campus events because I'm trying to save money. Sometimes it feels like I'm missing out on an important part of university life. Has anyone else experienced this? How do you stay connected without spending too much?"
   },
   {
     "title": "Replies to Has financial pressure changed your university experience?",
@@ -208,19 +208,19 @@ const siteSearchIndex = [
     "title": "Financial Resources",
     "url": "financial.html",
     "group": "Financial Resources",
-    "text": "Find Financial Support."
+    "text": "Find Financial Support"
   },
   {
-    "title": "Find Financial Support.",
+    "title": "Find Financial Support",
     "url": "financial.html#section-find-financial-support",
     "group": "Financial Resources",
-    "text": " Find Financial Support. Explore scholarships, grants, bursaries, and other financial assistance options to help you navigate funding challenges and continue your education."
+    "text": " Find Financial Support Explore scholarships, grants, bursaries, and other financial assistance options to help you navigate funding challenges and continue your education."
   },
   {
     "title": "Important OSAP Updates",
     "url": "financial.html#section-important-osap-updates",
     "group": "Financial Resources",
-    "text": " Important OSAP Updates Changes to OSAP funding for the 2026 - 2027 academic year may affect the financial assistance you receive. Review the latest eligibility requirements and explore additional funding options. Learn About the Changes"
+    "text": " Important OSAP Updates Changes to OSAP funding for the 2026-2027 academic year may affect the financial assistance you receive. Review the latest eligibility requirements and explore additional funding options. Learn About the Changes"
   },
   {
     "title": "Explore by Category",
@@ -265,10 +265,10 @@ const siteSearchIndex = [
     "text": " Helpful Links Ontario OSAP Information UTSC Financial Aid University of Toronto OSAP Centennial College OSAP OSAP Application Portal"
   },
   {
-    "title": "Need personalized guidance?",
+    "title": "Need Personalized Guidance?",
     "url": "financial.html#section-need-personalized-guidance",
     "group": "Financial Resources",
-    "text": " Need personalized guidance? Connect with a financial aid advisor for support. Contact Financial Aid"
+    "text": " Need Personalized Guidance? Connect with a financial aid advisor for support. Contact Financial Aid"
   },
   {
     "title": "Related Information",
@@ -316,7 +316,7 @@ const siteSearchIndex = [
     "title": "Centennial Bursaries",
     "url": "financial.html#section-centennial-bursaries",
     "group": "Financial Resources",
-    "text": "Grants & Bursaries Centennial Bursaries Centennial College Non-repayable financial assistance to help eligible students manage educational and living expenses. Complete the Scholarships and Bursaries Finder. View Resource Details"
+    "text": "Grants & Bursaries Centennial Bursaries Centennial College Non-repayable financial assistance to help eligible students manage educational and living costs. Complete the Scholarships and Bursaries Finder. View Resource Details"
   },
   {
     "title": "University of Toronto — UTAPS",
@@ -361,10 +361,10 @@ const siteSearchIndex = [
     "text": " Explore Student Experiences Read personal stories and perspectives on the financial challenges students face across Ontario. Tuition & Education Costs"
   },
   {
-    "title": "Less money, more problems: How OSAP changes are affecting Carleton students",
-    "url": "stories.html#section-less-money-more-problems-how-osap-changes-are-affecting-carleton-students",
+    "title": "Students feel pinched by OSAP cuts",
+    "url": "stories.html#section-students-feel-pinched-by-osap-cuts",
     "group": "Stories",
-    "text": " Less money, more problems: How OSAP changes are affecting Carleton students The Charlatan · October 22, 2026 Carleton students share how reduced OSAP grants and increased reliance on loans affect their ability to afford tuition and manage student debt. Read Article Educational Plans"
+    "text": " Students feel pinched by OSAP cuts The Eyeopener · September 15, 2026 TMU students share how reduced OSAP grants and rising education costs affect their financial stability and academic decisions. Read Article Changes in Educational Plans"
   },
   {
     "title": "Students reconsider post-secondary as OSAP changes, tuition increases loom",
@@ -400,7 +400,7 @@ const siteSearchIndex = [
     "title": "Share Your Story",
     "url": "stories.html#section-share-your-story",
     "group": "Stories",
-    "text": " Share Your Story Tell us about your experience with OSAP, education costs, or student financial support. Fields marked with * are required. How would you like to share your story? Use My Name Anonymous Your name will not be displayed if you choose to remain anonymous. Full Name * Story Title * Topic Category * Select a category Tuition & Education Costs Living Expenses Financial Stress Educational Plans Work & Study Balance Other Your Experience * Please avoid sharing sensitive personal or financial information. I consent to my story being published on this website. * Submit Story"
+    "text": " Share Your Story Tell us about your experience with OSAP, education costs, or student financial support. Fields marked with * are required. How would you like to share your story? Use My Name Anonymous Your name will not be displayed if you choose to remain anonymous. Full Name * Story Title * Topic Category * Select a category Tuition & Education Costs Living Costs Financial Stress Changes in Educational Plans Work & Study Balance Other Your Experience * Please avoid sharing sensitive personal or financial information. I consent to my story being published on this website. * Submit Story"
   },
   {
     "title": "Balancing School, Work and Financial Stress",
@@ -436,7 +436,7 @@ const siteSearchIndex = [
     "title": "Reduce Financial Barriers",
     "url": "petition.html#section-reduce-financial-barriers",
     "group": "Petition",
-    "text": " Reduce Financial Barriers Address the rising cost of tuition, rent, and daily living expenses."
+    "text": " Reduce Financial Barriers Address the rising cost of tuition, rent, and daily living costs."
   },
   {
     "title": "Support Equitable Access",
@@ -490,31 +490,31 @@ const siteSearchIndex = [
     "title": "About Us",
     "url": "about.html",
     "group": "About Us",
-    "text": "About AT WHAT COST?"
+    "text": "About At What Cost?"
   },
   {
-    "title": "About AT WHAT COST?",
+    "title": "About At What Cost?",
     "url": "about.html#section-about-at-what-cost",
     "group": "About Us",
-    "text": " About AT WHAT COST? AT WHAT COST? is a student-run platform that explains what is happening to OSAP, in plain language, and shows how those decisions land on real students in Ontario."
+    "text": " About At What Cost? At What Cost? is a student-run platform that explains what is happening to OSAP, in plain language, and shows how those decisions land on real students in Ontario."
   },
   {
-    "title": "Why we exist",
+    "title": "Why We Exist",
     "url": "about.html#section-why-we-exist",
     "group": "About Us",
-    "text": " Why we exist OSAP changes every year, and the announcements rarely arrive in language students can use. Eligibility rules, deadlines, and repayment terms are published for institutions, then repeated in news stories that assume you already know the background. We do the translation work: one change at a time, in plain sentences, with a link to the document it came from. Then we ask students what the change actually did to their term, and we publish that too."
+    "text": " Why We Exist OSAP changes every year, and the announcements rarely arrive in language students can use. Eligibility rules, deadlines, and repayment terms are published for institutions, then repeated in news stories that assume you already know the background. We do the translation work: one change at a time, in plain sentences, with a link to the document it came from. Then we ask students what the change actually did to their term, and we publish that too."
   },
   {
-    "title": "What we stand for",
+    "title": "What We Stand For",
     "url": "about.html#section-what-we-stand-for",
     "group": "About Us",
-    "text": " What we stand for"
+    "text": " What We Stand For"
   },
   {
     "title": "Accessibility",
     "url": "about.html#section-accessibility",
     "group": "About Us",
-    "text": " Accessibility Plain language, 16px type, strong contrast, and a layout that works on a phone in a dorm room. If a page fails that test, it is not finished."
+    "text": " Accessibility Clear language, readable typography, strong colour contrast, and inclusive design that helps users access information across different devices and abilities."
   },
   {
     "title": "Community",
@@ -559,22 +559,22 @@ const siteSearchIndex = [
     "text": " Q4. How can I make my voice heard? You can participate in our petitions, share your opinions, and join community discussions to raise awareness and advocate for students affected by OSAP changes."
   },
   {
-    "title": "Who we are",
+    "title": "Who We Are",
     "url": "about.html#section-who-we-are",
     "group": "About Us",
-    "text": " Who we are Chris Zhang Home, News Esther Wu Community, Financial Resources Siyi Wu About, Contact Shurui Guo Petition, Stories"
+    "text": " Who We Are Chris Zhang Home, News Esther Wu Community, Financial Resources Siyi Wu About, Contact Shurui Guo Petition, Stories Left to right: Chris Zhang, Siyi Wu, Esther Wu, Shurui Guo. Photographed on a bench inside the Centennial College Progress Campus building, December 2026."
   },
   {
     "title": "Accessibility",
     "url": "about.html#section-accessibility-2",
     "group": "About Us",
-    "text": " Accessibility Body text is 16px or larger, text contrast meets WCAG 2.2 AA (4.5:1), every image has alt text, and every button or link is at least 44 by 44 pixels. The whole site runs from a local folder with no internet connection, and every page works with a keyboard alone. Report a barrier"
+    "text": " Accessibility We aim to make our website accessible through clear typography, strong colour contrast, meaningful alternative text, keyboard-friendly navigation, responsive layouts, and accessible form feedback. Our design is guided by WCAG 2.2 accessibility principles, and we welcome feedback to help us identify and address remaining barriers. Report a barrier"
   },
   {
-    "title": "How we work",
+    "title": "How We Work",
     "url": "about.html#section-how-we-work",
     "group": "About Us",
-    "text": " How we work Every policy claim on this site links to the government page or PDF it came from, with the date we last checked it. When a rule changes, we update the page and add a dated note at the top saying what changed. If we get something wrong, write to us: corrections are published within two working days. Tell us what we missed"
+    "text": " How We Work Every policy claim on this site links to the government page or PDF it came from, with the date we last checked it. When a rule changes, we update the page and add a dated note at the top saying what changed. If we get something wrong, write to us: corrections are published within two working days. Tell us what we missed"
   },
   {
     "title": "Contact Us",
@@ -589,27 +589,27 @@ const siteSearchIndex = [
     "text": " Contact Us Try the contact form for corrections, story pitches or accessibility feedback. This classroom demo validates your message locally."
   },
   {
-    "title": "Send us a message",
+    "title": "Send Us a Message",
     "url": "contact.html#section-send-us-a-message",
     "group": "Contact Us",
-    "text": " Send us a message Your name (required) Email address (required) What is this about Choose a topic Correction or update Story submission Partnership or press Accessibility feedback General inquiry Your message (required) I understand this is a classroom demonstration. (required) Send"
+    "text": " Send Us a Message Your name (required) Email address (required) What is this about Choose a topic Correction or update Story submission Partnership or press Accessibility feedback General inquiry Your message (required) Please write at least 20 characters. I understand this is a classroom demonstration. (required) Send"
   },
   {
-    "title": "Other ways to reach us",
+    "title": "Other Ways to Reach Us",
     "url": "contact.html#section-other-ways-to-reach-us",
     "group": "Contact Us",
-    "text": " Other ways to reach us Email: hello@atwhatcost.ca Instagram: @atwhatcost Reply time: two working days during term If the form gets in your way, email us and we will send the questions in plain text."
+    "text": " Other Ways to Reach Us Email: hello@atwhatcost.ca Instagram: @atwhatcost Reply time: two working days during term If the form gets in your way, email us and we will send the questions in plain text."
   },
   {
-    "title": "How this demo works",
+    "title": "How This Demo Works",
     "url": "contact.html#section-how-this-demo-works",
     "group": "Contact Us",
-    "text": " How this demo works Write a sample message and select a topic. Review any field marked with an error. A confirmation appears when the form passes its checks."
+    "text": " How This Demo Works Write a sample message and select a topic. Review any field marked with an error. A confirmation appears when the form passes its checks."
   },
   {
-    "title": "What we keep",
+    "title": "What We Keep",
     "url": "contact.html#section-what-we-keep",
     "group": "Contact Us",
-    "text": " What we keep The form checks your entries in this browser. Submitting clears the fields."
+    "text": " What We Keep The form checks your entries in this browser. Submitting clears the fields."
   }
 ];

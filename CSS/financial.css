@@ -11,112 +11,17 @@
     line-height: 1.5;
 }
 
-/* Skip Navigation */
-.skip{
-    position: absolute;
-    top: -100px;
-    left: 16px;
-    padding: 12px 16px;
-    background-color: #092745;
-    color: #EEEADB;
-    text-decoration: none;
-    font-weight: 700;
-    z-index: 1000;
-}
-
-.skip:focus{
-    top: 8px;
-}
-
-/* Site Header */
-.site-header{
-    background-color: #092745;
-    width: 100%;
-}
-
-/* Header Layout */
-.header-container{
-    margin: 0 96px;
-    min-height: 80px;
-    padding: 0;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-}
-
-/* Brand Logo */
-.header-brand{
-    width: 236px;
-}
-
-.header-logo{
-    width: 160px;
-    height: auto;
-    display: block;
-}
-
-/* Main Navigation */
-.header-nav{
-    width: 886px;
-    margin-left: 24px;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.header-link{
-    color: #EEEADB;
-    font-size: 16px;
-    font-weight: 400;
-    text-decoration: none;
-    text-align: center;
-    padding: 12px 0;
-}
-
-/* Active Navigation */
-.active-link{
-    color: #FCC100;
-    font-weight: 700;
-}
-
-/* Navigation Interaction */
-.header-link:hover{
-    color: #FCC100;
-}
-.header-link:focus{
-    outline: 2px solid #FCC100;
-    outline-offset: 4px;
-}
-
 /* Main Content Layout */
 #main{
-    margin: 0 96px;
+    width: 90%;/* Keeps the content width proportional to the viewport. */
+    max-width: 1320px; /* Prevents the content from becoming too wide on large screens. */
+    margin: 0 auto;/* Centers the main content horizontally. */
     padding: 0;
 }
 
 /* Breadcrumb Navigation */
 .breadcrumb{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-    padding-top: 40px;
-    margin-bottom: 16px;
-    font-size: 16px;
-    line-height: 24px;
-    color: #526575;
-}
-
-.breadcrumb-link{
-    color: #526575;
-    text-decoration: none;
-}
-
-.breadcrumb-link:hover{
-    text-decoration: underline;
+    padding-top: 32px;
 }
 
 /* Hero Section */
@@ -126,7 +31,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 24px;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .hero-text{
@@ -138,16 +43,16 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    font-size: 72px;
+    color: #092745;
+    line-height: 1;
 }
 
 /* Hero Typography */
 .hero-text h1{
-    font-size: 64px;
-    font-weight: 700;
-    line-height: 72px;
     letter-spacing: -1px;
     color: #092745;
-    margin: 0 0 12px 0;
+    margin: 0 0 16px 0;
 }
 
 .lead{
@@ -158,26 +63,17 @@
     margin: 0;
 }
 
-.hero-icon{
-    font-size: 72px;
-    color: #092745;
-    line-height: 1;
-}
-
 .financial-page hr{
     border: none;
     border-top: 1px solid #526575;
-    margin: 0 0 32px 0;
+    margin: 0 0 24px 0;
 }
 
 /* Explore by Category */
 .section{
-    margin-bottom: 40px;
+    margin-bottom: 48px;
 }
 .section h2{
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 36px;
     color: #092745;
     margin: 0 0 24px 0;
 }
@@ -185,7 +81,7 @@
 /* Category Grid */
 .category-grid{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr); /* Creates four columns of equal width. */
     gap: 24px;
     margin-bottom: 32px;
 }
@@ -267,14 +163,14 @@
 }
 
 .category-card:focus{
-    outline: 3px solid #092745;
-    outline-offset: 4px;
+    outline: 3px solid #092745; /* Provides a visible keyboard focus indicator. */
+    outline-offset: 4px; /* Adds space between the focus outline and the card. */
 }
 
 /* Search and Filters */
 .filter{
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));  /* Creates a 12-column grid that can shrink without overflowing. */
     gap: 24px;
     align-items: center;
     margin-bottom: 32px;
@@ -366,6 +262,20 @@
     display: none;
 }
 
+/* Available Resources Heading */
+#resources > h2{
+    margin-bottom: 8px;
+}
+
+/* Results Status */
+.results-status{
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #526575;
+    margin: 0 0 24px 0;
+}
+
 /* Available Resources Layout */
 .resources-layout{
     display: grid;
@@ -401,14 +311,6 @@
     margin-top: 8px;
 }
 
-/* 09.4 No Results Layout - Positions the empty search results message. */
-
-.no-resources {
-    grid-column: span 2;
-    text-align: center;
-}
-
-
 /* Resource Visibility */
 .resource-hidden{
     display: none;
@@ -431,7 +333,7 @@
 }
 
 .resource-card.resource-hidden{
-    display: none;
+    display: none; /* Overrides the card display style when the hidden class is applied. */
 }
 
 /* Resource Tags */
@@ -531,7 +433,7 @@
 /* Resource Details Button */
 .resource-card .btn{
     width: 100%;
-    margin-top: auto;
+    margin-top: auto; /* Pushes the details button to the bottom of the card. */
 }
 
 /* Button Interaction */
@@ -709,6 +611,7 @@
 
 /* No Resources Found */
 .no-resources{
+    grid-column: span 2;
     background-color: #EEEADB;
     border: 1px solid #526575;
     border-radius: 8px;
@@ -742,12 +645,6 @@
     margin: 0;
 }
 
-
-
-
-
-
-
 /* Important OSAP Updates */
 .osap-update{
     display: flex;
@@ -759,7 +656,7 @@
     border: 1px solid #092745;
     border-radius: 8px;
     padding: 24px;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
     box-sizing: border-box;
 }
 
@@ -924,31 +821,8 @@
 }
 
 @media screen and (max-width: 1280px){
-    .header-container{
-        margin: 0 40px;
-        padding: 20px 0;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-    .header-brand{
-        width: auto;
-    }
-
-    .header-logo{
-        width: 140px;
-    }
-
-    .header-nav{
-        width: 100%;
-        margin-left: 0;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 8px 24px;
-    }
-
     #main{
-        margin: 0 40px;
+        max-width: 1280px;
     }
 
     .breadcrumb{
@@ -966,11 +840,6 @@
         min-width: 0;
     }
 
-    .hero-text h1{
-        font-size: 48px;
-        line-height: 56px;
-    }
-
     .lead{
         font-size: 18px;
         line-height: 26px;
@@ -982,15 +851,9 @@
         font-size: 56px;
     }
 
-    .section h2{
-        font-size: 26px;
-        line-height: 34px;
-    }
-
     .osap-update{
         padding: 20px;
         gap: 20px;
-        margin-bottom: 32px;
     }
 
     .category-grid{
@@ -1068,40 +931,14 @@
 
 }
 
-@media screen and (max-width: 767px){
-    .header-container{
-        margin: 0 24px;
-        padding: 20px 0;
-
-        align-items: center;
-        gap: 20px;
-    }
-
-    .header-logo {
-        width: 120px;
-    }
-
-    .header-nav{
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px 16px;
-    }
-
-    .header-link{
-        font-size: 14px;
-        line-height: 20px;
-        padding: 12px 8px;
-        min-height: 44px;
-        box-sizing: border-box;
-    }
-
+@media screen and (max-width: 767px){ /* Adjusts the layout for screens up to 767px wide. */
     #main{
-        margin: 0 24px;
+        max-width: 767px;
     }
 
     .breadcrumb{
         padding-top: 24px;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
         font-size: 14px;
         line-height: 20px;
         flex-wrap: wrap;
@@ -1112,7 +949,7 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;
-        margin-bottom: 24px;
+        margin-bottom: 16px;
     }
 
     .hero-text{
@@ -1120,10 +957,8 @@
     }
 
     .hero-text h1{
-        font-size: 36px;
-        line-height: 42px;
         letter-spacing: -0.5px;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
     }
 
     .lead{
@@ -1136,7 +971,7 @@
     }
 
     .financial-page hr{
-        margin-bottom: 24px;
+        margin-bottom: 16px;
     }
 
     .section{
@@ -1144,8 +979,6 @@
     }
 
     .section h2{
-        font-size: 24px;
-        line-height: 30px;
         margin-bottom: 20px;
     }
 
@@ -1249,7 +1082,7 @@
 
     .resource-cards{
         grid-column: span 1;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* Displays resource cards in a single column. */
         gap: 16px;
     }
 
@@ -1374,28 +1207,12 @@
         margin-bottom: 20px;
     }
 
-
-
 }
 
 
 @media screen and (max-width: 480px){
-    .header-container{
-        margin: 0 16px;
-    }
-
     #main{
-        margin: 0 16px;
-    }
-
-    .hero-text h1{
-        font-size: 32px;
-        line-height: 38px;
-    }
-
-    .section h2{
-        font-size: 22px;
-        line-height: 28px;
+        max-width: 480px;
     }
 
     .category-card,

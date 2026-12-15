@@ -4,7 +4,7 @@ const articles = [
         "id": 1,
         "views": 2847,
         "title": "Ontario shifts more student aid into loans",
-        "category": "Tuition & Education",
+        "category": "Tuition & Education Costs",
         "byline": "Policy news · December 14, 2026",
         "summary": "A grant cap changes how much of the provincial award students may have to repay. The program start date matters.",
         "image": "Assets/news/pexels-34447036.jpg",
@@ -55,12 +55,12 @@ const articles = [
             },
             {
                 "publisher": "Centennial College",
-                "title": "OSAP changes for 2026–27",
+                "title": "OSAP changes for 2026-27",
                 "url": "https://www.centennialcollege.ca/financial-aid/frequently-asked-questions/osap-changes-2026-27"
             },
             {
                 "publisher": "Ontario Undergraduate Student Alliance",
-                "title": "Response to Ontario’s February 12 funding announcement",
+                "title": "Response to Ontario's February 12 funding announcement",
                 "url": "https://www.ousa.ca/pr_ousa_responds_feb_2026_announcement"
             }
         ],
@@ -71,7 +71,7 @@ const articles = [
             },
             {
                 "author": "Dev",
-                "message": "I’d still take the loan. It gets me into the lab this year. But please show me the amount I’ll owe in the same size type as the amount I’m getting."
+                "message": "I'd still take the loan. It gets me into the lab this year. But please show me the amount I’ll owe in the same size type as the amount I’m getting."
             },
             {
                 "author": "Mina",
@@ -79,15 +79,15 @@ const articles = [
             },
             {
                 "author": "Rowan",
-                "message": "I’d ask our student union to put one question to every local MPP at an open meeting. Would you vote to restore the grants? Let us hear the answer ourselves."
+                "message": "I'd ask our student union to put one question to every local MPP at an open meeting. Would you vote to restore the grants? Let us hear the answer ourselves."
             }
         ]
     },
     {
         "id": 2,
         "views": 2196,
-        "title": "Toronto’s two-bedroom rent gap was $490 a month",
-        "category": "Living Cost",
+        "title": "Toronto's two-bedroom rent gap was $490 a month",
+        "category": "Living Costs",
         "byline": "Housing data · December 14, 2026",
         "summary": "New listings and existing leases tell different stories about what it costs to move for school.",
         "image": "Assets/news/pexels-16816523.jpg",
@@ -150,7 +150,7 @@ const articles = [
     },
     {
         "id": 3,
-        "views": 0,
+        "views": 1826,
         "title": "When a student loan payment no longer fits",
         "category": "Financial Stress",
         "byline": "Repayment guide · December 14, 2026",
@@ -211,19 +211,19 @@ const articles = [
             },
             {
                 "author": "Rae",
-                "message": "Honestly, I’m angry that graduating into a bad job market means more paperwork for the person with the fewest hours. I’d back a repayment plan that adjusts automatically when earnings fall."
+                "message": "Honestly, I'm angry that graduating into a bad job market means more paperwork for the person with the fewest hours. I’d back a repayment plan that adjusts automatically when earnings fall."
             },
             {
                 "author": "Max",
-                "message": "I’m the first one in my family to repay a student loan. Knowing the name of the plan makes that phone call a little less intimidating."
+                "message": "I'm the first one in my family to repay a student loan. Knowing the name of the plan makes that phone call a little less intimidating."
             }
         ]
     },
     {
         "id": 4,
-        "views": 0,
+        "views": 1439,
         "title": "Dropping one course can change an OSAP assessment",
-        "category": "Changes in Education Plans",
+        "category": "Changes in Educational Plans",
         "byline": "Enrolment guide · December 14, 2026",
         "summary": "Before changing a timetable, check the course-load percentage for that term. UTSC and Centennial show it in different ways.",
         "image": "Assets/news/pexels-37627838.jpg",
@@ -267,14 +267,14 @@ const articles = [
             },
             {
                 "publisher": "Centennial College",
-                "title": "OSAP changes for 2026–27",
+                "title": "OSAP changes for 2026-27",
                 "url": "https://www.centennialcollege.ca/financial-aid/frequently-asked-questions/osap-changes-2026-27"
             }
         ],
         "comments": [
             {
                 "author": "Sol",
-                "message": "The course I’d drop is the one I like. It’s also the only afternoon my manager can give me a shift. I wish that choice showed up somewhere on the timetable."
+                "message": "The course I'd drop is the one I like. It’s also the only afternoon my manager can give me a shift. I wish that choice showed up somewhere on the timetable."
             },
             {
                 "author": "Tess",
@@ -286,15 +286,15 @@ const articles = [
             },
             {
                 "author": "Drew",
-                "message": "I’d take a lighter term even if it pushed graduation back. What I need from advising is a side-by-side estimate so I can decide what I can live with."
+                "message": "I'd take a lighter term even if it pushed graduation back. What I need from advising is a side-by-side estimate so I can decide what I can live with."
             }
         ]
     },
     {
         "id": 5,
-        "views": 0,
-        "title": "How Ontario’s grant policy changed after 2017",
-        "category": "Tuition & Education",
+        "views": 1258,
+        "title": "How Ontario's grant policy changed after 2017",
+        "category": "Tuition & Education Costs",
         "byline": "Policy history · December 14, 2026",
         "summary": "Three policy decisions help explain why students who attended the same college a few years apart remember OSAP differently.",
         "image": "Assets/news/pexels-33843533.jpg",
@@ -306,7 +306,7 @@ const articles = [
         },
         "sections": [
             [
-                "2017–18 brought grants forward",
+                "2017-18 brought grants forward",
                 "Ontario combined several grants into a larger up-front award. The ministry said eligible students with financial need from families earning under $50,000 could receive grants worth more than average tuition. The benchmark mattered. An award measured against average tuition could still leave a student paying for a more expensive program, rent, books or travel."
             ],
             [
@@ -315,7 +315,7 @@ const articles = [
             ],
             [
                 "What the spending record shows",
-                "Ontario’s Financial Accountability Office put inflation-adjusted student assistance spending at $3,379 per domestic student in 2018–19 and $1,125 in 2020–21. The series excludes OSAP loans and averages spending across domestic students. The office also identifies lower tuition and greater federal support during the pandemic as contributors to the decline. In 2026 the province changed the mix again by setting a ceiling on provincial grants. These measures track public spending and borrowing rules. Determining how many students changed programs because of them would require enrolment evidence as well."
+                "Ontario's Financial Accountability Office put inflation-adjusted student assistance spending at $3,379 per domestic student in 2018–19 and $1,125 in 2020–21. The series excludes OSAP loans and averages spending across domestic students. The office also identifies lower tuition and greater federal support during the pandemic as contributors to the decline. In 2026 the province changed the mix again by setting a ceiling on provincial grants. These measures track public spending and borrowing rules. Determining how many students changed programs because of them would require enrolment evidence as well."
             ]
         ],
         "sectionSources": [
@@ -334,7 +334,7 @@ const articles = [
         "sources": [
             {
                 "publisher": "Government of Ontario",
-                "title": "2017–18 ministry plans for student assistance",
+                "title": "2017-18 ministry plans for student assistance",
                 "url": "https://www.ontario.ca/page/published-plans-and-annual-reports-2017-2018-ministry-advanced-education-and-skills-development"
             },
             {
@@ -364,7 +364,7 @@ const articles = [
             },
             {
                 "author": "Ren",
-                "message": "I’d like to see that spending chart beside enrolment data for students whose parents didn’t go to college. That’s the question my family would ask."
+                "message": "I'd like to see that spending chart beside enrolment data for students whose parents didn’t go to college. That’s the question my family would ask."
             },
             {
                 "author": "Ivy",
@@ -374,9 +374,9 @@ const articles = [
     },
     {
         "id": 6,
-        "views": 0,
+        "views": 987,
         "title": "When a TTC student pass beats paying by the trip",
-        "category": "Living Cost",
+        "category": "Living Costs",
         "byline": "Transit guide · December 14, 2026",
         "summary": "The TTC introduced a monthly fare cap in September. For students paying adult fares, the break-even point for a student pass comes earlier.",
         "image": "Assets/news/pexels-12118004.jpg",
@@ -389,7 +389,7 @@ const articles = [
         "sections": [
             [
                 "The 39th paid trip",
-                "At the TTC’s September 2026 prices, an adult PRESTO fare costs $3.30 and the post-secondary monthly pass costs $128.15. At 38 paid trips the total is $125.40. At 39 it is $128.70. For an eligible student who already holds the required TTC post-secondary photo ID, the pass becomes cheaper on that 39th trip. The comparison assumes adult pay-as-you-go fares and leaves out the cost of obtaining the ID."
+                "At the TTC's September 2026 prices, an adult PRESTO fare costs $3.30 and the post-secondary monthly pass costs $128.15. At 38 paid trips the total is $125.40. At 39 it is $128.70. For an eligible student who already holds the required TTC post-secondary photo ID, the pass becomes cheaper on that 39th trip. The comparison assumes adult pay-as-you-go fares and leaves out the cost of obtaining the ID."
             ],
             [
                 "A bus and subway can be one paid trip",
@@ -445,11 +445,11 @@ const articles = [
     },
     {
         "id": 7,
-        "views": 0,
+        "views": 756,
         "title": "At Centennial, one questionnaire opens the search for bursaries",
         "category": "Financial Stress",
         "byline": "Campus guide · December 14, 2026",
-        "summary": "The college’s award finder matches registered students with opportunities. There is a second step when an award opens.",
+        "summary": "The college's award finder matches registered students with opportunities. There is a second step when an award opens.",
         "image": "Assets/news/pexels-34655393.jpg",
         "imageAlt": "A student writes notes at a library table.",
         "photoCredit": {
@@ -500,19 +500,19 @@ const articles = [
             },
             {
                 "author": "Zee",
-                "message": "I’m tired of writing a better hardship story than the next student. I’d rather see a basic equipment grant for everyone in a program that requires a kit."
+                "message": "I'm tired of writing a better hardship story than the next student. I’d rather see a basic equipment grant for everyone in a program that requires a kit."
             },
             {
                 "author": "Cam",
-                "message": "I’d keep a hardship fund too. Two people can need the same kit and have very different amounts left after rent."
+                "message": "I'd keep a hardship fund too. Two people can need the same kit and have very different amounts left after rent."
             }
         ]
     },
     {
         "id": 8,
-        "views": 0,
+        "views": 632,
         "title": "A winter funding date for U of T Scarborough students",
-        "category": "Changes in Education Plans",
+        "category": "Changes in Educational Plans",
         "byline": "Campus funding calendar · December 14, 2026",
         "summary": "For eligible Ontario students, February 18 is the final winter 2027 UTAPS application date. A separate UTSC grant has its own calendar.",
         "image": "Assets/news/pexels-6281016.jpg",
@@ -529,7 +529,7 @@ const articles = [
             ],
             [
                 "Two dates for Ontario applicants",
-                "For 2026–27, Ontario students enrolled only in winter can apply through Need Navigator. U of T recommends January 26, 2027 for eligible applicants seeking an early-February payment. February 18 is the final date and corresponds to an early-March payment if approved. The registrar also lists those winter dates for Ontario students enrolled in both fall and winter. Applicants funded by another province or territory should check their separate schedule."
+                "For 2026-27, Ontario students enrolled only in winter can apply through Need Navigator. U of T recommends January 26, 2027 for eligible applicants seeking an early-February payment. February 18 is the final date and corresponds to an early-March payment if approved. The registrar also lists those winter dates for Ontario students enrolled in both fall and winter. Applicants funded by another province or territory should check their separate schedule."
             ],
             [
                 "A second application at UTSC",
@@ -571,7 +571,7 @@ const articles = [
             },
             {
                 "author": "Sal",
-                "message": "I’d rather our student union push for bridge funding than run another budgeting workshop. I know exactly how much I’m short and for how long."
+                "message": "I'd rather our student union push for bridge funding than run another budgeting workshop. I know exactly how much I’m short and for how long."
             },
             {
                 "author": "Remy",

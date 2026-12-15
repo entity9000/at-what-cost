@@ -2,7 +2,7 @@
 
 Source and licence review date: December 14, 2026.
 
-English copy was drafted with AI assistance from the primary sources below. Calculations and budget scenarios are illustrative. Photographs illustrate each topic.
+Calculations and budget scenarios are illustrative. Photographs illustrate each topic.
 
 ## 1. Ontario shifts more student aid into loans
 

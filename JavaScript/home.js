@@ -1,5 +1,6 @@
 const filterButtons = document.querySelectorAll("#filters .filter-btn");
 const homeNews = document.getElementById("home-news");
+const newsResultsStatus = document.getElementById("news-results-status");
 
 function showNews(category) {
     // Clear the previous cards before displaying the new selection.
@@ -12,6 +13,9 @@ function showNews(category) {
             return article.category === category;
         });
     }
+    newsResultsStatus.textContent =
+        "Showing " + Math.min(matchingArticles.length, 2) +
+        " of " + matchingArticles.length + " articles.";
 
     if (matchingArticles.length === 0) {
         homeNews.textContent = "No articles in this category yet.";
@@ -58,7 +62,7 @@ function showNews(category) {
 }
 
 function selectCategory(selectedButton) {
-    filterButtons.forEach(function(button){
+    filterButtons.forEach(function (button) {
         const isSelected = button === selectedButton;
 
         button.classList.toggle("active", isSelected);
@@ -68,8 +72,8 @@ function selectCategory(selectedButton) {
     showNews(selectedButton.textContent.trim());
 }
 
-filterButtons.forEach(function(button){
-    button.addEventListener("click",function(){
+filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
         selectCategory(button);
     });
 });

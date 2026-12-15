@@ -8,6 +8,7 @@ const institutionFilter = document.querySelector("#filter_institution");
 const loadMoreButton = document.querySelector("#load-more-resources");
 const loadMoreContainer = document.querySelector(".load-more-container");
 const noResources = document.querySelector("#no-resources");
+const resultsStatus = document.querySelector("#results-status");
 
 //Resource Display Settings 
 let visibleLimit = 4;
@@ -47,6 +48,15 @@ function filterResources(){
         noResources.classList.remove("resource-hidden");
     } else {
         noResources.classList.add("resource-hidden");
+    }
+// Updates the results status
+    let visibleCount = Math.min(matchCount, visibleLimit);
+    if (matchCount === 0){
+        resultsStatus.textContent = "Showing 0 resources. No matching resources found.";
+    } else if (matchCount === 1){ 
+        resultsStatus.textContent = "Showing 1 of 1 resource.";
+    } else {
+        resultsStatus.textContent = "Showing " + visibleCount + " of " + matchCount + " resources.";
     }
 }
 

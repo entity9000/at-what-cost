@@ -1,11 +1,22 @@
 /* Leave room between the sticky header, featured story and recommendations. */
-.hottest-news {
-    padding: 2.5rem 0 2rem;
+.popular-news {
+    padding: 0 0 24px;
 }
 
 .recommended-news {
-    padding: 2rem 0 4rem;
+    padding: 2rem 0 64px;
     border-top: 2px solid var(--navy);
+}
+
+/* Breadcrumb Spacing */
+.breadcrumb{
+    padding-top: 32px;
+}
+
+/* News Page Heading */
+.news-page-title{
+    margin-top: 0;
+    margin-bottom: 48px;
 }
 
 /* The viewport hides neighbouring slides during the transition. */
@@ -16,8 +27,8 @@
 }
 
 .carousel-track {
-    display: flex;
-    transition: transform 0.45s ease;
+    display: flex; /* Places the slides in a horizontal row. */
+    transition: transform 0.45s ease; /* Animates slide movement when the transform changes. */
 }
 
 .featured-slide {
@@ -26,7 +37,7 @@
 }
 
 .featured-slide .story-card {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); /* Creates two flexible columns, with more space for the media. */
     gap: 2rem;
     padding: 1.5rem;
     border: 0;
@@ -44,7 +55,7 @@
 
 .featured-slide h3 {
     font-family: "Archivo Black", Arial, sans-serif;
-    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);  /* Scales the heading with viewport width within minimum and maximum limits. */
     font-weight: 400;
     line-height: 1.1;
 }
@@ -76,7 +87,7 @@
     display: inline-grid;
     place-items: center;
     min-width: 40px;
-    min-height: 44px;
+    min-height: 44px; /* Provides a taller click and touch target. */
 }
 
 .carousel-controls img {
@@ -105,8 +116,8 @@
     width: 100%;
     height: 100%;
     background-color: var(--navy);
-    transform: scaleX(0);
-    transform-origin: left;
+    transform: scaleX(0); /* Starts the progress fill at zero horizontal scale. */
+    transform-origin: left;  /* Makes the progress fill expand from the left edge. */
 }
 
 #toggle-autoplay {
@@ -118,15 +129,32 @@
 }
 
 @media (max-width: 48rem) {
+    .breadcrumb{
+    padding-top: 24px;
+    }
+
+    .news-page-title{
+    margin-top: 0;
+    margin-bottom: 32px;
+    }
+
+    .popular-news{
+    padding-bottom: 16px;
+    }
+
+    .recommended-news{
+    padding: 16px 0 48px;
+    }
+
     .featured-slide .story-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* Stacks featured story media and text in one column. */
         gap: 0.75rem;
         padding: 1rem;
     }
 
     .featured-slide .story-media {
         min-height: 0;
-        aspect-ratio: 2 / 1;
+        aspect-ratio: 2 / 1; /* Maintains a two-to-one width-to-height ratio. */
     }
 
     .featured-slide .story-copy {

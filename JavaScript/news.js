@@ -10,8 +10,10 @@ if (new URLSearchParams(location.search).has("id")) {
 }
 
 function initializeNewsListing() {
-    // Featured News
-    const featuredStories = articles.slice(0, 4);
+    // Keep the recommended list in editorial order while ranking the four featured stories.
+    const featuredStories = articles.slice()
+        .sort((first, second) => second.views - first.views)
+        .slice(0, 4);
     const featuredTrack = document.getElementById("featured-track");
     const carouselDots = document.getElementById("carousel-dots");
     const previousSlide = document.getElementById("previous-slide");

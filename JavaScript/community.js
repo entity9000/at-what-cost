@@ -6,6 +6,7 @@ const searchInput = document.getElementById("discussion-search-input");
 const noResults = document.getElementById("no-results");
 const savedPostsButton = document.getElementById("saved-posts-button");
 const myDiscussionsButton = document.getElementById("my-discussions-button");
+const discussionResultsStatus = document.getElementById("discussion-results-status");
 
 // Display Settings - Defines the initial number of visible discussions and the selected category.
 const loadMoreButton = document.getElementById("load-more-button");
@@ -13,8 +14,27 @@ const loadMoreContainer = loadMoreButton.parentElement;
 let displayLimit = 4;
 let selectedCategory = "All Discussions";
 
+// Accessibility state of sidebar buttons.
+function updateCategoryState(){
+    categoryButtons.forEach(function(button){
+        button.setAttribute(
+            "aria-pressed",
+            String(button.classList.contains("sidebar-active"))
+        );
+    });
+    savedPostsButton.setAttribute(
+        "aria-pressed",
+        String(savedPostsButton.classList.contains("sidebar-active"))
+    );
+    myDiscussionsButton.setAttribute(
+        "aria-pressed",
+        String(myDiscussionsButton.classList.contains("sidebar-active"))
+    );
+}
+
 // Discussion Filtering - Filters posts by category, search terms and user activity.
 function filterDiscussions(){
+    updateCategoryState();
     const searchText = searchInput.value.toLowerCase().trim();
     let visibleCards = 0;
     let matchingCards = 0;
@@ -53,12 +73,30 @@ function filterDiscussions(){
     }else{
         noResults.classList.add("discussion-hidden");
     }
+// Control the visibility of the Load More button.
     if(matchingCards > displayLimit){
         loadMoreContainer.classList.remove("discussion-hidden");
     }else{
         loadMoreContainer.classList.add("discussion-hidden");
     }
-}   
+// Update the results status if the status element is present.
+    if(discussionResultsStatus){
+        let statusText;
+        if(matchingCards === 0){
+            statusText = "Showing 0 discussions. No matching discussions found.";
+        }else if(matchingCards === 1){   
+            statusText = "Showing 1 of 1 discussion.";
+        }else{
+            statusText = "Showing " + visibleCards + " of " + matchingCards + " discussions.";
+        }
+
+        // Avoid announcing the same message repeatedly.
+        if(discussionResultsStatus.textContent !== statusText){
+            discussionResultsStatus.textContent = statusText;
+        }
+    }
+}
+
 // Category Navigation - Updates the selected category and refreshes the discussion list.
 categoryButtons.forEach(function(button){
     button.addEventListener("click", function(){
@@ -70,15 +108,20 @@ categoryButtons.forEach(function(button){
         myDiscussionsButton.classList.remove("sidebar-active");
         button.classList.add("sidebar-active");
         discussionTitle.innerHTML = selectedCategory;
+        displayLimit = 4;
         filterDiscussions();
     });
 });
+
 // Live Search - Updates the discussion list as the user types.
 searchInput.addEventListener("input", function(){
+    displayLimit = 4;
     filterDiscussions();
 });
+
 // Apply the initial discussion filters when the page loads.
 filterDiscussions();
+
 // Discussion Sorting - Sorts posts by date, likes or replies.
 const discussionSort = document.getElementById("discussion-sort");
 function sortDiscussions(){
@@ -106,25 +149,24 @@ function sortDiscussions(){
 }
 discussionSort.addEventListener("change", sortDiscussions);
 // Like Function - Allows users to like or unlike discussions and updates the like count.
-const likeButtons = document.querySelectorAll(".like-button");
-function setupLikeButton(button){
+function setupLikeButton(button) {
+    const count = button.querySelector(".like-count");
+    const icon = button.querySelector(".interaction-icon");
     button.setAttribute("aria-pressed", "false");
-    button.addEventListener("click", function(){
+    button.addEventListener("click", function () {
         const liked = button.classList.toggle("like-active");
-        const icon = button.querySelector(".interaction-icon");
+        button.setAttribute("aria-pressed", String(liked));
         icon.classList.toggle("fa-solid", liked);
         icon.classList.toggle("fa-regular", !liked);
-        button.setAttribute("aria-pressed", String(liked));
-        const count = button.querySelector(".like-count");
         count.textContent = Number(count.textContent) + (liked ? 1 : -1);
         if (button.closest(".discussion-card").id === "discussion-01") {
             writeFeaturedState({liked});
         }
     });
 }
-likeButtons.forEach(setupLikeButton);
+document.querySelectorAll(".like-button").forEach(setupLikeButton);
 
-// Use the same bookmark state for the icon, its label and the Saved Posts filter.
+// The Saved Posts filter reads the same state as the icon and button label.
 function displayBookmark(button, saved) {
     button.classList.toggle("save-active", saved);
     button.setAttribute("aria-pressed", String(saved));
@@ -135,6 +177,8 @@ function displayBookmark(button, saved) {
 }
 
 function setupSaveButton(button) {
+    button.setAttribute("aria-label", "Save post");
+    displayBookmark(button, false);
     button.addEventListener("click", function () {
         const id = button.closest(".discussion-card").id;
         const saved = !button.classList.contains("save-active");
@@ -149,8 +193,8 @@ function setupSaveButton(button) {
         }
         displayBookmark(button, saved);
         filterDiscussions();
+        if (selectedCategory === "Saved Posts" && !saved) savedPostsButton.focus();
     });
-    button.setAttribute("aria-pressed", "false");
 }
 document.querySelectorAll(".save-button").forEach(setupSaveButton);
 // Saved Posts - Displays only the discussions saved by the current user.
@@ -162,6 +206,7 @@ savedPostsButton.addEventListener("click", function(){
     myDiscussionsButton.classList.remove("sidebar-active");
     savedPostsButton.classList.add("sidebar-active");
     discussionTitle.innerHTML = "Saved Posts";
+    displayLimit = 4;
     filterDiscussions();
 });
 // Reply Function - Manages the expandable reply panel and reply submission.
@@ -195,6 +240,15 @@ function setupReplyFunction(card){
     const replyForm = card.querySelector(".reply-form");
     const replyInput = card.querySelector(".reply-input");
     const replyList = card.querySelector(".reply-list");
+// Connect the button to the unique reply panel ID.
+    replyButton.setAttribute(
+        "aria-controls",
+        replyPanel.id
+    );
+    replyButton.setAttribute(
+        "aria-expanded",
+        String(!replyPanel.classList.contains("discussion-hidden"))
+    );
 // Reply Panel - Opens and closes the discussion reply section.
     replyButton.addEventListener("click", function(){
         if(replyPanel.classList.contains("discussion-hidden")){
@@ -212,10 +266,13 @@ function setupReplyFunction(card){
         }
     });
 // Reply Submission - Validates the reply input before creating a new reply.
+    replyInput.addEventListener("input", () => replyInput.setCustomValidity(""));
     replyForm.addEventListener("submit", function(event){
         event.preventDefault();
         const replyText = replyInput.value.trim();
-        if(replyText ===""){
+        if (replyText === "") {
+            replyInput.setCustomValidity("Please enter a reply.");
+            replyInput.reportValidity();
             return;
         }
         // Create the new reply and its author, time and message elements.
@@ -270,7 +327,7 @@ function setupShareButton(card){
                 shareIcon.classList.add("fa-share-nodes");
                 shareText.textContent = "Share";
             }, 2000);
-            // Display feedback if the link cannot be copied.
+        // Display feedback if the link cannot be copied.
         }).catch(function(){
             shareText.textContent = "Copy failed";
             setTimeout(function(){
@@ -320,7 +377,7 @@ function setupMoreOptions(card){
     });
     // Display simulated report confirmation feedback.
     reportButton.addEventListener("click", function(){
-        reportFeedback.textContent ="Report successful !";
+        reportFeedback.textContent = "Classroom demo. No report was sent.";
     });
     // Close the dropdown using the Escape key and restore keyboard focus.
     document.addEventListener("keydown", function(event){
@@ -473,15 +530,29 @@ myDiscussionsButton.addEventListener("click", function(){
     savedPostsButton.classList.remove("sidebar-active");
     myDiscussionsButton.classList.add("sidebar-active");
     discussionTitle.innerHTML = "My Discussions";
+    displayLimit = 4;
     filterDiscussions();
 });
 // Load More Discussions - Displays two additional matching discussions per click.
 loadMoreButton.addEventListener("click", function(){
+    const previousVisibleCount = document.querySelectorAll(
+        ".discussion-card:not(.discussion-hidden)"
+    ).length;   
     displayLimit = displayLimit + 2;
     filterDiscussions();
+// Move keyboard focus to the first newly displayed discussion.
+   const visibleDiscussions = document.querySelectorAll(
+       ".discussion-card:not(.discussion-hidden)"
+    );
+   const firstNewCard = visibleDiscussions[previousVisibleCount];
+   if(firstNewCard){
+       const firstNewTitle = firstNewCard.querySelector(".card-title");
+       firstNewTitle.setAttribute("tabindex", "-1");
+       firstNewTitle.focus();
+    }
 });
 
-
+// Featured Post Synchronization
 const featuredPost = document.getElementById("discussion-01");
 const featuredLike = featuredPost.querySelector(".like-button");
 const featuredLikesAtLoad = Number(featuredLike.querySelector(".like-count").textContent);
@@ -496,7 +567,7 @@ function restoreFeaturedPost() {
     featuredLike.querySelector(".like-count").textContent = featuredLikesAtLoad + Number(liked);
     displayBookmark(featuredPost.querySelector(".save-button"), Boolean(state.saved));
 
-    // Rebuild only the reader replies. The published replies stay in the HTML.
+    // Keep the published replies intact when restoring reader replies after Back.
     const list = featuredPost.querySelector(".reply-list");
     list.querySelectorAll(".session-reply").forEach(reply => reply.remove());
     const baseReplies = list.children.length;
@@ -515,30 +586,43 @@ function restoreForumState() {
     filterDiscussions();
 }
 window.addEventListener("pageshow", restoreForumState);
+// Restore published discussions and replies from session storage.
 const publishedSession = readSearchSession();
 publishedSession.posts.forEach(createDiscussionCard);
-for (const reply of publishedSession.replies) {
+for(const reply of publishedSession.replies){
     const card = document.getElementById(reply.postId);
-    if (!card) continue;
+    if(!card){
+        continue;
+    }
     const list = card.querySelector(".reply-list");
     appendPublishedReply(list, reply);
     card.querySelector(".reply-count").textContent = list.children.length + (list.children.length === 1 ? " Reply" : " Replies");
 }
 restoreForumState();
 
-function revealLinkedPost() {
+// Search Deep Links - Reveals discussions linked from the global search.
+function revealLinkedPost(){
     const target = document.getElementById(location.hash.slice(1));
     const post = target?.closest(".discussion-card");
-    if (!post) return;
-    if (post.classList.contains("discussion-hidden")) {
-        searchInput.value = "";
-        displayLimit = discussionCards.length;
-        document.querySelector('.category-button[data-category="All Discussions"]').click();
+    if(!post){ 
+        return;
     }
-    if (target.classList.contains("reply-panel") && target.classList.contains("discussion-hidden")) {
+    if(post.classList.contains("discussion-hidden")){
+        searchInput.value = "";
+        document.querySelector(
+            '.category-button[data-category="All Discussions"]'
+        ).click();   
+        displayLimit = discussionCards.length;
+        filterDiscussions();
+    }
+ // Expand the reply panel if the search result links directly to it.
+    if(target.classList.contains("reply-panel") &&
+       target.classList.contains("discussion-hidden")){
         post.querySelector(".reply-button").click();
     }
     target.scrollIntoView();
 }
 window.addEventListener("hashchange", revealLinkedPost);
 revealLinkedPost();
+
+

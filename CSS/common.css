@@ -45,24 +45,56 @@ body{
     line-height: 1.6;
 }
 
-/* Establish a chonsistent typography hierarchy across all pages using the brand guidelines. */
+/* Establish a consistent typography hierarchy across all pages using the brand guidelines. */
 h1{
     font-family: "Archivo Black", Arial, sans-serif;
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
+/* Section Heading */
 h2{
+    font-family: "Archivo", Arial, sans-serif;
     font-size: 2rem;
     font-weight: 700;
     line-height: 1.2;
 }
 
-h2{
+/* Subheading */
+h3{
+    font-family: "Archivo", Arial, sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.3;
+}
+
+/* Tablet H1 */
+@media (max-width: 1024px){
+    h1{
+        font-size: 2.5rem;
+    }
+     h2{
+        font-size: 1.75rem;
+    }
+    h3{
+        font-size: 1.375rem;
+    }
+}
+
+/* Mobile Typography */
+@media (max-width: 768px){
+    h1{
+        font-size: 2rem;
+    }
+
+    h2{
+        font-size: 1.5rem;
+    }
+
+    h3{
+        font-size: 1.25rem;
+    }
 }
 
 /* Limit the maximum content width and center the container horizontally to maintain consistent spacing across pages. */
@@ -288,8 +320,43 @@ button{
 }
 
 .back_to_top:focus-visible {
-    outline: 3px solid var(--yellow);
-    outline-offset: 2px;
+    outline: 3px solid #092745;
+    outline-offset: 3px;
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb{
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #526575;
+}
+
+.breadcrumb a{
+    color: #526575;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.breadcrumb a:hover{
+    color: #092745;
+}
+
+/* Breadcrumb Separator */
+.breadcrumb span[aria-hidden="true"]{
+    margin: 0 4px;
+}
+
+/* Current Page */
+.breadcrumb [aria-current="page"]{
+    color: #092745;
+    font-weight: 700;
+}
+
+/* Keyboard Focus */
+.breadcrumb a:focus-visible{
+    outline: 3px solid #092745;
+    outline-offset: 3px;
 }
 
 @media (max-width: 36rem) {
@@ -680,3 +747,55 @@ html {scroll-padding-top:7rem}
 .search-results small { display: block; color: var(--slate); }
 
 .search-excerpt { display: block; font-size: 0.9rem; }
+
+/* Skip Navigation */
+.skip{
+    position: fixed;
+    left: -9999px;
+    top: 8px;
+    background-color: #092745;
+    color: #EEEADB;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 20px;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+/* Show the skip link when it receives keyboard focus */
+.skip:focus{
+    left: 16px;
+    outline: 3px solid #FCC100;
+    outline-offset: 2px;
+}
+
+/* Global Keyboard Focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible{
+    outline: 3px solid #092745;
+    outline-offset: 3px;
+}
+
+/* Keyboard Focus on Dark Backgrounds */
+#header a:focus-visible,
+#header button:focus-visible,
+#footer a:focus-visible,
+#footer button:focus-visible,
+.forum-card a:focus-visible,
+.forum-card button:focus-visible{
+    outline: 3px solid #FCC100;
+    outline-offset: 3px;
+}
+
+/* Keyboard focus on dark discussion cards */
+.discussion-card .interaction-button:focus-visible,
+.discussion-card .card-more-button:focus-visible,
+.discussion-card .post-reply-button:focus-visible,
+.discussion-card .reply-input:focus-visible{
+    outline: 3px solid #FCC100;
+    outline-offset: 3px;
+}

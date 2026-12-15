@@ -3,7 +3,7 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Contact Us - AT WHAT COST?</title>
+   <title>Contact Us | At What Cost?</title>
 
    <!--CSS-->
    <link rel="stylesheet" href="CSS/common.css">
@@ -12,8 +12,9 @@
     <link rel="icon" type="image/png" href="Assets/favicon.png">
 </head>
 <body id="top">
-  
-  
+    <!-- Skip Navigation -->
+    <a href="#main" class="skip">Skip to main content</a>
+
    <header id="header">
         <div class="container">
 
@@ -28,12 +29,10 @@
                 <a href="news.html">News</a>
                 <a href="community.html">Community</a>
                 <a href="stories.html">Stories</a>
-                <a href="about.html">About Us</a>
                 <a href="petition.html">Petition</a>
-                <a href="contact.html">Contact Us</a>
-
-                <!-- Add the href when the team confirms the filename. -->
                 <a href="financial.html">Financial Resources</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
             </nav>
 
             <!-- Navigation Actions -->
@@ -58,14 +57,14 @@
         </div>
 <!-- End header .container -->
     </header>
-
+    
     <div class="team-content">
-<!-- Skip link is the first focusable element: keyboard users can jump past the menu in one Tab. -->
-   <a href="#main" class="skip">Skip to main content</a>
 
    <!-- Breadcrumb answers "where am I": the second nav needs its own label so it is not read as the main menu. -->
    <nav class="breadcrumb" aria-label="Breadcrumb">
-       <a href="index.html">Home</a> / <a href="contact.html" aria-current="page">Contact Us</a>
+       <a href="index.html">Home</a>
+       <span aria-hidden="true">/</span>
+       <span aria-current="page">Contact Us</span>
    </nav>
 
    <main id="main" tabindex="-1">
@@ -82,13 +81,13 @@
            <div class="container">
                <div class="contact_layout">
                    <!--Left: the message form. id="form" matches the "Report a barrier" link on the About page.-->
-                   <form class="contact_form" id="contact_form">
-                       <h2 class="form_card_heading" id="section-send-us-a-message">Send us a message</h2>
+                   <form class="contact_form" id="contact_form" novalidate>
+                       <h2 class="form_card_heading" id="section-send-us-a-message">Send Us a Message</h2>
 
                        <!--Your name-->
                        <div class="form_group">
                            <label class="form_label" for="contact_name">Your name <span class="required">(required)</span></label>
-                           <input class="form_input" type="text" id="contact_name" required aria-describedby="contact_name_error" name="contact_name" placeholder="Your name">
+                           <input class="form_input" type="text" id="contact_name" name="contact_name" placeholder="Your name" autocomplete="name" required aria-describedby="contact_name_error">
                            <!--Each field owns its own message slot; the script fills it when something is wrong-->
                            <!--Error message for name-->
                            <p class="form_error" id="contact_name_error"></p>
@@ -97,7 +96,7 @@
                        <!--Email address-->
                        <div class="form_group">
                            <label class="form_label" for="contact_email">Email address <span class="required">(required)</span></label>
-                           <input class="form_input" type="email" id="contact_email" required aria-describedby="contact_email_error" name="contact_email" placeholder="name@example.com">
+                           <input class="form_input" type="email" id="contact_email" name="contact_email" placeholder="name@example.com" autocomplete="email" required aria-describedby="contact_email_error">
                            <!--Error message for email-->
                            <p class="form_error" id="contact_email_error"></p>
                        </div>
@@ -118,7 +117,8 @@
                        <!--Your message-->
                        <div class="form_group">
                            <label class="form_label" for="contact_message">Your message <span class="required">(required)</span></label>
-                           <textarea class="form_input form_textarea" name="contact_message" id="contact_message" required aria-describedby="contact_message_error" rows="6" placeholder="20 characters minimum. If you are reporting a correction, paste the page address."></textarea>
+                           <p class="form_hint" id="contact_message_hint">Please write at least 20 characters.</p>
+                           <textarea class="form_input form_textarea" name="contact_message" id="contact_message" rows="6" placeholder="If you are reporting a correction, paste the page address." required minlength="20" aria-describedby="contact_message_hint contact_message_error"></textarea>
                            <!--Error message for message-->
                            <p class="form_error" id="contact_message_error"></p>
                        </div>
@@ -126,7 +126,8 @@
                        <!--Agreement. Required, because we cannot store and reply without this consent.-->
                        <div class="form_group">
                            <label class="form_label form_checkbox" for="contact_consent">
-                               <input type="checkbox" id="contact_consent" required aria-describedby="contact_consent_error" name="consent">I understand this is a classroom demonstration. <span class="required">(required)</span>
+                               <input type="checkbox" id="contact_consent" name="consent" required aria-describedby="contact_consent_error">
+                               <span>I understand this is a classroom demonstration. <span class="required">(required)</span></span>
                            </label>
                            <!--Error message for consent-->
                            <p class="form_error" id="contact_consent_error"></p>
@@ -135,15 +136,18 @@
                        <!--Submit button-->
                        <button class="btn btn_dark" type="submit">Send</button>
 
+                       <!--Validation feedback-->
+                       <p class="form_error" id="form_feedback" role="alert"></p>
+
                        <!--Shown only after a successful check-->
-                       <p class="form_success" id="form_success" role="status"></p>
+                       <p class="form_success" id="form_success" role="status" aria-live="polite"></p>
                    </form>
 
                <!--Right: other ways to reach us, two photos, what happens next, and what we keep.-->
                <aside class="contact_aside">
                    <!--Other ways to reach us: email, Instagram, reply time, and the plain-text fallback.-->
                    <div class="contact_info">
-                       <h2 class="contact_info_heading" id="section-other-ways-to-reach-us">Other ways to reach us</h2>
+                       <h2 class="contact_info_heading" id="section-other-ways-to-reach-us">Other Ways to Reach Us</h2>
                        <!--Icons are decorative: the line of text names the channel, so empty alt avoids announcing it twice.-->
                        <ul class="contact_list">
                            <li>
@@ -170,17 +174,17 @@
                    <!--Two side-by-side photos. width and height stop the layout jumping while the images load.-->
                    <div class="contact_photos">
                        <figure>
-                           <img src="Assets/contact/4604624.jpg" width="400" height="300" alt="A student holding a phone while checking the site between classes.">
+                           <img src="Assets/contact/4604624.jpg" width="800" height="533" alt="A student holding a phone while checking the site between classes.">
                        </figure>
 
                        <figure>
-                           <img src="Assets/contact/8572939.jpg" width="400" height="300" alt="Hands typing a message on a laptop at a shared table.">
+                           <img src="Assets/contact/8572939.jpg" width="800" height="1000" alt="Hands typing a message on a laptop at a shared table.">
                        </figure>
                    </div>
 
                    <!--How this demo works: the three reply steps stay in order in an ordered list.-->
                    <section class="next_steps">
-                       <h2 id="section-how-this-demo-works">How this demo works</h2>
+                       <h2 id="section-how-this-demo-works">How This Demo Works</h2>
                        <ol>
                            <li>Write a sample message and select a topic.</li>
                            <li>Review any field marked with an error.</li>
@@ -190,7 +194,7 @@
 
                    <!--What we keep: the short privacy note about stored messages.-->
                    <section class="keep_note">
-                       <h2 id="section-what-we-keep">What we keep</h2>
+                       <h2 id="section-what-we-keep">What We Keep</h2>
                        <p>The form checks your entries in this browser. Submitting clears the fields.</p>
                    </section>
             </aside>
@@ -229,6 +233,9 @@
                     <a href="index.html">Home</a>
                     <a href="news.html">News</a>
                     <a href="community.html">Community</a>
+                    <a href="stories.html">Student Stories</a>
+                    <a href="petition.html">Petition &amp; Advocacy</a>
+                    <a href="financial.html">Financial Resources</a>
                 </nav>
 
                 <div class="footer-links">

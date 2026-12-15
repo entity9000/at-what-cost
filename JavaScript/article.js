@@ -144,7 +144,8 @@ function initializeArticle() {
         });
 
         function updateChapter() {
-            const marker = document.getElementById("header").offsetHeight + 36;
+            // Anchor jumps stop at the root scroll padding, including on compact screens.
+            const marker = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
             let activeLink = links[0];
 
             links.forEach(function (link) {
@@ -241,6 +242,7 @@ function initializeArticle() {
             actions.append(reactionButton("heart", likes), reactionButton("bookmark", 0));
 
             if (own) {
+                card.classList.add("reader-comment");
                 const remove = document.createElement("button");
                 remove.type = "button";
                 remove.className = "comment-delete";
@@ -267,9 +269,24 @@ function initializeArticle() {
             list.append(makeComment(comment.author, comment.message, comment.likes || 0, false, "comment-" + (index + 1)));
         });
 
-        for (const c of readSearchSession().comments.filter(c => c.articleId === article.id)) {
-            list.prepend(makeComment(c.author, c.message, 0, true, c.id));
+        // A reader can add or delete comments in another history entry for this article.
+        function restoreReaderComments() {
+            const comments = readSearchSession().comments.filter(comment => comment.articleId === article.id);
+            const savedIds = new Set(comments.map(comment => comment.id));
+            for (const card of list.querySelectorAll(".reader-comment")) {
+                if (!savedIds.has(card.id)) card.remove();
+            }
+            for (const comment of comments) {
+                if (!document.getElementById(comment.id)) {
+                    list.prepend(makeComment(comment.author, comment.message, 0, true, comment.id));
+                }
+            }
+            updateCount();
         }
+        restoreReaderComments();
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) restoreReaderComments();
+        });
 
         input.addEventListener("input", function () {
             error.textContent = "";
@@ -302,7 +319,6 @@ function initializeArticle() {
         });
 
         updateRemaining();
-        updateCount();
     }
 
 

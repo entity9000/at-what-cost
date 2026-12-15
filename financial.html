@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial Resources - AT WHAT COST?</title>
+    <title>Financial Resources | At What Cost?</title>
     <link rel="stylesheet" href="CSS/common.css">
 <link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
 <link rel="stylesheet" href="CSS/financial.css">
     <link rel="icon" type="image/png" href="Assets/favicon.png">
 </head>
 <body id="top">
+    <!-- Skip Navigation -->
+    <a href="#main" class="skip">Skip to main content</a>
+
     <header id="header">
         <div class="container">
 
@@ -24,12 +27,10 @@
                 <a href="news.html">News</a>
                 <a href="community.html">Community</a>
                 <a href="stories.html">Stories</a>
-                <a href="about.html">About Us</a>
                 <a href="petition.html">Petition</a>
-                <a href="contact.html">Contact Us</a>
-
-                <!-- Add the href when the team confirms the filename. -->
                 <a href="financial.html">Financial Resources</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
             </nav>
 
             <!-- Navigation Actions -->
@@ -56,21 +57,20 @@
     </header>
 
     <div class="team-content financial-page">
-<!-- Skip link is the first focusable element: keyboard users can jump past the menu in one Tab. -->
-    <a href="#main" class="skip">Skip to main content</a>
 
     <!--Site Header-->
     <!--Main Content-->
     <main id="main" tabindex="-1">
         <!--Breadcrumb Navigation-->
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a class="breadcrumb-link" href="index.html">Home</a>
-            <span aria-current="page">/ Financial Resources</span>
+            <a href="index.html">Home</a> 
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Financial Resources</span>
         </nav>
         <!--Hero Section-->
         <div class="hero">
             <div class="hero-text">
-                <h1 id="section-find-financial-support">Find Financial Support.</h1>
+                <h1 id="section-find-financial-support">Find Financial Support</h1>
                 <p class="lead">
                     Explore scholarships, grants, bursaries, and other financial assistance options to help you navigate funding challenges and continue your education.
                 </p>
@@ -89,7 +89,7 @@
             <div class="osap-update-content">
                 <h2 id="section-important-osap-updates">Important OSAP Updates</h2>
                 <p>
-                    Changes to OSAP funding for the 2026 - 2027 academic year may affect the financial assistance you receive. Review the latest eligibility requirements and explore additional funding options.
+                    Changes to OSAP funding for the 2026-2027 academic year may affect the financial assistance you receive. Review the latest eligibility requirements and explore additional funding options.
                 </p>
                 <a class="osap-update-link" href="https://www.ontario.ca/page/learn-about-osap#section-1">
                     <span>Learn About the Changes</span>
@@ -179,6 +179,8 @@
         <!--Available Resources-->
         <section id="resources" class="section">
             <h2 id="section-available-resources">Available Resources</h2>
+            <!--Results Status-->
+            <p class="results-status" id="results-status" role="status" aria-live="polite"></p>
             <div class="resources-layout">
                 <div class="resource-cards">
                     <div class="resource-card" id="resource-01" data-resource-type="grants" data-institution="utsc">
@@ -240,7 +242,7 @@
                         <h3 id="section-centennial-bursaries">Centennial Bursaries</h3>
                         <p class="resource-org">Centennial College</p>
                         <p class="resource-description">
-                            Non-repayable financial assistance to help eligible students manage educational and living expenses.
+                            Non-repayable financial assistance to help eligible students manage educational and living costs.
                         </p>
                         <p class="resource-note">
                             Complete the Scholarships and Bursaries Finder.
@@ -283,7 +285,7 @@
                     </div>
 
                     <!--No Results-->
-                    <div class="no-resources resource-hidden" id="no-resources" aria-live="polite">
+                    <div class="no-resources resource-hidden" id="no-resources">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                         <h3>No Resources Found</h3>
                         <p>Try adjusting your search or selecting different filters to find relevant resources.</p>
@@ -351,7 +353,7 @@
                     <!--Financial Guidance-->
                     <section class="guidance-panel">
                         <i class="fa-regular fa-comments guidance-icon" aria-hidden="true"></i>
-                        <h2 id="section-need-personalized-guidance">Need personalized guidance?</h2>
+                        <h2 id="section-need-personalized-guidance">Need Personalized Guidance?</h2>
                         <p>Connect with a financial aid advisor for support.</p>
                         <a class="btn" href="https://www.utsc.utoronto.ca/registrar/financial-aid-advisors">
                             <span>Contact Financial Aid</span>
@@ -437,6 +439,9 @@
                     <a href="index.html">Home</a>
                     <a href="news.html">News</a>
                     <a href="community.html">Community</a>
+                    <a href="stories.html">Student Stories</a>
+                    <a href="petition.html">Petition &amp; Advocacy</a>
+                    <a href="financial.html">Financial Resources</a>
                 </nav>
 
                 <div class="footer-links">

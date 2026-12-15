@@ -1,192 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Stories | At What Cost?</title>
 
-    <title>Student Stories | At What Cost</title>
-
+    <!-- CSS -->
+    
     <link rel="stylesheet" href="CSS/common.css">
-<link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
-<link rel="stylesheet" href="CSS/stories.css">
+    <link rel="stylesheet" href="Assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="CSS/stories.css">
+
+    <!-- Favicon -->
+
     <link rel="icon" type="image/png" href="Assets/favicon.png">
 </head>
 
 <body id="top">
-
-    <header id="header">
+    <!-- Skip Navigation -->
+    <a href="#main" class="skip">Skip to main content</a>
+    <header id="header">  
         <div class="container">
-
-            <!-- Website Logo -->
+            <!-- Header and Navigation -->
             <a href="index.html" class="logo">
                 <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
             </a>
-
-            <!-- Main Navigation -->
+           
             <nav id="nav" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="news.html">News</a>
                 <a href="community.html">Community</a>
                 <a href="stories.html">Stories</a>
-                <a href="about.html">About Us</a>
                 <a href="petition.html">Petition</a>
-                <a href="contact.html">Contact Us</a>
-
-                <!-- Add the href when the team confirms the filename. -->
                 <a href="financial.html">Financial Resources</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
             </nav>
-
-            <!-- Navigation Actions -->
+         
             <div class="nav-actions">
-
-                <!-- Search Button -->
+             
                 <button type="button" id="search">
                     <img src="Assets/icons/solid-magnifying-glass.svg" alt="Search" width="20" height="20">
                 </button>
-
-                <!-- Login Button -->
+            
                 <button type="button" id="login">Login</button>
-
-                <!-- Mobile Menu Button -->
+              
                 <button type="button" id="menu" aria-controls="nav" aria-expanded="false">
                     <img src="Assets/icons/solid-bars.svg" alt="Menu" width="24" height="24">
                 </button>
-
             </div>
-<!-- End .nav-actions -->
 
         </div>
-<!-- End header .container -->
+
     </header>
-
     <div class="team-content stories-page">
-<!-- Navigation Placeholder -->
 
-    <main class="stories-container" id="main">
+    <!-- Main Content -->
 
-        <!-- Page Introduction -->
+    <main class="stories-container" id="main" tabindex="-1">
+
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> 
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Student Stories</span>
+        </nav>
+
+        <!-- Hero Section -->
 
         <section class="stories-intro">
-
             <div class="intro-content">
                 <h1 id="section-student-stories">Student Stories</h1>
-
                 <p>
                     Explore how changes to OSAP and rising education
                     costs affect students' lives, decisions, and futures.
                 </p>
             </div>
 
+            <!-- Share Your Story CTA -->
+
             <a href="#share-story" class="primary-button">
                 Share Your Story
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
-
         </section>
-
         <!-- Featured Story -->
-
         <section class="featured-section">
-
             <h2 id="section-featured-story">Featured Story</h2>
-
             <div class="featured-story">
-
+                
+                <!-- Featured Story Image -->
                 <div class="featured-image">
                     <img src="Assets/stories/financial-stress.jpg" alt="A student covering her face with a book while sitting in front of a laptop" width="6000" height="4000">
                 </div>
 
                 <div class="featured-content">
-
+<!-- Story Category, Title and Author Information -->
                     <div class="featured-top">
-
                         <span class="category-tag">Financial Stress</span>
-
                         <h3 id="section-balancing-school-work-and-financial-stress">Balancing School, Work and Financial Stress</h3>
-
                         <div class="story-author">
                             <i class="fa-regular fa-user" aria-hidden="true"></i>
                             <span>Anonymous Student</span>
                         </div>
-
                     </div>
 
-                    <div class="featured-bottom">
+                    <!-- Story Summary -->
 
+                    <div class="featured-bottom">
                         <p>
                             A student's experience of balancing part-time work
                             and academic responsibilities under financial pressure.
                         </p>
-
                         <button type="button" class="primary-button" id="open-story">
                             Read Full Story
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
         <!-- Explore Student Experiences -->
 
         <section class="more-stories-section">
-
             <h2 id="section-explore-student-experiences">Explore Student Experiences</h2>
-
             <p class="section-intro">
                 Read personal stories and perspectives on the financial challenges students face across Ontario.
             </p>
 
+            <!-- Student Stories Grid -->
             <div class="stories-grid">
-
-                <!-- External Article 1 -->
-
+                <!-- Story Card 1 -->
                 <article class="story-card">
-
                     <div class="story-image">
                         <img src="Assets/stories/education-costs.jpg" alt="A person calculating expenses using a calculator and notebook" width="6000" height="4000">
                     </div>
 
                     <span class="category-tag">Tuition &amp; Education Costs</span>
 
-                    <h3 id="section-less-money-more-problems-how-osap-changes-are-affecting-carleton-students">
-                        Less money, more problems: How OSAP changes
-                        are affecting Carleton students
+                    <h3 id="section-students-feel-pinched-by-osap-cuts">
+                        Students feel pinched by OSAP cuts
                     </h3>
 
                     <p class="article-source">
-                        The Charlatan · October 22, 2026
+                        The Eyeopener · September 15, 2026
                     </p>
 
                     <p class="story-description">
-                        Carleton students share how reduced OSAP grants
-                        and increased reliance on loans affect their
-                        ability to afford tuition and manage student debt.
+                        TMU students share how reduced OSAP grants
+                        and rising education costs affect their
+                        financial stability and academic decisions.
                     </p>
 
-                    <a href="https://charlatan.ca/how-osap-changes-are-affecting-carleton-students/" class="article-link" target="_blank" rel="noopener noreferrer">
-
+                    <a href="https://theeyeopener.com/2026/09/students-pinched-by-osap-cuts/"
+                       class="article-link" target="_blank" rel="noopener noreferrer">
                         Read Article
-
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-
                     </a>
 
                 </article>
 
-                <!-- External Article 2 -->
+                <!-- Student Card 2 -->
 
                 <article class="story-card">
 
                     <div class="story-image">
-                        </div>
-
-                    <span class="category-tag">Educational Plans</span>
+                        <img src="Assets/stories/educational-plans.jpg" alt="Students studying together on campus" width="1800" height="1200">
+                    </div>
+                    <span class="category-tag">Changes in Educational Plans</span>
 
                     <h3 id="section-students-reconsider-post-secondary-as-osap-changes-tuition-increases-loom">
                         Students reconsider post-secondary as OSAP
@@ -284,7 +266,6 @@
 
             <form id="story-form" action="#share-story" method="post">
 
-                <!-- Name Preference -->
 
                 <fieldset class="identity-group">
 
@@ -354,8 +335,8 @@
                                 Tuition &amp; Education Costs
                             </option>
 
-                            <option value="living-expenses">
-                                Living Expenses
+                            <option value="living-costs">
+                                Living Costs
                             </option>
 
                             <option value="financial-stress">
@@ -363,7 +344,7 @@
                             </option>
 
                             <option value="educational-plans">
-                                Educational Plans
+                                Changes in Educational Plans
                             </option>
 
                             <option value="work-study-balance">
@@ -392,6 +373,7 @@
 
                     <p class="error-message" id="experience-error" aria-live="polite"></p>
 
+
                     <div class="privacy-note" id="privacy-note">
 
                         <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -405,7 +387,7 @@
 
                 </div>
 
-                <!-- Consent -->
+                <!-- Publication Consent -->
 
                 <div class="consent-field">
 
@@ -443,8 +425,6 @@
         </section>
 
     </main>
-
-    <!-- Footer Placeholder -->
 
     <!-- Featured Story Modal -->
 
@@ -551,6 +531,7 @@
 
         </div>
 
+        <!-- Modal Footer -->
         <div class="modal-footer">
 
             <button type="button" class="primary-button" id="close-story-bottom">
@@ -564,8 +545,11 @@
     </dialog>
 
     </div>
-<footer id="footer">
-        <!-- Shared return link for desktop and mobile. -->
+
+    <!-- Footer -->
+     
+    <footer id="footer">
+        
         <a class="back_to_top" href="#top" hidden>
             <img src="Assets/icons/solid-arrow-up.svg" width="16" height="16" alt="">
             <span>Back to top</span>
@@ -573,7 +557,7 @@
         <div class="container">
             <div class="footer-content">
 
-                <!-- Brand Logo and Purpose -->
+                
                 <div class="footer-brand">
                     <a href="index.html">
                         <img src="Assets/logo.png" alt="At What Cost? Home" width="150" height="64">
@@ -585,12 +569,15 @@
                     </p>
                 </div>
 
-                <!-- Footer Navigation -->
+                
                 <nav class="footer-links" aria-label="Footer navigation">
                     <h2>Quick Links</h2>
                     <a href="index.html">Home</a>
                     <a href="news.html">News</a>
                     <a href="community.html">Community</a>
+                    <a href="stories.html">Student Stories</a>
+                    <a href="petition.html">Petition &amp; Advocacy</a>
+                    <a href="financial.html">Financial Resources</a>
                 </nav>
 
                 <div class="footer-links">
@@ -600,14 +587,16 @@
                 </div>
 
             </div>
-<!-- End .footer-content -->
+
 
             <p class="footer-copyright">
                 © 2026 At What Cost? All rights reserved.
             </p>
         </div>
-<!-- End footer .container -->
+
     </footer>
+
+    <!-- JavaScript -->
 
     <script src="JavaScript/news-data.js"></script><script src="JavaScript/search-index.js"></script><script src="JavaScript/common.js"></script><script src="JavaScript/stories.js"></script>
 </body>
